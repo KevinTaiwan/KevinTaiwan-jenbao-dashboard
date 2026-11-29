@@ -507,6 +507,16 @@ body.technical-fullscreen-active{overflow:hidden!important}
 
 #technicalFreshnessWarning{margin:10px 0 12px;padding:10px 14px;border:1px solid #dfb25c;border-radius:9px;background:#fff4dc;color:#7d4700;font-weight:700;line-height:1.7}
 #technicalFreshnessWarning[hidden]{display:none}
+.tech-measure-box{position:fixed;z-index:10002;left:8px;top:8px;width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;padding:4px 8px;overflow-x:auto;font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;background:#fff;border:1px solid #91a9c1;border-radius:6px;box-shadow:0 3px 12px #26394b26;color:#26394b}
+.tech-measure-content,.tech-measure-axis{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;align-items:baseline;column-gap:8px;white-space:nowrap}
+.tech-measure-content{column-gap:12px}
+.tech-measure-axis{grid-row:span 2;border-left:1px solid #dce5ed;padding-left:8px}
+.tech-measure-date,.tech-measure-axis-label{color:#526475}
+.tech-measure-axis-label{text-align:right;grid-column:2 / 4;grid-row:1}
+.tech-measure-grip{cursor:grab;touch-action:none;user-select:none;margin-right:4px;font-weight:700}
+.tech-measure-value,.tech-measure-change{text-align:right}
+.tech-measure-positive{color:#c63131}
+.tech-measure-negative{color:#16803c}
 /* Compact oscillator controls belong to the third-panel heading, not the upper toolbar. */
 .technical-stack-plot.tech-osc-plot{position:relative;align-self:start}
 .tech-osc-controls{position:absolute;top:var(--osc-anchor);right:9.2%;transform:translateY(-50%);z-index:4;display:flex;align-items:center;gap:3px;max-width:54%;color:#26394b;font-size:10px;line-height:1.1;white-space:nowrap}
@@ -2443,6 +2453,8 @@ function updateTechnicalFreshness(){
  if(!banner)return;
  const warnings=[];
  if(indexOhlcError)warnings.push(indexOhlcError);
+ const margin=marginMaintenanceFreshness();
+ if(margin?.stale)warnings.push(margin.text);
  for(const key of ["taiex","sp500"]){
   const label=key==="taiex"?"台股加權":"S&P 500";
   const archived=(techOhlcCache[key]||[]).at(-1)?.date;
@@ -2472,6 +2484,20 @@ function updateTechnicalFreshness(){
  }
  banner.hidden=warnings.length===0;
  banner.textContent=warnings.length?"WARN｜日線歷史更新落後｜"+warnings.join("｜"):"";
+}
+function marginMaintenanceFreshness(){
+ const history=marketHistoryData?.stats?.marginMaintenanceExEtf;
+ const summary=data?.market;
+ const coverage=marketHistoryData?.marginMaintenance240dAudit;
+ const reference=[marketHistoryData?.stats?.taiex?.last,techOhlcCache.taiex?.at(-1)?.date,coverage?.targetLast]
+  .filter(day=>day&&day<=marketLocalDay("taiex")).sort().at(-1);
+ if(!reference)return null;
+ const date=history?.last||summary?.marginMaintenanceAsOf;
+ const value=history?.last?history.lastValue:summary?.marginMaintenance;
+ const stale=!date||!Number.isFinite(value)||date<reference;
+ const text=stale?"扣 ETF 融資維持率："+reference+" 待正式觀測｜"+
+  (date&&Number.isFinite(value)?"最新 "+date+" "+historyFormat(value,2)+"%":"無已核實觀測"):"";
+ return {stale,text};
 }
 function drawMarketObservationDates(){
  const node=$("marketSeriesFreshness");if(!node)return;
@@ -2717,12 +2743,10 @@ function showHistory(){
     return '<text x="762" y="'+(y+3)+'" text-anchor="start" font-size="9" fill="#a45d13">'+
       historyFormat(ratioBounds[1]-(ratioBounds[1]-ratioBounds[0])*t,1)+'%</text>';
    }).join(""):"";
-   const latestMaint=c.middle==="marginMaintenanceExEtf"?
-      middle.filter(r=>Number.isFinite(r.value)).at(-1):null;
-   const maintenanceHint=latestMaint&&latestMaint.date<marketLocalDay("taiex")?
+   const maintenance=c.middle==="marginMaintenanceExEtf"?marginMaintenanceFreshness():null;
+   const maintenanceHint=maintenance?.stale?
       '<text x="746" y="'+(panel[1].start-7)+
-      '" font-size="10" text-anchor="end" fill="#9b541d">今日維持率尚無正式值｜最新 '+
-      latestMaint.date.slice(5)+' '+historyFormat(latestMaint.value,2)+'%</text>':"";
+      '" font-size="10" text-anchor="end" fill="#9b541d">'+esc(maintenance.text)+'</text>':"";
    const oscRef=levels=>levels.map(v=>'<line x1="38" x2="758" y1="'+ys[2](v)+'" y2="'+ys[2](v)+'" stroke="#a5adb7" stroke-dasharray="5 5"/><text x="754" y="'+(ys[2](v)-2)+'" text-anchor="end" fill="#627080" font-size="9">'+v+'</text>').join("");
    let oscLines="";
    if(c.oscillator==="MACD"){
@@ -2812,7 +2836,7 @@ function showHistory(){
    return '<small>'+esc(meta[0]+"｜"+meta[2]+"｜"+(rows?.length?rows.length+" 筆 · "+rows[0].date+" 至 "+rows.at(-1).date: (FEDWATCH_KEYS.includes(key)?"尚無已核實觀測":centerError||"載入中"))+(["月","季"].includes(meta[1])?"（日期為觀測期）":""))+source+(lag?' <strong style="color:#8a4b00">'+esc(lag)+'</strong>':"")+'</small>';
   }).join("<br>");
   const compareNote=paired?'<div style="color:'+rightColor+'">右軸｜'+esc(techSeriesName(c.right))+' · '+(indexed?'共同起點 100（'+base.date+'）':requestedIndex?'首個共同觀測日缺少正基值，顯示原始值':'原始值')+' <span data-tech-right-value></span></div>':"";
-  return {sessionScale,topCandles,rightByDate,rightY,paired,indexed,leftScale,rightScale,markup:'<div class="cross-row technical-stack-row technical-stack-inline-controls '+(compact?"technical-stack-compact":"technical-stack-standard")+(techFullscreen?" technical-stack-fullscreen":"")+(techFullscreen&&techControlsHidden?" technical-stack-controls-hidden":"")+'" data-cross-row="technicalStack"><div class="technical-stack-head technical-stack-head-with-ma"><div class="technical-stack-heading"><strong>三層技術分析圖｜上・中・下</strong><span class="technical-ui-revision">介面 1128-R10.3.10</span><span class="technical-theme-version">白底專業看盤 · 市場分類選單 v2026.11.23</span><div class="technical-stack-instructions">上、中層可選不同市場指標，共用日期游標</div></div>'+overlayButtons+'<div class="technical-stack-top-actions"><button type="button" class="technical-stack-news-btn" data-tech-news-toggle aria-pressed="'+techNewsEnabled+'" title="黃金圓點：移入看頭條，點擊看新聞摘要與來源；公開事件選錄，非完整即時新聞">'+(techNewsEnabled?"圓點 ✓":"圓點關閉")+(techNewsEnabled?" "+news.groups.size:"")+'</button><button type="button" class="technical-stack-news-btn tech-news-open-btn" data-tech-news-open aria-expanded="'+techNewsListOpen+'">查看新聞（'+allNews.length+'）</button><span class="tech-public-news-status" title="僅載入獨立核准的公開新聞，不直接讀取私人媒體資料。">'+esc(techNewsFeedLabel())+'</span>'+chartSortControls("technicalStack","三層技術分析圖")+'<div class="technical-stack-fullscreen-windows" role="group" aria-label="全螢幕圖表時間範圍"><span class="technical-stack-group-label">期間</span>'+Object.keys(chartWindows).map(n=>'<button type="button" data-tech-window="'+n+'" class="'+(!rangeCustom&&chartDays===n?"active":"")+'" aria-pressed="'+(!rangeCustom&&chartDays===n)+'">'+chartWindows[n]+'</button>').join("")+'</div><button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1" aria-pressed="'+(!techControlsHidden)+'">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch" role="group" aria-label="三層技術圖顯示模式"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'" aria-pressed="'+compact+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'" aria-pressed="'+(!compact)+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1" aria-pressed="'+techFullscreen+'">'+(techFullscreen?"⤢ 退出放大":"⛶ 放大（保留分頁）") +'</button>'+nativeFullscreenButton()+'</div></div>'+directNote+currentDayNote+'<div class="technical-stack-body"><div class="technical-stack-plot tech-osc-plot">'+svg+'<div class="tech-news-tooltip" data-tech-news-tooltip role="tooltip" hidden></div><div class="tech-news-readout" data-tech-news-readout hidden></div><div class="tech-news-list" data-tech-news-list'+(techNewsListOpen?"":" hidden")+' >'+techNewsListMarkup(allNews,news)+'</div>'+techOscControls(c.oscillator,oscSetting,100*((panel[1].end+panel[2].start)/2)/svgBottom)+'</div><aside class="technical-stack-sidebar" aria-label="三層圖資料選擇">'+controls+'</aside></div>'+rangeNavigator(navDays,start,end)+readouts+'<details class="technical-stack-source-details"><summary>資料來源與指標說明</summary>'+(oscLegend?'<small class="tech-osc-legend">'+esc(oscLegend)+'</small>':"")+compareNote+reportMenu+centerNote+'</details>'+details+'</div>',top,middle,osc,bb,ma,c,bottomKey,oscParams,ys,panel,changes,news};
+  return {sessionScale,topCandles,rightByDate,rightY,paired,indexed,leftScale,rightScale,markup:'<div class="cross-row technical-stack-row technical-stack-inline-controls '+(compact?"technical-stack-compact":"technical-stack-standard")+(techFullscreen?" technical-stack-fullscreen":"")+(techFullscreen&&techControlsHidden?" technical-stack-controls-hidden":"")+'" data-cross-row="technicalStack"><div class="technical-stack-head technical-stack-head-with-ma"><div class="technical-stack-heading"><strong>三層技術分析圖｜上・中・下</strong><span class="technical-ui-revision">介面 V19.1</span><span class="technical-theme-version">白底專業看盤 · 市場分類選單 v2026.11.23</span><div class="technical-stack-instructions">上、中層可選不同市場指標，共用日期游標</div></div>'+overlayButtons+'<div class="technical-stack-top-actions"><button type="button" class="technical-stack-news-btn" data-tech-news-toggle aria-pressed="'+techNewsEnabled+'" title="黃金圓點：移入看頭條，點擊看新聞摘要與來源；公開事件選錄，非完整即時新聞">'+(techNewsEnabled?"圓點 ✓":"圓點關閉")+(techNewsEnabled?" "+news.groups.size:"")+'</button><button type="button" class="technical-stack-news-btn tech-news-open-btn" data-tech-news-open aria-expanded="'+techNewsListOpen+'">查看新聞（'+allNews.length+'）</button><span class="tech-public-news-status" title="僅載入獨立核准的公開新聞，不直接讀取私人媒體資料。">'+esc(techNewsFeedLabel())+'</span>'+chartSortControls("technicalStack","三層技術分析圖")+'<div class="technical-stack-fullscreen-windows" role="group" aria-label="全螢幕圖表時間範圍"><span class="technical-stack-group-label">期間</span>'+Object.keys(chartWindows).map(n=>'<button type="button" data-tech-window="'+n+'" class="'+(!rangeCustom&&chartDays===n?"active":"")+'" aria-pressed="'+(!rangeCustom&&chartDays===n)+'">'+chartWindows[n]+'</button>').join("")+'</div><button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1" aria-pressed="'+(!techControlsHidden)+'">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch" role="group" aria-label="三層技術圖顯示模式"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'" aria-pressed="'+compact+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'" aria-pressed="'+(!compact)+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1" aria-pressed="'+techFullscreen+'">'+(techFullscreen?"⤢ 退出放大":"⛶ 放大（保留分頁）") +'</button>'+nativeFullscreenButton()+'</div></div>'+directNote+currentDayNote+'<div class="technical-stack-body"><div class="technical-stack-plot tech-osc-plot">'+svg+'<div class="tech-news-tooltip" data-tech-news-tooltip role="tooltip" hidden></div><div class="tech-news-readout" data-tech-news-readout hidden></div><div class="tech-news-list" data-tech-news-list'+(techNewsListOpen?"":" hidden")+' >'+techNewsListMarkup(allNews,news)+'</div>'+techOscControls(c.oscillator,oscSetting,100*((panel[1].end+panel[2].start)/2)/svgBottom)+'</div><aside class="technical-stack-sidebar" aria-label="三層圖資料選擇">'+controls+'</aside></div>'+rangeNavigator(navDays,start,end)+readouts+'<details class="technical-stack-source-details"><summary>資料來源與指標說明</summary>'+(oscLegend?'<small class="tech-osc-legend">'+esc(oscLegend)+'</small>':"")+compareNote+reportMenu+centerNote+'</details>'+details+'</div>',top,middle,osc,bb,ma,c,bottomKey,oscParams,ys,panel,changes,news};
  })();
 
  const newsReadState=techNewsReadState(host);
@@ -2886,7 +2910,8 @@ function selectCursorAtPointer(evt,svg){
  syncChartCursor(date,isTech?svgX:null);
 }
 const crossHost=$("marketCrossCharts");
-let techMeasureMode=false,techMeasureDates=[null,null],techMeasureSeries=null,techMeasureWindowPos=null,techMeasureDrag=null;
+let techMeasureMode=false,techMeasureDates=[null,null],techMeasurePanel=0,techMeasureSeries=null,techMeasureWindowPos=null,techMeasureDrag=null;
+function techMeasurePanelSeries(t){return techMeasurePanel===1?t.c.middle:t.c.top}
 function techMeasureShift(a,b,d,n){if(![a,b,d,n].every(Number.isInteger)||a<0||b<0||a>=n||b>=n)return null;const k=Math.max(-Math.min(a,b),Math.min(n-1-Math.max(a,b),d));return [a+k,b+k]}
 function techMeasurePlace(box){
  if(!box||box.hidden)return;
@@ -2915,7 +2940,7 @@ window.addEventListener("pointermove",e=>{
   techMeasurePlace(crossHost.querySelector("[data-tech-measure-box]"));
  }else{
   const t=chartContext?.technicalStack,svg=crossHost.querySelector('svg[data-tech-svg="1"]'),s=t?.sessionScale;
-  if(!techMeasureMode||!svg||t?.c?.top!==d.series||s?.days.length!==d.n||s.days[0]!==d.first||s.days.at(-1)!==d.last){techMeasureEnd();return}
+  if(!techMeasureMode||!svg||!t||techMeasurePanelSeries(t)!==d.series||s?.days.length!==d.n||s.days[0]!==d.first||s.days.at(-1)!==d.last){techMeasureEnd();return}
   const x=chartPointerX(e,svg);if(!Number.isFinite(x))return;
   const next=techMeasureShift(d.a,d.b,Math.round((x-d.x)/720*Math.max(1,d.n-1)),d.n);
   if(next){const dates=next.map(i=>s.days[i]);if(dates.some((v,i)=>v!==techMeasureDates[i])){techMeasureDates=dates;techMeasureRefresh()}svg.style.cursor="ew-resize"}
@@ -2936,18 +2961,22 @@ function techMeasureRefresh(){
  if(!toggle){toggle=document.createElement("button");toggle.type="button";toggle.dataset.techMeasureToggle="1";toggle.className="technical-stack-news-btn";actions.prepend(toggle)}
  let clear=actions.querySelector("[data-tech-measure-clear]");if(!clear){clear=document.createElement("button");clear.type="button";clear.dataset.techMeasureClear="1";clear.className="technical-stack-news-btn";clear.textContent="清除測量";toggle.after(clear)}clear.hidden=!techMeasureMode;
  toggle.textContent=techMeasureMode?"差值測量 ✓":"一般游標｜測量";toggle.setAttribute("aria-pressed",String(techMeasureMode));
- if(techMeasureSeries!==t.c.top){techMeasureDates=[null,null];techMeasureSeries=t.c.top}
+ const series=techMeasurePanelSeries(t);
+ if(techMeasureSeries!==series){techMeasureDates=[null,null];techMeasureSeries=series}
  svg.style.cursor=techMeasureMode?"crosshair":"";
  toggle.style.background=techMeasureMode?"#dceafb":"";
  let box=crossHost.querySelector("[data-tech-measure-box]");
  if(!box){
- box=document.createElement("div");box.dataset.techMeasureBox="1";box.style.cssText="position:fixed;z-index:10002;left:8px;top:8px;width:min(252px,calc(100vw - 16px));box-sizing:border-box;padding:4px 8px;font-size:12px;line-height:1.25;background:#fff;border:1px solid #91a9c1;border-radius:6px;box-shadow:0 3px 12px #26394b26;color:#26394b";
- const head=document.createElement("div");head.textContent="↕ 差值測量";head.style.cssText="cursor:grab;touch-action:none;user-select:none;font-weight:700;border-bottom:1px solid #dce5ed;padding-bottom:2px;margin-bottom:2px";
- head.addEventListener("pointerdown",e=>{if(e.button!==0)return;const p=box.getBoundingClientRect();techMeasureDrag={kind:"window",id:e.pointerId,x:p.left,y:p.top,cx:e.clientX,cy:e.clientY};try{crossHost.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault();e.stopPropagation()});
- const body=document.createElement("div");body.dataset.techMeasureContent="1";body.setAttribute("role","status");body.style.whiteSpace="pre-line";box.append(head,body);svg.parentElement.append(box);
+  box=document.createElement("div");box.dataset.techMeasureBox="1";box.className="tech-measure-box";
+  const body=document.createElement("div");body.dataset.techMeasureContent="1";body.className="tech-measure-content";body.setAttribute("role","status");box.append(body);svg.parentElement.append(box);
+  box.addEventListener("pointerdown",e=>{
+   if(e.button!==0||!e.target.closest(".tech-measure-grip"))return;
+   const p=box.getBoundingClientRect();techMeasureDrag={kind:"window",id:e.pointerId,x:p.left,y:p.top,cx:e.clientX,cy:e.clientY};
+   try{crossHost.setPointerCapture(e.pointerId)}catch(err){}
+   e.preventDefault();e.stopPropagation();
+  });
  }
  box.hidden=!techMeasureMode;
- box.style.fontVariantNumeric="tabular-nums";
  svg.querySelector("[data-tech-measure-lines]")?.remove();
  svg.querySelector(".cross-cursor-line")?.setAttribute("visibility",techMeasureMode?"hidden":"visible");
  if(!techMeasureMode)return;
@@ -2955,74 +2984,80 @@ function techMeasureRefresh(){
  const ns="http://www.w3.org/2000/svg",g=document.createElementNS(ns,"g");g.setAttribute("data-tech-measure-lines","1");g.setAttribute("pointer-events","none");
  const visibleDates=techMeasureDates.filter(day=>t.sessionScale.positions.has(day));
  if(visibleDates.length===2){const xs=visibleDates.map(day=>t.sessionScale.x(day));const shade=document.createElementNS(ns,"rect");for(const [k,v] of Object.entries({x:Math.min(...xs),y:t.panel[0].start,width:Math.abs(xs[1]-xs[0]),height:t.panel[2].end-t.panel[0].start,fill:"#6487b8","fill-opacity":0.075}))shade.setAttribute(k,String(v));g.append(shade)}
+ const upper=techMeasurePanel===0,measureRows=upper?t.top:t.middle;
  const vals=techMeasureDates.map((day,i)=>{
   if(!day)return null;
-  const row=t.top.find(r=>r.date===day), candle=t.topCandles.find(r=>r.date===day),v=candle?.close??row?.value;
+  const row=measureRows.find(r=>r.date===day);
+  const candle=upper?t.topCandles.find(r=>r.date===day):techIsCandle(series)?techOhlcRecords(series).find(r=>r.date===day):null;
+  const v=candle?.close??row?.value;
   if(t.sessionScale.days.includes(day)){
    const x=t.sessionScale.x(day),color=i?"#b5651d":"#285ca8";
    const line=document.createElementNS(ns,"line");for(const [k,val] of Object.entries({x1:x,x2:x,y1:t.panel[0].start,y2:t.panel[2].end,stroke:color,"stroke-width":1.8,"stroke-dasharray":"6 4","vector-effect":"non-scaling-stroke"}))line.setAttribute(k,String(val));g.append(line);
    const label=document.createElementNS(ns,"text");label.setAttribute("x",String(x+(i?-4:4)));label.setAttribute("y",String(t.panel[0].start+13));label.setAttribute("text-anchor",i?"end":"start");label.setAttribute("fill",color);label.setAttribute("font-size","11");label.setAttribute("font-weight","700");label.textContent=i?"B":"A";g.append(label);
-   if(Number.isFinite(v)){const y=t.ys[0](v),dot=document.createElementNS(ns,"circle");for(const [k,val] of Object.entries({cx:x,cy:y,r:3.5,fill:"#fff",stroke:color,"stroke-width":1.7}))dot.setAttribute(k,String(val));if(Number.isFinite(y)&&y>=t.panel[0].start&&y<=t.panel[0].end)g.append(dot)}
+   if(Number.isFinite(v)){const y=t.ys[techMeasurePanel](v),dot=document.createElementNS(ns,"circle");for(const [k,val] of Object.entries({cx:x,cy:y,r:3.5,fill:"#fff",stroke:color,"stroke-width":1.7}))dot.setAttribute(k,String(val));if(Number.isFinite(y)&&y>=t.panel[techMeasurePanel].start&&y<=t.panel[techMeasurePanel].end)g.append(dot)}
   }
-  return {day,v,provisional:!!candle?.provisional,visible:t.sessionScale.positions.has(day)};
+  return {day,v,ratio:row?.ratio,provisional:!!candle?.provisional,visible:t.sessionScale.positions.has(day)};
  });
  svg.append(g);
  const [a,b]=vals;
- const dual=t.c.top==="turnoverWithDayTrade",hasRight=dual||t.paired;
- const leftKey=dual?"marketTurnoverYiTwd":t.c.top,rightKey=dual?"dayTradeTurnoverSharePct":t.c.right;
- const rightValues=vals.map(p=>p?(dual?t.top.find(r=>r.date===p.day)?.ratio:t.rightByDate.get(p.day)?.value):null);
- const axes=[{name:"左軸",key:leftKey,values:vals.map(p=>p?.v)}];
- if(hasRight)axes.push({name:"右軸",key:rightKey,values:rightValues});
- box.style.width=hasRight?"min(410px,calc(100vw - 16px))":"min(290px,calc(100vw - 16px))";
+ const dual=series==="turnoverWithDayTrade";
+ const axes=[{name:"左軸",key:dual?"marketTurnoverYiTwd":series,values:vals.map(p=>p?.v)}];
+ if(dual||upper&&t.paired)axes.push({name:"右軸",key:dual?"dayTradeTurnoverSharePct":t.c.right,
+  values:vals.map(p=>p?(dual?p.ratio:t.rightByDate.get(p.day)?.value):null)});
  const body=box.querySelector("[data-tech-measure-content]");body.replaceChildren();
- body.style.cssText="display:grid;grid-template-columns:minmax(116px,1fr) "+(hasRight?"repeat(2,minmax(0,1fr))":"minmax(0,1fr)")+";gap:1px 8px;align-items:baseline;font-variant-numeric:tabular-nums;white-space:normal";
- const add=(s,bold=false,right=false,color="")=>{const e=document.createElement(bold?"strong":"span");e.textContent=s;e.style.cssText=(right?"text-align:right;":"")+(bold?"font-weight:700;":"")+(color?"color:"+color+";":"")+"min-width:0;overflow-wrap:anywhere";body.append(e);return e};
- const wide=s=>{const e=add(s);e.style.gridColumn="1 / -1";return e};
- const color=v=>v>0?"#c63131":v<0?"#16803c":"#526475";
- const signed=v=>Number.isFinite(v)?(v>0?"+":"")+historyFormat(v===0?0:v,2):"—";
- function techMeasureResult(a,b){if(!Number.isFinite(a)||!Number.isFinite(b))return [null,null];const d=b-a;return [d,a===0?null:d/Math.abs(a)*100]}
- add("測量項目",true);for(const axis of axes)add(axis.name+"｜"+techSeriesName(axis.key),true,true);
- for(const [i,p] of vals.entries()){
-  const date=add((i?"B ":"A ")+(p?marketCursorDate(p.day):"未選")+(p?.provisional?"*":"")+(p&&!p.visible?"†":""));
-  date.style.color="#526475";date.style.fontSize="11px";
-  date.title=(p?.provisional?"左軸暫定行情；":"")+(p&&!p.visible?"日期在目前圖表範圍外":"");
-  for(const axis of axes){const v=axis.values[i];add(Number.isFinite(v)?techReadout(axis.key,v)+(axis.key==="dayTradeTurnoverSharePct"&&!techReadout(axis.key,v).includes("%")?"%":""):"—",true,true)}
- }
- const rule=wide("");rule.style.cssText="grid-column:1 / -1;border-top:1px solid #dce5ed;margin:1px 0";
- const results=axes.map(axis=>techMeasureResult(...axis.values));
- for(const [i,label] of ["差值 B−A","漲跌幅（A 基準）"].entries()){
-  add(label,true);
-  for(const values of results){const v=values[i];add(signed(v)+(i===1&&Number.isFinite(v)?"%":""),true,true,color(v))}
- }
+ const add=(parent,tag,className,value)=>{
+  const el=document.createElement(tag);el.className=className;el.textContent=value;parent.append(el);return el;
+ };
  if(a&&b){
   const elapsed=Math.abs(Date.parse(a.day)-Date.parse(b.day))/86400000;
   const count=a.visible&&b.visible?Math.abs(t.sessionScale.positions.get(a.day)-t.sessionScale.positions.get(b.day)):null;
-  wide("相隔 "+elapsed+" 曆日｜"+(count===null?"圖表交易期 —":count+" 圖表交易期")).style.fontWeight="700";
- }else wide("選取 A、B 日期｜Esc 清除").style.color="#526475";
- if(vals.some(p=>p?.provisional||p&&!p.visible))wide((vals.some(p=>p?.provisional)?"* 左軸暫定 ":"")+(vals.some(p=>p&&!p.visible)?"† 圖外":"")).style.cssText="grid-column:1 / -1;font-size:10px;color:#526475";
+  box.title="相隔 "+elapsed+" 曆日｜"+(count===null?"圖表交易期 —":count+" 圖表交易期");
+ }else box.title="Esc 清除測量";
+ for(const [i,p] of vals.entries()){
+  const date=add(body,"div","tech-measure-date","");
+  if(i===0)add(date,"span","tech-measure-grip",upper?"上層 ⋮":"中層 ⋮").title="拖曳量測框";
+  const label=add(date,"span","",(i?"B ":"A ")+(p?marketCursorDate(p.day):"未選")+(p?.provisional?"*":"")+(p&&!p.visible?"†":""));
+  label.title=[p?.provisional?"* 左軸暫定行情":"",p&&!p.visible?"† 日期在目前圖表範圍外":""].filter(Boolean).join("｜");
+ }
+ for(const axis of axes){
+  const group=add(body,"div","tech-measure-axis","");
+  add(group,"span","tech-measure-axis-label",axis.name+" "+techSeriesName(axis.key));
+  for(const value of axis.values)add(group,"strong","tech-measure-value",Number.isFinite(value)?techReadout(axis.key,value):"—");
+  const [from,to]=axis.values,delta=Number.isFinite(from)&&Number.isFinite(to)?to-from:null;
+  const pct=delta!==null&&from!==0?delta/Math.abs(from)*100:null;
+  for(const [i,value] of [delta,pct].entries()){
+   const formatted=Number.isFinite(value)?(value>0?"+":"")+historyFormat(value===0?0:value,2)+(i?"%":""):"—";
+   const sign=value>0?" tech-measure-positive":value<0?" tech-measure-negative":"";
+   const result=add(group,"strong","tech-measure-change"+sign,(i?"":"B−A ")+formatted);
+   result.style.gridArea="2 / "+(i+2);result.title=i?"漲跌幅（A 基準）":"差值 B−A";
+  }
+ }
  techMeasurePlace(box);
 }
 function techMeasurePick(event){
  const svg=event.target.closest?.('svg[data-tech-svg="1"]'),t=chartContext?.technicalStack;
- if(!techMeasureMode||!svg||!t||t.curveMode||![0,2].includes(event.button))return false;
+ if(!techMeasureMode||!svg||!t||t.curveMode||event.target.closest?.("[data-tech-news-date]")||![0,2].includes(event.button))return false;
  const x=chartPointerX(event,svg);if(!Number.isFinite(x)||x<38||x>758||!t.sessionScale.days.length)return false;
  if(event.button===0&&techMeasureInside(x,t)){
  const s=t.sessionScale,[a,b]=techMeasureDates.map(d=>s.positions.get(d));
- techMeasureDrag={kind:"range",id:event.pointerId,x,a,b,n:s.days.length,first:s.days[0],last:s.days.at(-1),series:t.c.top};
+ techMeasureDrag={kind:"range",id:event.pointerId,x,a,b,n:s.days.length,first:s.days[0],last:s.days.at(-1),series:techMeasurePanelSeries(t)};
  try{crossHost.setPointerCapture(event.pointerId)}catch(e){}svg.style.cursor="ew-resize";return true;
  }
+ const rect=svg.getBoundingClientRect(),y=(event.clientY-rect.top)/rect.height*svg.viewBox.baseVal.height;
+ const panel=t.panel.findIndex((p,i)=>i<2&&y>=p.start&&y<=p.end);
+ if(panel>=0&&techMeasurePanel!==panel){techMeasurePanel=panel;techMeasureSeries=techMeasurePanelSeries(t);techMeasureDates=[null,null]}
  techMeasureDates[event.button===2?1:0]=t.sessionScale.fromX(x);techMeasureRefresh();return true;
 }
 crossHost.addEventListener("pointerdown",event=>{if(techMeasurePick(event)){event.preventDefault();event.stopImmediatePropagation()}},true);
-crossHost.addEventListener("contextmenu",event=>{if(techMeasureMode&&event.target.closest?.('svg[data-tech-svg="1"]')){event.preventDefault();event.stopImmediatePropagation()}},true);
+crossHost.addEventListener("contextmenu",event=>{if(techMeasureMode&&event.target.closest?.('svg[data-tech-svg="1"]')&&!event.target.closest("[data-tech-news-date]")){event.preventDefault();event.stopImmediatePropagation()}},true);
 crossHost.addEventListener("click",event=>{
  if(event.target.closest?.("[data-tech-measure-clear]")){techMeasureEnd();techMeasureDates=[null,null];techMeasureRefresh();event.preventDefault();event.stopImmediatePropagation();return}
  if(event.target.closest?.("[data-tech-measure-toggle]")){techMeasureEnd();techMeasureMode=!techMeasureMode;techMeasureDates=[null,null];techNewsHover(crossHost,null);techMeasureRefresh();event.preventDefault();event.stopImmediatePropagation();return}
- if(techMeasureMode&&event.target.closest?.('svg[data-tech-svg="1"]')){event.preventDefault();event.stopImmediatePropagation()}
+ if(techMeasureMode&&event.target.closest?.('svg[data-tech-svg="1"]')&&!event.target.closest("[data-tech-news-date]")){event.preventDefault();event.stopImmediatePropagation()}
 },true);
 for(const type of ["pointermove","pointerover"])crossHost.addEventListener(type,event=>{
  const svg=event.target.closest?.('svg[data-tech-svg="1"]'),t=chartContext?.technicalStack;
- if(techMeasureMode&&svg&&t&&!t.curveMode){svg.style.cursor=techMeasureInside(chartPointerX(event,svg),t)?"ew-resize":"crosshair";event.stopImmediatePropagation()}
+ if(techMeasureMode&&svg&&t&&!t.curveMode&&!event.target.closest("[data-tech-news-date]")){svg.style.cursor=techMeasureInside(chartPointerX(event,svg),t)?"ew-resize":"crosshair";event.stopImmediatePropagation()}
 },true);
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&techMeasureMode&&crossHost.querySelector('svg[data-tech-svg="1"]')){techMeasureEnd();techMeasureDates=[null,null];techMeasureRefresh();event.preventDefault();event.stopImmediatePropagation()}},true);
 
