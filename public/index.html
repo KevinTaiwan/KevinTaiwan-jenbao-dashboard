@@ -334,6 +334,12 @@ main{max-width:1480px;padding:31px 32px 76px;margin:auto}.hero{position:relative
 .technical-stack-fullscreen-windows button.active{background:#d8effb;border-color:#328faf;color:#07506a}
 .technical-stack-toggle-controls{display:none}
 body.technical-fullscreen-active{overflow:hidden!important}
+body.technical-embed > header,body.technical-embed #stale,body.technical-embed #overview > :not(.market-cross),
+body.technical-embed .cross-head,body.technical-embed #crossCursorCoverage,body.technical-embed #historynote,
+body.technical-embed [data-chart-handle],body.technical-embed [data-chart-nudge]{display:none!important}
+body.technical-embed main{max-width:none;padding:8px}
+body.technical-embed .market-cross{margin:0;padding:8px;border:0;box-shadow:none}
+body.technical-embed .technical-stack-fullscreen{top:0!important}
 .cross-row.technical-stack-row.technical-stack-fullscreen{
  position:fixed!important;inset:0!important;width:100vw!important;
  height:100vh!important;height:100dvh!important;max-width:none!important;
@@ -742,6 +748,8 @@ body.technical-fullscreen-active{overflow:hidden!important}
 </main><div id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
+const technicalEmbed=new URLSearchParams(location.search).get("view")==="technical";
+if(technicalEmbed)document.body.classList.add("technical-embed");
 const $ = id => document.getElementById(id); let data=null,loadedAt=null,toastTimeout=null;
 const indicators = [
  ['taiex','加權指數','點'],['taiexChange','台股日漲跌','%'],['ma5','MA5','點'],['ma10','MA10','點'],['ma20','MA20','點'],['ma60','MA60','點'],['ma120','MA120','點'],['ma240','MA240','點'],
@@ -1167,7 +1175,7 @@ function ustCurveStack(c){
  const dates="最新 "+(q.latest?.date||"—")+"｜前一觀測 "+(q.day?.date||"—")+"｜月比較 "+(q.month?.date||"—")+"（目標 "+(q.monthTarget||"—")+"）｜年比較 "+(q.year?.date||"—")+"（目標 "+(q.yearTarget||"—")+"）";
  const dateInput=(key,title)=>'<label>'+title+'<input type="date" data-ust-date="'+key+'" value="'+esc(c.curveDates?.[key]||"")+'" max="'+esc(q.latest?.date||new Date().toISOString().slice(0,10))+'"></label>';
  const controls='<div class="technical-stack-selectors"><label>資料來源<select data-tech-field="top"><option value="'+UST_MODE+'" selected>美國公債殖利率曲線</option>'+techOptions(TECH_SOURCE_KEYS,c.top).replace(/ selected/g,"")+'</select></label>'+dateInput("month","月比較自訂日期")+dateInput("year","年比較自訂日期")+'<button type="button" data-ust-reset>還原 1 個月／1 年</button><label>游標天期<select data-ust-tenor>'+UST_TENORS.map(([t],i)=>'<option value="'+i+'"'+(i===ustCursor?' selected':'')+'>'+t+'</option>').join("")+'</select></label></div><small>自訂日期取不晚於指定日的最近實際觀測（最多回溯 7 日）；無資料留白。MA、BB、下層技術指標及日期區間暫停，切回恢復。</small>';
- const head='<div class="technical-stack-head"><div><strong>三層技術分析圖｜美國公債殖利率曲線</strong><span class="technical-theme-version">V17 正式觀測 · 年限比例軸</span></div><div class="technical-stack-top-actions">'+chartSortControls("technicalStack","三層技術分析圖")+'<button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1">'+(techFullscreen?"⤢ 退出放大":"⛶ 放大（保留分頁）")+'</button>'+nativeFullscreenButton()+'</div></div>';
+ const head='<div class="technical-stack-head"><div><strong>三層技術分析圖｜美國公債殖利率曲線</strong><span class="technical-theme-version">V17 正式觀測 · 年限比例軸</span></div><div class="technical-stack-top-actions">'+chartSortControls("technicalStack","三層技術分析圖")+'<button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1">'+(techFullscreen?"⤢ 退出全螢幕":"⛶ 全螢幕（保留分頁）")+'</button>'+'</div></div>';
  return {curveMode:true,compare:q,sessionScale:{days:[]},markup:'<div class="cross-row technical-stack-row '+(compact?"technical-stack-compact":"technical-stack-standard")+(techFullscreen?" technical-stack-fullscreen":"")+(techFullscreen&&techControlsHidden?" technical-stack-controls-hidden":"")+'" data-cross-row="technicalStack">'+head+'<div class="technical-current-day" role="status">'+esc(status+"｜最新覆蓋 "+q.values.filter(r=>Number.isFinite(r.latest)).length+"/14｜"+dates)+'</div><div class="technical-stack-body"><div class="technical-stack-plot">'+ustCurveGraphic(q,compact)+'</div><aside class="technical-stack-sidebar">'+controls+'</aside></div><div class="technical-stack-readouts"><div><strong>殖利率（%）</strong><span data-ust-readout="yield">—</span></div><div><strong>日變動（bp）</strong><span data-ust-readout="day">—</span></div><div><strong>月／年變動（bp）</strong><span data-ust-readout="change">—</span></div></div><div class="technical-stack-txt">到期年限線性排列；短天期標籤用引線標示真實位置。各曲線使用同一實際觀測日；變動為兩端殖利率差 ×100 bp；日變動比較前一實際觀測日。缺值斷線，不混接 FRED。</div></div>'};
 }
 
@@ -1533,9 +1541,7 @@ function refreshTechnicalFullscreenChrome(){
  card.classList.toggle("technical-stack-fullscreen",techFullscreen);
  card.classList.toggle("technical-stack-controls-hidden",techFullscreen&&techControlsHidden);
  const full=card.querySelector("[data-tech-fullscreen]");
- if(full){full.textContent=techFullscreen?"⤢ 退出放大":"⛶ 放大（保留分頁）";full.setAttribute("aria-pressed",String(techFullscreen))}
- const native=card.querySelector("[data-tech-native-fullscreen]");
- if(native){native.textContent=document.fullscreenElement?"⤢ 退出全螢幕":"⛶ 全螢幕";native.setAttribute("aria-pressed",String(Boolean(document.fullscreenElement)))}
+ if(full){full.textContent=techFullscreen?"⤢ 退出全螢幕":"⛶ 全螢幕（保留分頁）";full.setAttribute("aria-pressed",String(techFullscreen))}
  const opt=card.querySelector("[data-tech-controls-toggle]");
  if(opt){opt.textContent=techControlsHidden?"顯示選單":"隱藏選單";opt.setAttribute("aria-pressed",String(!techControlsHidden))}
  requestAnimationFrame(()=>{if(!techNewsWindowDrag)techNewsWindowPlace($("marketCrossCharts"))});
@@ -1543,35 +1549,11 @@ function refreshTechnicalFullscreenChrome(){
 function leaveTechnicalFullscreen(){
  if(!techFullscreen)return;
  techFullscreen=false;refreshTechnicalFullscreenChrome();
- if(document.fullscreenElement&&typeof document.exitFullscreen==="function"){
-  try{const p=document.exitFullscreen();if(p?.catch)p.catch(()=>{})}catch(e){}
- }
 }
-function nativeFullscreenButton(){
- const active=Boolean(document.fullscreenElement);
- return '<button type="button" class="technical-stack-fullscreen-btn technical-stack-native-btn" data-tech-native-fullscreen="1" aria-pressed="'+active+'" title="真正全螢幕：隱藏瀏覽器分頁及網址列">'+(active?"⤢ 退出全螢幕":"⛶ 全螢幕")+'</button>';
-}
-function toggleNativeTechnicalFullscreen(){
- if(document.fullscreenElement){
-  try{const p=document.exitFullscreen();if(p?.catch)p.catch(()=>{})}catch(e){}
-  return;
- }
- if(typeof document.documentElement?.requestFullscreen!=="function")return;
- techFullscreen=true;techControlsHidden=false;refreshTechnicalFullscreenChrome();
- try{const p=document.documentElement.requestFullscreen();if(p?.catch)p.catch(()=>refreshTechnicalFullscreenChrome())}catch(e){refreshTechnicalFullscreenChrome()}
-}
-document.addEventListener("fullscreenchange",refreshTechnicalFullscreenChrome);
 function toggleTechnicalFullscreen(){
  if(techFullscreen){leaveTechnicalFullscreen();return}
- // Maximize within the browser's content viewport, not the physical screen.
- // Keep Chrome tabs/address bar available and preserve state on tab switches.
  techFullscreen=true;techControlsHidden=false;
  refreshTechnicalFullscreenChrome();
- // Recover if an earlier version still owns native DOM fullscreen.
- // Never request native fullscreen; manual browser F11 is outside page control.
- if(document.fullscreenElement&&typeof document.exitFullscreen==="function"){
-  try{const pending=document.exitFullscreen();if(pending?.catch)pending.catch(()=>{})}catch(e){}
- }
 }
 function toggleTechnicalControls(){
  if(!techFullscreen)return;
@@ -2836,11 +2818,11 @@ function showHistory(){
    return '<small>'+esc(meta[0]+"｜"+meta[2]+"｜"+(rows?.length?rows.length+" 筆 · "+rows[0].date+" 至 "+rows.at(-1).date: (FEDWATCH_KEYS.includes(key)?"尚無已核實觀測":centerError||"載入中"))+(["月","季"].includes(meta[1])?"（日期為觀測期）":""))+source+(lag?' <strong style="color:#8a4b00">'+esc(lag)+'</strong>':"")+'</small>';
   }).join("<br>");
   const compareNote=paired?'<div style="color:'+rightColor+'">右軸｜'+esc(techSeriesName(c.right))+' · '+(indexed?'共同起點 100（'+base.date+'）':requestedIndex?'首個共同觀測日缺少正基值，顯示原始值':'原始值')+' <span data-tech-right-value></span></div>':"";
-  return {sessionScale,topCandles,rightByDate,rightY,paired,indexed,leftScale,rightScale,markup:'<div class="cross-row technical-stack-row technical-stack-inline-controls '+(compact?"technical-stack-compact":"technical-stack-standard")+(techFullscreen?" technical-stack-fullscreen":"")+(techFullscreen&&techControlsHidden?" technical-stack-controls-hidden":"")+'" data-cross-row="technicalStack"><div class="technical-stack-head technical-stack-head-with-ma"><div class="technical-stack-heading"><strong>三層技術分析圖｜上・中・下</strong><span class="technical-ui-revision">介面 V19.1</span><span class="technical-theme-version">白底專業看盤 · 市場分類選單 v2026.11.23</span><div class="technical-stack-instructions">上、中層可選不同市場指標，共用日期游標</div></div>'+overlayButtons+'<div class="technical-stack-top-actions"><button type="button" class="technical-stack-news-btn" data-tech-news-toggle aria-pressed="'+techNewsEnabled+'" title="黃金圓點：移入看頭條，點擊看新聞摘要與來源；公開事件選錄，非完整即時新聞">'+(techNewsEnabled?"圓點 ✓":"圓點關閉")+(techNewsEnabled?" "+news.groups.size:"")+'</button><button type="button" class="technical-stack-news-btn tech-news-open-btn" data-tech-news-open aria-expanded="'+techNewsListOpen+'">查看新聞（'+allNews.length+'）</button><span class="tech-public-news-status" title="僅載入獨立核准的公開新聞，不直接讀取私人媒體資料。">'+esc(techNewsFeedLabel())+'</span>'+chartSortControls("technicalStack","三層技術分析圖")+'<div class="technical-stack-fullscreen-windows" role="group" aria-label="全螢幕圖表時間範圍"><span class="technical-stack-group-label">期間</span>'+Object.keys(chartWindows).map(n=>'<button type="button" data-tech-window="'+n+'" class="'+(!rangeCustom&&chartDays===n?"active":"")+'" aria-pressed="'+(!rangeCustom&&chartDays===n)+'">'+chartWindows[n]+'</button>').join("")+'</div><button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1" aria-pressed="'+(!techControlsHidden)+'">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch" role="group" aria-label="三層技術圖顯示模式"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'" aria-pressed="'+compact+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'" aria-pressed="'+(!compact)+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1" aria-pressed="'+techFullscreen+'">'+(techFullscreen?"⤢ 退出放大":"⛶ 放大（保留分頁）") +'</button>'+nativeFullscreenButton()+'</div></div>'+directNote+currentDayNote+'<div class="technical-stack-body"><div class="technical-stack-plot tech-osc-plot">'+svg+'<div class="tech-news-tooltip" data-tech-news-tooltip role="tooltip" hidden></div><div class="tech-news-readout" data-tech-news-readout hidden></div><div class="tech-news-list" data-tech-news-list'+(techNewsListOpen?"":" hidden")+' >'+techNewsListMarkup(allNews,news)+'</div>'+techOscControls(c.oscillator,oscSetting,100*((panel[1].end+panel[2].start)/2)/svgBottom)+'</div><aside class="technical-stack-sidebar" aria-label="三層圖資料選擇">'+controls+'</aside></div>'+rangeNavigator(navDays,start,end)+readouts+'<details class="technical-stack-source-details"><summary>資料來源與指標說明</summary>'+(oscLegend?'<small class="tech-osc-legend">'+esc(oscLegend)+'</small>':"")+compareNote+reportMenu+centerNote+'</details>'+details+'</div>',top,middle,osc,bb,ma,c,bottomKey,oscParams,ys,panel,changes,news};
+  return {sessionScale,topCandles,rightByDate,rightY,paired,indexed,leftScale,rightScale,markup:'<div class="cross-row technical-stack-row technical-stack-inline-controls '+(compact?"technical-stack-compact":"technical-stack-standard")+(techFullscreen?" technical-stack-fullscreen":"")+(techFullscreen&&techControlsHidden?" technical-stack-controls-hidden":"")+'" data-cross-row="technicalStack"><div class="technical-stack-head technical-stack-head-with-ma"><div class="technical-stack-heading"><strong>三層技術分析圖｜上・中・下</strong><span class="technical-ui-revision">介面 V19.2</span><span class="technical-theme-version">白底專業看盤 · 市場分類選單 v2026.11.23</span><div class="technical-stack-instructions">上、中層可選不同市場指標，共用日期游標</div></div>'+overlayButtons+'<div class="technical-stack-top-actions"><button type="button" class="technical-stack-news-btn" data-tech-news-toggle aria-pressed="'+techNewsEnabled+'" title="黃金圓點：移入看頭條，點擊看新聞摘要與來源；公開事件選錄，非完整即時新聞">'+(techNewsEnabled?"圓點 ✓":"圓點關閉")+(techNewsEnabled?" "+news.groups.size:"")+'</button><button type="button" class="technical-stack-news-btn tech-news-open-btn" data-tech-news-open aria-expanded="'+techNewsListOpen+'">查看新聞（'+allNews.length+'）</button><span class="tech-public-news-status" title="僅載入獨立核准的公開新聞，不直接讀取私人媒體資料。">'+esc(techNewsFeedLabel())+'</span>'+chartSortControls("technicalStack","三層技術分析圖")+'<div class="technical-stack-fullscreen-windows" role="group" aria-label="全螢幕圖表時間範圍"><span class="technical-stack-group-label">期間</span>'+Object.keys(chartWindows).map(n=>'<button type="button" data-tech-window="'+n+'" class="'+(!rangeCustom&&chartDays===n?"active":"")+'" aria-pressed="'+(!rangeCustom&&chartDays===n)+'">'+chartWindows[n]+'</button>').join("")+'</div><button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1" aria-pressed="'+(!techControlsHidden)+'">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch" role="group" aria-label="三層技術圖顯示模式"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'" aria-pressed="'+compact+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'" aria-pressed="'+(!compact)+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1" aria-pressed="'+techFullscreen+'">'+(techFullscreen?"⤢ 退出全螢幕":"⛶ 全螢幕（保留分頁）") +'</button>'+'</div></div>'+directNote+currentDayNote+'<div class="technical-stack-body"><div class="technical-stack-plot tech-osc-plot">'+svg+'<div class="tech-news-tooltip" data-tech-news-tooltip role="tooltip" hidden></div><div class="tech-news-readout" data-tech-news-readout hidden></div><div class="tech-news-list" data-tech-news-list'+(techNewsListOpen?"":" hidden")+' >'+techNewsListMarkup(allNews,news)+'</div>'+techOscControls(c.oscillator,oscSetting,100*((panel[1].end+panel[2].start)/2)/svgBottom)+'</div><aside class="technical-stack-sidebar" aria-label="三層圖資料選擇">'+controls+'</aside></div>'+rangeNavigator(navDays,start,end)+readouts+'<details class="technical-stack-source-details"><summary>資料來源與指標說明</summary>'+(oscLegend?'<small class="tech-osc-legend">'+esc(oscLegend)+'</small>':"")+compareNote+reportMenu+centerNote+'</details>'+details+'</div>',top,middle,osc,bb,ma,c,bottomKey,oscParams,ys,panel,changes,news};
  })();
 
  const newsReadState=techNewsReadState(host);
- host.innerHTML=chartOrder.map(k=>{if(k==="technicalStack")return technicalStack.markup;const selectedSeries=series.find(item=>item.key===k);return selectedSeries?renderRow(selectedSeries):""}).join("");
+ host.innerHTML=technicalEmbed?technicalStack.markup:chartOrder.map(k=>{if(k==="technicalStack")return technicalStack.markup;const selectedSeries=series.find(item=>item.key===k);return selectedSeries?renderRow(selectedSeries):""}).join("");
  chartContext={start,end,series,dates:[...new Set([...uniqueDays,...technicalStack.sessionScale.days])].sort(),x:X,timelineDays,technicalStack};
  const counts=series.map(s=>s.label+":"+s.rows.length).join("｜");
  note.textContent="顯示範圍："+(customIndices?"自訂區間":longWindow?(chartDays==="max"?"Max 全部歷史":"最近 "+chartWindows[chartDays]):"最近 "+chartDays+" 個已收盤台股交易日")+"（"+new Date(start).toISOString().slice(0,10)+" 至 "+new Date(end).toISOString().slice(0,10)+"）；盤中暫定 K 線可能另顯示當日。外資買賣超及外資累積買賣超均採用 market-history.json 的逐日資料。外資累積值以 2025/11/20 收盤為零，切換圖表區間時沿用同一基準。個別指標可獨立開關 MA5／MA20／MA60／MA240；各均線依最近 5／20／60／240 筆有效觀測計算，無足夠資料時顯示「—」、不造值。Y 軸恢復 2026/11/18 原始比例：SVG 高度 190，繪圖跨度 116；指標各自顯示原始單位，不修改原始資料，圖表期間也不刪除永久歷史母檔。"+(chartMode==="indexed"?" 個別原始值可切換起點=100，買賣超及利差維持原單位。":"")+(marketHistoryError?" 歷史資料提示："+marketHistoryError:"");
@@ -3022,7 +3004,11 @@ function techMeasureRefresh(){
  for(const axis of axes){
   const group=add(body,"div","tech-measure-axis","");
   add(group,"span","tech-measure-axis-label",axis.name+" "+techSeriesName(axis.key));
-  for(const value of axis.values)add(group,"strong","tech-measure-value",Number.isFinite(value)?techReadout(axis.key,value):"—");
+  for(const value of axis.values){
+   const formatted=Number.isFinite(value)?techReadout(axis.key,value):"—";
+   const suffix=axis.key==="dayTradeTurnoverSharePct"&&Number.isFinite(value)&&!formatted.includes("%")?"%":"";
+   add(group,"strong","tech-measure-value",formatted+suffix);
+  }
   const [from,to]=axis.values,delta=Number.isFinite(from)&&Number.isFinite(to)?to-from:null;
   const pct=delta!==null&&from!==0?delta/Math.abs(from)*100:null;
   for(const [i,value] of [delta,pct].entries()){
@@ -3133,8 +3119,6 @@ crossHost.addEventListener("click",event=>{
   if(!techOscSet("custom",p,levels))box.querySelector("[data-tech-osc-error]").textContent="參數須為 1–240 整數；MACD 快線小於慢線；RSI 參考線須遞增且在 0–100。";
   return;
  }
- const nativeBtn=event.target.closest?.("[data-tech-native-fullscreen]");
- if(nativeBtn){event.preventDefault();toggleNativeTechnicalFullscreen();return}
  const fullscreenBtn=event.target.closest?.("[data-tech-fullscreen]");
  if(fullscreenBtn){event.preventDefault();toggleTechnicalFullscreen();return}
  const controlBtn=event.target.closest?.("[data-tech-controls-toggle]");
