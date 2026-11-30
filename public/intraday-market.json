@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-intraday",
-  "generatedAt": "2026-11-30T17:47:41+00:00",
-  "asOfTaipei": "2026-12-01T01:47:41+08:00",
+  "generatedAt": "2026-11-30T18:06:50+00:00",
+  "asOfTaipei": "2026-12-01T02:06:50+08:00",
   "refreshIntentMinutes": 5,
   "actualQuoteDelayVaries": true,
   "tradingSessions": "TAIEX 09:00-13:30 Asia/Taipei; SP500 09:30-16:00 America/New_York",
@@ -360,10 +360,10 @@
       "sourceDelayMinutes": 0,
       "latest": {
         "open": 7328.27,
-        "high": 7350.54,
+        "high": 7365.3398,
         "low": 7304.9399,
-        "close": 7345.0801,
-        "lastCandleTime": "2026-11-30T12:40:00-05:00"
+        "close": 7356.8999,
+        "lastCandleTime": "2026-11-30T13:00:00-05:00"
       },
       "candles": [
         {
@@ -638,6 +638,34 @@
           "high": 7346.2002,
           "low": 7342.6699,
           "close": 7345.0801
+        },
+        {
+          "time": "2026-11-30T12:45:00-05:00",
+          "open": 7345.1099,
+          "high": 7345.79,
+          "low": 7339.75,
+          "close": 7343.48
+        },
+        {
+          "time": "2026-11-30T12:50:00-05:00",
+          "open": 7343.3301,
+          "high": 7361.3901,
+          "low": 7343.3301,
+          "close": 7360.96
+        },
+        {
+          "time": "2026-11-30T12:55:00-05:00",
+          "open": 7360.9302,
+          "high": 7365.3398,
+          "low": 7357.7998,
+          "close": 7360.6802
+        },
+        {
+          "time": "2026-11-30T13:00:00-05:00",
+          "open": 7360.5698,
+          "high": 7361.6802,
+          "low": 7355.3701,
+          "close": 7356.8999
         }
       ],
       "turnoverYiTwd": null,
@@ -646,7 +674,7 @@
       "projectionIsEstimate": false,
       "turnoverStatus": "unavailable_not_inferred_from_shares",
       "note": "OHLC are 5-minute provisional candles, not official closing values. Volume is monetary turnover (億元), never index share count.",
-      "quoteAgeMinutes": 7.7
+      "quoteAgeMinutes": 6.8
     }
   },
   "updatedMarkets": [
