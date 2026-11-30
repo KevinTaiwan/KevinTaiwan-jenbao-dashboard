@@ -7,12 +7,12 @@
     "intraday-market.json": "5a40a53769ab35fc7dc81d5558036c20b9ddc37cab151a3d37daa8fdac831159",
     "market-center-history.json": "64e56633344282c9ca36295a72ef2fdcb47080b42247501288d4e4f8c7127ae1",
     "market-data.json": "8ae1d67d01a8bbd757970f8fbd4314dcdfc6bcf83b582e82c8bbb12d458c95bf",
-    "market-history.json": "40f4d16c56c9e194e13eaa85cde69e69b4edc52e61d7e909c2b1fb239e421e60",
+    "market-history.json": "a3c7728d8fae7ba12ef86f6c4ed79dadee6c398a85927cfb42f3c10bcbbbc723",
     "public-news-events.json": "26a2e03f56cc40d4e7fd4064656fe7f04fceed03bd3e9e5f6b72efd1542846e7"
   },
-  "publicFingerprint": "59d969f0a8dab65b5892b4ba626842fe677f99e98e429d40d03b5879dc84c0b8",
+  "publicFingerprint": "0d55238f1855612184c8d5ac3dd2d0f7b4ce4de3a8ec41a69fa4ac34c3eac9bd",
   "schemaVersion": 1,
-  "workflowRunId": 46407007731,
-  "sourceCommit": "51b86d7337e7acf7f2a8c540b09cbad04918bf4c",
-  "deployedAt": "2026-11-30T11:13:43.374076+00:00"
+  "workflowRunId": 46414122645,
+  "sourceCommit": "dc97c11fe2df2b2f933d519084a05e157765b19c",
+  "deployedAt": "2026-11-30T11:59:45.153454+00:00"
 }
