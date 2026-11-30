@@ -98,6 +98,7 @@ class GoldCsvLinks(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.current=None
         self.links=[]
+        self.year_pages={}
     def handle_starttag(self,tag,attrs):
         if tag=="a":
             a=dict(attrs)
@@ -110,6 +111,12 @@ class GoldCsvLinks(HTMLParser):
             self.current=None
             label=" ".join(parts).lower()
             path=href.lower()
+            try:
+                url=gold_source_url(href)
+                suffix=urllib.parse.urlsplit(url).path.rstrip("/").split("/")
+                if len(suffix)==3 and suffix[1]=="xauusd-historical-data" and suffix[2].isdigit() and 2020<=int(suffix[2])<=TODAY.year:
+                    self.year_pages[int(suffix[2])]=url
+            except ValueError:pass
             if href and ("csv" in path or "csv" in label) and ("daily" in label or "daily" in path or "1d" in path) and not any(k in label+" "+path for k in ("hourly","15m","1h","intraday")):
                 try:self.links.append(gold_source_url(href))
                 except ValueError:pass
@@ -145,6 +152,60 @@ def gold_spot_overlap(found,original):
         raise ValueError("XAU/USD overlap mismatch "+str(matches)+"/"+str(len(common)))
     return {d:v for d,v in found.items() if d not in old}
 
+def gold_annual_rows(found,year,cutoff):
+    if not found or any(dt.date.fromisoformat(d).year!=year for d in found):
+        raise ValueError("Annual XAU/USD date outside requested year")
+    if year<cutoff.year and (len(found)<240 or min(found)>f"{year}-01-10" or max(found)<f"{year}-12-20"):
+        raise ValueError("Incomplete annual XAU/USD coverage")
+    return found
+
+def fetch_gold_year(page,year,cutoff):
+    # Verify the year page and its explicit CSV link; never guess a data URL.
+    parser=GoldCsvLinks()
+    parser.feed(download(page,timeout=18))
+    expected=f"xauusd-daily-{year}.csv"
+    links=[u for u in parser.links if urllib.parse.urlsplit(u).path.rsplit("/",1)[-1]==expected]
+    if len(set(links))!=1:raise ValueError("Missing or ambiguous annual XAU/USD CSV "+str(year))
+    url=links[0]
+    return url,gold_annual_rows(parse_gold_spot_csv(download(url,timeout=18),cutoff),year,cutoff)
+
+def extend_gold_history(original,recent,year_pages,cutoff):
+    # Anchor the same provider's annual family with two overlapping years
+    # before accepting earlier disjoint years. Never overwrite archived closes.
+    working=dict(original)
+    working.update(recent)
+    updates=dict(recent)
+    last_year=cutoff.year
+    if last_year<2025:return updates
+    needed=[y for y in range(2020,last_year) if
+        sum(d.startswith(str(y)+"-") for d in working)<240]
+    if not needed:return updates
+    anchors=[last_year,last_year-1]
+    annual={}
+    for year in anchors:
+        if year not in year_pages:raise ValueError("Missing annual anchor page "+str(year))
+        url,found=fetch_gold_year(year_pages[year],year,cutoff)
+        common=set(found)&set(working)
+        gold_spot_overlap(found,list(working.items()))
+        annual[year]=(url,found,len(common))
+    for year in sorted(set(needed)|set(anchors),reverse=True):
+        try:
+            if year in annual:url,found,overlap=annual[year]
+            else:
+                if year not in year_pages:raise ValueError("Missing annual page")
+                url,found=fetch_gold_year(year_pages[year],year,cutoff)
+                common=set(found)&set(working)
+                overlap=len(common)
+                # Even one conflicting shared date is enough to reject a year.
+                if any(abs(working[d]-found[d])>0.01 for d in common):
+                    raise ValueError("Annual XAU/USD overlapping price mismatch")
+            new={d:v for d,v in found.items() if d not in working}
+            working.update(new);updates.update(new)
+            print("GOLD SPOT ANNUAL PASS",json.dumps({"year":year,"source":url,"observed":len(found),"overlap":overlap,"added":len(new),"first":min(found),"last":max(found)},ensure_ascii=False),flush=True)
+        except Exception as error:
+            print("GOLD SPOT ANNUAL WARN",json.dumps({"year":year,"error":str(error)[:160]},ensure_ascii=False),flush=True)
+    return updates
+
 def test_gold_spot():
     body="date,open,high,low,close\n2026-11-23,3500,3600,3400,3550\n2026-11-24,3550,3650,3500,3600\n2026-11-25,3600,3650,3500,3550\n2026-11-26,3550,3600,3500,3550\n2026-11-27,3550,3650,3500,3600\n2026-11-30,3600,3700,3550,3650\n"
     found=parse_gold_spot_csv(body,dt.date(2026,11,27))
@@ -159,6 +220,15 @@ def test_gold_spot():
     else:raise RuntimeError("Gold source mismatch accepted")
     p=GoldCsvLinks();p.feed('<a href="/xau-daily.csv">XAU/USD daily bars</a><a href="/xau-hourly.csv">hourly bars</a><a href="https://example.com/daily.csv">daily</a>')
     if p.links!=["https://metalcharts.org/xau-daily.csv"]:raise RuntimeError("Gold link filter failed")
+    p=GoldCsvLinks();p.feed('<a href="/xauusd-historical-data/2025">2025</a><a href="https://example.com/xauusd-historical-data/2024">2024</a>')
+    if p.year_pages!={2025:"https://metalcharts.org/xauusd-historical-data/2025"}:raise RuntimeError("Annual page filter failed")
+    for wrong in (2025,):
+        try:gold_annual_rows(found,wrong,dt.date(2026,11,27))
+        except ValueError:pass
+        else:raise RuntimeError("Annual date rejection failed")
+    try:gold_annual_rows({"2025-01-02":2500},2025,dt.date(2026,11,27))
+    except ValueError:pass
+    else:raise RuntimeError("Incomplete annual history accepted")
     print("GOLD SPOT OFFLINE GATE PASS",flush=True)
 
 def fetch_gold_spot(original):
@@ -177,6 +247,12 @@ def fetch_gold_spot(original):
             found=parse_gold_spot_csv(download(url,timeout=18),cutoff)
             new=gold_spot_overlap(found,original)
             print("GOLD SPOT SOURCE PASS",json.dumps({"source":url,"observed":len(found),"added":len(new),"last":max(found)},ensure_ascii=False),flush=True)
+            try:
+                new=extend_gold_history(original,new,parser.year_pages,cutoff)
+            except Exception as error:
+                print("GOLD SPOT ANNUAL WARN",json.dumps({"error":str(error)[:240]},ensure_ascii=False),flush=True)
+            combined=dict(original);combined.update(new)
+            print("GOLD SPOT COVERAGE",json.dumps({"observations":len(combined),"added":len(new),"first":min(combined),"last":max(combined),"annual_public_target":2020},ensure_ascii=False),flush=True)
             return new
         except Exception as error:errors.append(str(error)[:160])
     raise ValueError("MetalCharts daily CSV rejected: "+"; ".join(errors))
