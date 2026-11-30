@@ -1749,6 +1749,42 @@ function techKd(ohlcRows,period=9,smoothK=3,smoothD=3){
  }
  return out;
 }
+// Patch B: use exactly the same chronological observations as techRolling.
+// The next update removes rows[length - n], NOT a future invented trading date.
+function techMaDeductionRows(rows, overlays) {
+ const last=rows.at(-1);
+ if(!last||!Number.isFinite(last.value))return [];
+ const periods=[5,10,20,60,120,240];
+ const colors=["#e59c00","#dc4b6a","#2869cc","#26813e","#946326","#7741ca"];
+ return periods.flatMap((n,i)=>{
+  if(!overlays["ma"+n]||rows.length<n)return [];
+  const row=rows[rows.length-n];
+  if(!row||!Number.isFinite(row.value)||!row.date)return [];
+  return [{n,date:row.date,value:row.value,color:colors[i],asOf:last.date,provisional:last.provisional===true,cutoffProvisional:row.provisional===true}];
+ });
+}
+function techMaDeductionMarkup(rows, overlays, scale, panel, visibleDates) {
+ const points=techMaDeductionRows(rows,overlays)
+  .filter(p=>scale.positions.has(p.date)&&visibleDates.has(p.date))
+  .map(p=>({...p,x:scale.x(p.date)})).filter(p=>Number.isFinite(p.x)).sort((a,b)=>a.x-b.x);
+ if(!points.length)return "";
+ const lanes=[];
+ return '<g data-tech-ma-deductions="1" aria-label="下一筆均線扣抵點">'+points.map(p=>{
+  const width=p.n>=100?26:20, half=width/2;
+  const cx=Math.max(38+half,Math.min(758-half,p.x));
+  let lane=lanes.findIndex(end=>cx-half>end+3);
+  if(lane<0)lane=lanes.length;
+  lanes[lane]=cx+half;
+  const cy=panel.end-9-lane*14;
+  if(cy-6<panel.start)return '';
+  const title='MA'+p.n+' 下一筆扣抵｜'+p.date+'｜扣抵值 '+historyFormat(p.value,2)+(p.cutoffProvisional?'（暫定）':'')+'｜基準 '+p.asOf+(p.provisional?'（暫定）':'')+'｜下一筆高於扣抵值則均線上升，低於則下降，相同則持平';
+  return '<g data-tech-ma-deduction="'+p.n+'" data-deduction-date="'+esc(p.date)+'" data-deduction-as-of="'+esc(p.asOf)+'" data-deduction-value="'+p.value+'" data-deduction-provisional="'+p.provisional+'" tabindex="0" role="img" aria-label="'+esc(title)+'">'+
+   '<title>'+esc(title)+'</title><line x1="'+p.x+'" x2="'+cx+'" y1="'+panel.end+'" y2="'+(cy+6)+'" stroke="'+p.color+'" stroke-width=".8"/>'+
+   '<rect x="'+(cx-half)+'" y="'+(cy-6)+'" width="'+width+'" height="12" rx="3" fill="#fff" stroke="'+p.color+'" stroke-width="1.1"/>'+
+   '<text x="'+cx+'" y="'+(cy+3)+'" text-anchor="middle" font-size="9" font-weight="700" fill="'+p.color+'" pointer-events="none">'+p.n+'</text></g>';
+ }).join('')+'</g>';
+}
+
 function techRolling(rows,n){
  const out=[],window=[];let sum=0;
  for(const r of rows){
@@ -2786,6 +2822,8 @@ function showHistory(){
   };
   const priceLines=(techIsCandle(c.top)?drawCandles(topCandles,ys[0]):line(top,"value",ys[0],"#1178a1",2.8))+(c.overlays.bb?line(upper,"value",ys[0],"#9d4edd",1.4,"5 4")+line(lower,"value",ys[0],"#9d4edd",1.4,"5 4"):"")+
    ma.map((m,i)=>c.overlays["ma"+m.n]?line(m.rows,"value",ys[0],["#e59c00","#dc4b6a","#2869cc","#26813e","#946326","#7741ca"][i],1.15,""):"").join("");
+  const deductionRows=fullTop;
+  const maDeductionMarkup=techMaDeductionMarkup(deductionRows??[],c.overlays,sessionScale,panel[0],new Set(top.map(r=>r.date)));
   const middleDisplay=middle.filter(r=>sessionScale.positions.has(r.date));
   const oscDisplay=osc.filter(r=>sessionScale.positions.has(r.date));
   const midBars=["creditCallAmountTwd","foreignNetYi","marginDailyYi","marketTurnoverYiTwd","turnoverWithDayTrade"].includes(c.middle);
@@ -2876,7 +2914,7 @@ function showHistory(){
     '<g data-tech-hover-compact visibility="hidden"><rect x="301" y="1" width="194" height="25" rx="3" fill="#f3f8fc" stroke="#a1b2c1" stroke-width=".7"/>'+
     '<text data-tech-compact-text x="398" y="11" text-anchor="middle" font-size="10" fill="#23435f" font-weight="700">—</text><text data-tech-compact-change x="398" y="22" text-anchor="middle" font-size="8.5" font-weight="600">—</text></g>'+
     '</g>';
-   const svg='<svg class="cross-svg technical-stack-svg" data-tech-svg="1" viewBox="-72 0 912 '+svgBottom+'" preserveAspectRatio="none" role="img" aria-label="三層技術分析，與十四張圖共用時間游標"><rect x="-72" y="0" width="912" height="'+svgBottom+'" fill="#ffffff"/>'+grid+verticalGrid+labels+maintenanceHint+priceLines+rightPlot+topRatio+midLines+midRatioLine+midRightAxis +missingMoney+oscLines+cross+'<line class="cross-cursor-line" x1="38" x2="38" y1="22" y2="'+panel[2].end+'"/>'+xticks+hoverMarkup+news.markup+'</svg>';
+   const svg='<svg class="cross-svg technical-stack-svg" data-tech-svg="1" viewBox="-72 0 912 '+svgBottom+'" preserveAspectRatio="none" role="img" aria-label="三層技術分析，與十四張圖共用時間游標"><rect x="-72" y="0" width="912" height="'+svgBottom+'" fill="#ffffff"/>'+grid+verticalGrid+labels+maintenanceHint+priceLines+rightPlot+topRatio+maDeductionMarkup+midLines+midRatioLine+midRightAxis +missingMoney+oscLines+cross+'<line class="cross-cursor-line" x1="38" x2="38" y1="22" y2="'+panel[2].end+'"/>'+xticks+hoverMarkup+news.markup+'</svg>';
   const latestDaily=topCandles.at(-1);
    const goldSelected=[c.top,c.right,c.middle,bottomKey].some(k=>k==="goldSpot"||k==="goldSpotK");
    const goldNote=goldSelected?'<div class="technical-current-day" role="status">黃金現貨｜<a href="https://metalcharts.org/xauusd-historical-data" target="_blank" rel="noopener noreferrer">MetalCharts 來源</a>｜'+(localGoldOhlc.length?esc("本機 OHLC "+localGoldOhlc.length+" 筆 "+localGoldOhlc[0].date+" 至 "+localGoldOhlc.at(-1).date+"；未上傳"):"K 線待匯入已獲授權日線 CSV；不以收盤價偽造 OHLC")+'</div>':"";
@@ -2911,7 +2949,7 @@ function showHistory(){
    return '<small>'+esc(meta[0]+"｜"+meta[2]+"｜"+(rows?.length?rows.length+" 筆 · "+rows[0].date+" 至 "+rows.at(-1).date: (FEDWATCH_KEYS.includes(key)?"尚無已核實觀測":centerError||"載入中"))+(["月","季"].includes(meta[1])?"（日期為觀測期）":""))+source+(lag?' <strong style="color:#8a4b00">'+esc(lag)+'</strong>':"")+'</small>';
   }).join("<br>");
   const compareNote=paired?'<div style="color:'+rightColor+'">右軸｜'+esc(techSeriesName(c.right))+' · '+(indexed?'共同起點 100（'+base.date+'）':requestedIndex?'首個共同觀測日缺少正基值，顯示原始值':'原始值')+' <span data-tech-right-value></span></div>':"";
-  return {sessionScale,topCandles,rightByDate,rightY,paired,indexed,leftScale,rightScale,markup:'<div class="cross-row technical-stack-row technical-stack-inline-controls '+(compact?"technical-stack-compact":"technical-stack-standard")+(techFullscreen?" technical-stack-fullscreen":"")+(techFullscreen&&techControlsHidden?" technical-stack-controls-hidden":"")+'" data-cross-row="technicalStack"><div class="technical-stack-head technical-stack-head-with-ma"><div class="technical-stack-heading"><strong>三層技術分析圖｜上・中・下</strong><span class="technical-ui-revision">介面 V19.2.6</span><span class="technical-theme-version">白底專業看盤 · 市場分類選單 v2026.11.23</span><div class="technical-stack-instructions">上、中層可選不同市場指標，共用日期游標</div></div>'+overlayButtons+'<div class="technical-stack-top-actions"><button type="button" class="technical-stack-news-btn" data-oas-import title="匯入獲授權的 V15-IG-OAS-001_raw_history.csv；僅本機記憶體、不上傳">'+(Object.keys(privateOasRows).length?"公司債 "+Object.keys(privateOasRows).length+"/9":"匯入公司債 CSV")+'</button><button type="button" class="technical-stack-news-btn" data-gold-import title="僅匯入有權使用的 XAU/USD 日線 OHLC CSV，本機記憶體、不上傳">'+(localGoldOhlc.length?"黃金 OHLC "+localGoldOhlc.length:"匯入黃金 OHLC")+'</button><button type="button" class="technical-stack-news-btn" data-tech-news-toggle aria-pressed="'+techNewsEnabled+'" title="黃金圓點：移入看頭條，點擊看新聞摘要與來源；公開事件選錄，非完整即時新聞">'+(techNewsEnabled?"圓點 ✓":"圓點關閉")+(techNewsEnabled?" "+news.groups.size:"")+'</button><button type="button" class="technical-stack-news-btn tech-news-open-btn" data-tech-news-open aria-expanded="'+techNewsListOpen+'">查看新聞（'+allNews.length+'）</button><span class="tech-public-news-status" title="僅載入獨立核准的公開新聞，不直接讀取私人媒體資料。">'+esc(techNewsFeedLabel())+'</span>'+chartSortControls("technicalStack","三層技術分析圖")+'<div class="technical-stack-fullscreen-windows" role="group" aria-label="全螢幕圖表時間範圍"><span class="technical-stack-group-label">期間</span>'+Object.keys(chartWindows).map(n=>'<button type="button" data-tech-window="'+n+'" class="'+(!rangeCustom&&chartDays===n?"active":"")+'" aria-pressed="'+(!rangeCustom&&chartDays===n)+'">'+chartWindows[n]+'</button>').join("")+'</div><button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1" aria-pressed="'+(!techControlsHidden)+'">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch" role="group" aria-label="三層技術圖顯示模式"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'" aria-pressed="'+compact+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'" aria-pressed="'+(!compact)+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1" aria-pressed="'+techFullscreen+'">'+(techFullscreen?"⤢ 退出全螢幕":"⛶ 全螢幕（保留分頁）") +'</button>'+'</div></div>'+directNote+currentDayNote+'<div class="technical-stack-body"><div class="technical-stack-plot tech-osc-plot">'+svg+'<div class="tech-news-tooltip" data-tech-news-tooltip role="tooltip" hidden></div><div class="tech-news-readout" data-tech-news-readout hidden></div><div class="tech-news-list" data-tech-news-list'+(techNewsListOpen?"":" hidden")+' >'+techNewsListMarkup(allNews,news)+'</div>'+techOscControls(c.oscillator,oscSetting,100*((panel[1].end+panel[2].start)/2)/svgBottom)+'</div><aside class="technical-stack-sidebar" aria-label="三層圖資料選擇">'+controls+'</aside></div>'+rangeNavigator(navDays,start,end)+readouts+'<details class="technical-stack-source-details"><summary>資料來源與指標說明</summary>'+(oscLegend?'<small class="tech-osc-legend">'+esc(oscLegend)+'</small>':"")+compareNote+reportMenu+centerNote+'</details>'+details+'</div>',top,middle,osc,bb,ma,c,bottomKey,oscParams,ys,panel,changes,news};
+  return {sessionScale,topCandles,rightByDate,rightY,paired,indexed,leftScale,rightScale,markup:'<div class="cross-row technical-stack-row technical-stack-inline-controls '+(compact?"technical-stack-compact":"technical-stack-standard")+(techFullscreen?" technical-stack-fullscreen":"")+(techFullscreen&&techControlsHidden?" technical-stack-controls-hidden":"")+'" data-cross-row="technicalStack"><div class="technical-stack-head technical-stack-head-with-ma"><div class="technical-stack-heading"><strong>三層技術分析圖｜上・中・下</strong><span class="technical-ui-revision">介面 V19.2.7</span><span class="technical-theme-version">白底專業看盤 · 市場分類選單 v2026.11.23</span><div class="technical-stack-instructions">上、中層可選不同市場指標，共用日期游標</div></div>'+overlayButtons+'<div class="technical-stack-top-actions"><button type="button" class="technical-stack-news-btn" data-oas-import title="匯入獲授權的 V15-IG-OAS-001_raw_history.csv；僅本機記憶體、不上傳">'+(Object.keys(privateOasRows).length?"公司債 "+Object.keys(privateOasRows).length+"/9":"匯入公司債 CSV")+'</button><button type="button" class="technical-stack-news-btn" data-gold-import title="僅匯入有權使用的 XAU/USD 日線 OHLC CSV，本機記憶體、不上傳">'+(localGoldOhlc.length?"黃金 OHLC "+localGoldOhlc.length:"匯入黃金 OHLC")+'</button><button type="button" class="technical-stack-news-btn" data-tech-news-toggle aria-pressed="'+techNewsEnabled+'" title="黃金圓點：移入看頭條，點擊看新聞摘要與來源；公開事件選錄，非完整即時新聞">'+(techNewsEnabled?"圓點 ✓":"圓點關閉")+(techNewsEnabled?" "+news.groups.size:"")+'</button><button type="button" class="technical-stack-news-btn tech-news-open-btn" data-tech-news-open aria-expanded="'+techNewsListOpen+'">查看新聞（'+allNews.length+'）</button><span class="tech-public-news-status" title="僅載入獨立核准的公開新聞，不直接讀取私人媒體資料。">'+esc(techNewsFeedLabel())+'</span>'+chartSortControls("technicalStack","三層技術分析圖")+'<div class="technical-stack-fullscreen-windows" role="group" aria-label="全螢幕圖表時間範圍"><span class="technical-stack-group-label">期間</span>'+Object.keys(chartWindows).map(n=>'<button type="button" data-tech-window="'+n+'" class="'+(!rangeCustom&&chartDays===n?"active":"")+'" aria-pressed="'+(!rangeCustom&&chartDays===n)+'">'+chartWindows[n]+'</button>').join("")+'</div><button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1" aria-pressed="'+(!techControlsHidden)+'">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch" role="group" aria-label="三層技術圖顯示模式"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'" aria-pressed="'+compact+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'" aria-pressed="'+(!compact)+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1" aria-pressed="'+techFullscreen+'">'+(techFullscreen?"⤢ 退出全螢幕":"⛶ 全螢幕（保留分頁）") +'</button>'+'</div></div>'+directNote+currentDayNote+'<div class="technical-stack-body"><div class="technical-stack-plot tech-osc-plot">'+svg+'<div class="tech-news-tooltip" data-tech-news-tooltip role="tooltip" hidden></div><div class="tech-news-readout" data-tech-news-readout hidden></div><div class="tech-news-list" data-tech-news-list'+(techNewsListOpen?"":" hidden")+' >'+techNewsListMarkup(allNews,news)+'</div>'+techOscControls(c.oscillator,oscSetting,100*((panel[1].end+panel[2].start)/2)/svgBottom)+'</div><aside class="technical-stack-sidebar" aria-label="三層圖資料選擇">'+controls+'</aside></div>'+rangeNavigator(navDays,start,end)+readouts+'<details class="technical-stack-source-details"><summary>資料來源與指標說明</summary>'+(oscLegend?'<small class="tech-osc-legend">'+esc(oscLegend)+'</small>':"")+compareNote+reportMenu+centerNote+'</details>'+details+'</div>',top,middle,osc,bb,ma,c,bottomKey,oscParams,ys,panel,changes,news};
  })();
 
  const newsReadState=techNewsReadState(host);
@@ -3605,7 +3643,7 @@ setInterval(()=>{if(!document.hidden)fetchIntradayMarket()},90000);
 setInterval(()=>{if(!document.hidden)sync(true)},300000);
 
 // Live public chart build check. No Library records or private data are fetched here.
-const TECH_LIVE_VERSION="V19.2.6";
+const TECH_LIVE_VERSION="V19.2.7";
 const TECH_LIVE_URL="https://kevintaiwan.github.io/KevinTaiwan-jenbao-dashboard/";
 const TECH_LIVE_STATE="jb-tech-live-reload-v1";
 function newerVersion(a,b){const parse=v=>/^V\d+\.\d+\.\d+$/.test(v)?v.slice(1).split(".").map(Number):null;const x=parse(a),y=parse(b);if(!x||!y)return false;for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i]}return false}
