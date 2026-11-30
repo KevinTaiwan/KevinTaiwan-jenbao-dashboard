@@ -841,33 +841,44 @@ function parseYahooDayQuote(doc,source){
   turnoverYiTwd:null,turnoverStatus:"unavailable_not_inferred_from_shares",
   quoteAgeMinutes:Math.max(0,Math.round((Date.now()-latestTime)/60000))};
 }
+function aggregateCnyesSession(minute,day,now){
+ const start=Date.parse(day+"T09:00:00+08:00"),end=Math.min(now,start+16200000);
+ const points=new Map();
+ for(let i=0;i<(minute?.t?.length??0);i++){
+  const t=minute.t[i]*1000,open=minute.o?.[i],high=minute.h?.[i],low=minute.l?.[i],close=minute.c?.[i];
+  if(!Number.isFinite(t)||t<start||t>end||t%60000!==0||![open,high,low,close].every(v=>Number.isFinite(v)&&v>0)||high<Math.max(open,close,low)||low>Math.min(open,close,high))continue;
+  const bar={t,open,high,low,close};
+  if(points.has(t)&&JSON.stringify(points.get(t))!==JSON.stringify(bar))return null;
+  points.set(t,bar);
+ }
+ const bars=[...points.values()].sort((a,b)=>a.t-b.t);
+ if(!bars.length||bars[0].t!==start)return null;
+ // No inferred opening price or fabricated bars; fallback needs a continuous opening-to-latest minute sequence.
+ if(bars.some((b,i)=>i>0&&b.t-bars[i-1].t!==60000))return null;
+ return {open:bars[0].open,high:Math.max(...bars.map(b=>b.high)),low:Math.min(...bars.map(b=>b.low)),close:bars.at(-1).close,stamp:bars.at(-1).t};
+}
 function parseCnyesTaiwanQuote(daily,minute){
- const day=marketLocalDay("taiex");
+ const day=marketLocalDay("taiex"),now=Date.now();
  const index=daily?.t?.findIndex(t=>Number.isFinite(t)&&localMarketDateAt(t*1000,"taiex")===day);
- if(!(index>=0))return null;
- const candle={open:daily.o?.[index],high:daily.h?.[index],low:daily.l?.[index],close:daily.c?.[index]};
  const session=Date.parse(day+"T09:00:00+08:00");
- const times=(Array.isArray(minute?.t)?minute.t:[]).filter(t=>
-  Number.isFinite(t)&&t*1000>=session&&t*1000<=Math.min(Date.now(),session+16200000));
- const stamp=Math.max(...times)*1000;
- if(!Number.isFinite(stamp)||!Object.values(candle).every(v=>Number.isFinite(v)&&v>0)||
-    candle.high<Math.max(candle.open,candle.close)||candle.low>Math.min(candle.open,candle.close))return null;
- return {market:"taiex",date:day,status:"provisional",source:"鉅亨加權指數（日 OHLC）",directBrowser:true,
-  latest:{...candle,lastCandleTime:new Date(stamp).toISOString()},
-  turnoverYiTwd:null,turnoverStatus:"unavailable_not_inferred_from_shares",
-  quoteAgeMinutes:Math.max(0,Math.round((Date.now()-stamp)/60000))};
+ const times=(Array.isArray(minute?.t)?minute.t:[]).filter(t=>Number.isFinite(t)&&t*1000>=session&&t*1000<=Math.min(now,session+16200000));
+ let stamp=Math.max(...times)*1000,candle={open:daily?.o?.[index],high:daily?.h?.[index],low:daily?.l?.[index],close:daily?.c?.[index]},source="鉅亨加權指數（日 OHLC）";
+ if(!(index>=0)||!Number.isFinite(stamp)||!Object.values(candle).every(v=>Number.isFinite(v)&&v>0)||candle.high<Math.max(candle.open,candle.close,candle.low)||candle.low>Math.min(candle.open,candle.close,candle.high)){
+  const fallback=aggregateCnyesSession(minute,day,now);
+  if(!fallback)return null;
+  ({stamp,...candle}=fallback);source="鉅亨加權指數（開盤起完整分鐘行情彙整）";
+ }
+ return {market:"taiex",date:day,status:"provisional",source,directBrowser:true,latest:{...candle,lastCandleTime:new Date(stamp).toISOString()},turnoverYiTwd:null,turnoverStatus:"unavailable_not_inferred_from_shares",quoteAgeMinutes:Math.max(0,Math.round((now-stamp)/60000))};
 }
 async function directCnyesTaiwanQuote(){
  const day=marketLocalDay("taiex"),start=Date.parse(day+"T00:00:00+08:00")/1000;
- const url="https://ws.api.cnyes.com/ws/api/v1/charting/history?symbol=TWS%3ATSE01%3AINDEX";
- const now=Math.floor(Date.now()/1000);
- const responses=await Promise.all(["D","1"].map(async resolution=>{
-  const response=await fetch(url+"&resolution="+resolution+"&from="+(resolution==="D"?start:Math.max(start,now-900))+"&to="+now,
-   {cache:"no-store",signal:AbortSignal.timeout(6500)});
+ const url="https://ws.api.cnyes.com/ws/api/v1/charting/history?symbol=TWS%3ATSE01%3AINDEX",now=Math.floor(Date.now()/1000);
+ const responses=await Promise.allSettled(["D","1"].map(async resolution=>{
+  const response=await fetch(url+"&resolution="+resolution+"&from="+(resolution==="D"?start:Date.parse(day+"T09:00:00+08:00")/1000)+"&to="+now,{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(6500)});
   if(!response.ok)throw Error("鉅亨 HTTP "+response.status);
   return (await response.json()).data;
  }));
- const quote=parseCnyesTaiwanQuote(...responses);
+ const quote=parseCnyesTaiwanQuote(...responses.map(r=>r.status==="fulfilled"?r.value:null));
  if(!quote)throw Error("鉅亨尚無本交易日有效報價");
  return quote;
 }
@@ -942,7 +953,7 @@ async function refreshDirectMarket(){
  liveFetching=true;
  try{
   const keys=["taiex","sp500"];
-  const results=await Promise.allSettled(keys.map(directIndexQuote));
+  const results=await Promise.allSettled(keys.map(async key=>{const incoming=await directIndexQuote(key);if(!intradayMarketData||typeof intradayMarketData.markets!=="object")intradayMarketData={markets:{}};const prior=intradayMarketData.markets[key];if(!prior||!Number.isFinite(Date.parse(prior.latest?.lastCandleTime))||Date.parse(incoming.latest.lastCandleTime)>=Date.parse(prior.latest.lastCandleTime)){intradayMarketData.markets[key]=incoming;showHistory()}return incoming}));
   if(!intradayMarketData||typeof intradayMarketData.markets!=="object")intradayMarketData={markets:{}};
   let got=0,summary=[];
   for(let i=0;i<keys.length;i++){
@@ -2856,7 +2867,7 @@ function showHistory(){
    return '<small>'+esc(meta[0]+"｜"+meta[2]+"｜"+(rows?.length?rows.length+" 筆 · "+rows[0].date+" 至 "+rows.at(-1).date: (FEDWATCH_KEYS.includes(key)?"尚無已核實觀測":centerError||"載入中"))+(["月","季"].includes(meta[1])?"（日期為觀測期）":""))+source+(lag?' <strong style="color:#8a4b00">'+esc(lag)+'</strong>':"")+'</small>';
   }).join("<br>");
   const compareNote=paired?'<div style="color:'+rightColor+'">右軸｜'+esc(techSeriesName(c.right))+' · '+(indexed?'共同起點 100（'+base.date+'）':requestedIndex?'首個共同觀測日缺少正基值，顯示原始值':'原始值')+' <span data-tech-right-value></span></div>':"";
-  return {sessionScale,topCandles,rightByDate,rightY,paired,indexed,leftScale,rightScale,markup:'<div class="cross-row technical-stack-row technical-stack-inline-controls '+(compact?"technical-stack-compact":"technical-stack-standard")+(techFullscreen?" technical-stack-fullscreen":"")+(techFullscreen&&techControlsHidden?" technical-stack-controls-hidden":"")+'" data-cross-row="technicalStack"><div class="technical-stack-head technical-stack-head-with-ma"><div class="technical-stack-heading"><strong>三層技術分析圖｜上・中・下</strong><span class="technical-ui-revision">介面 V19.2.4</span><span class="technical-theme-version">白底專業看盤 · 市場分類選單 v2026.11.23</span><div class="technical-stack-instructions">上、中層可選不同市場指標，共用日期游標</div></div>'+overlayButtons+'<div class="technical-stack-top-actions"><button type="button" class="technical-stack-news-btn" data-oas-import title="匯入獲授權的 V15-IG-OAS-001_raw_history.csv；僅本機記憶體、不上傳">'+(Object.keys(privateOasRows).length?"公司債 "+Object.keys(privateOasRows).length+"/9":"匯入公司債 CSV")+'</button><button type="button" class="technical-stack-news-btn" data-tech-news-toggle aria-pressed="'+techNewsEnabled+'" title="黃金圓點：移入看頭條，點擊看新聞摘要與來源；公開事件選錄，非完整即時新聞">'+(techNewsEnabled?"圓點 ✓":"圓點關閉")+(techNewsEnabled?" "+news.groups.size:"")+'</button><button type="button" class="technical-stack-news-btn tech-news-open-btn" data-tech-news-open aria-expanded="'+techNewsListOpen+'">查看新聞（'+allNews.length+'）</button><span class="tech-public-news-status" title="僅載入獨立核准的公開新聞，不直接讀取私人媒體資料。">'+esc(techNewsFeedLabel())+'</span>'+chartSortControls("technicalStack","三層技術分析圖")+'<div class="technical-stack-fullscreen-windows" role="group" aria-label="全螢幕圖表時間範圍"><span class="technical-stack-group-label">期間</span>'+Object.keys(chartWindows).map(n=>'<button type="button" data-tech-window="'+n+'" class="'+(!rangeCustom&&chartDays===n?"active":"")+'" aria-pressed="'+(!rangeCustom&&chartDays===n)+'">'+chartWindows[n]+'</button>').join("")+'</div><button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1" aria-pressed="'+(!techControlsHidden)+'">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch" role="group" aria-label="三層技術圖顯示模式"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'" aria-pressed="'+compact+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'" aria-pressed="'+(!compact)+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1" aria-pressed="'+techFullscreen+'">'+(techFullscreen?"⤢ 退出全螢幕":"⛶ 全螢幕（保留分頁）") +'</button>'+'</div></div>'+directNote+currentDayNote+'<div class="technical-stack-body"><div class="technical-stack-plot tech-osc-plot">'+svg+'<div class="tech-news-tooltip" data-tech-news-tooltip role="tooltip" hidden></div><div class="tech-news-readout" data-tech-news-readout hidden></div><div class="tech-news-list" data-tech-news-list'+(techNewsListOpen?"":" hidden")+' >'+techNewsListMarkup(allNews,news)+'</div>'+techOscControls(c.oscillator,oscSetting,100*((panel[1].end+panel[2].start)/2)/svgBottom)+'</div><aside class="technical-stack-sidebar" aria-label="三層圖資料選擇">'+controls+'</aside></div>'+rangeNavigator(navDays,start,end)+readouts+'<details class="technical-stack-source-details"><summary>資料來源與指標說明</summary>'+(oscLegend?'<small class="tech-osc-legend">'+esc(oscLegend)+'</small>':"")+compareNote+reportMenu+centerNote+'</details>'+details+'</div>',top,middle,osc,bb,ma,c,bottomKey,oscParams,ys,panel,changes,news};
+  return {sessionScale,topCandles,rightByDate,rightY,paired,indexed,leftScale,rightScale,markup:'<div class="cross-row technical-stack-row technical-stack-inline-controls '+(compact?"technical-stack-compact":"technical-stack-standard")+(techFullscreen?" technical-stack-fullscreen":"")+(techFullscreen&&techControlsHidden?" technical-stack-controls-hidden":"")+'" data-cross-row="technicalStack"><div class="technical-stack-head technical-stack-head-with-ma"><div class="technical-stack-heading"><strong>三層技術分析圖｜上・中・下</strong><span class="technical-ui-revision">介面 V19.2.5</span><span class="technical-theme-version">白底專業看盤 · 市場分類選單 v2026.11.23</span><div class="technical-stack-instructions">上、中層可選不同市場指標，共用日期游標</div></div>'+overlayButtons+'<div class="technical-stack-top-actions"><button type="button" class="technical-stack-news-btn" data-oas-import title="匯入獲授權的 V15-IG-OAS-001_raw_history.csv；僅本機記憶體、不上傳">'+(Object.keys(privateOasRows).length?"公司債 "+Object.keys(privateOasRows).length+"/9":"匯入公司債 CSV")+'</button><button type="button" class="technical-stack-news-btn" data-tech-news-toggle aria-pressed="'+techNewsEnabled+'" title="黃金圓點：移入看頭條，點擊看新聞摘要與來源；公開事件選錄，非完整即時新聞">'+(techNewsEnabled?"圓點 ✓":"圓點關閉")+(techNewsEnabled?" "+news.groups.size:"")+'</button><button type="button" class="technical-stack-news-btn tech-news-open-btn" data-tech-news-open aria-expanded="'+techNewsListOpen+'">查看新聞（'+allNews.length+'）</button><span class="tech-public-news-status" title="僅載入獨立核准的公開新聞，不直接讀取私人媒體資料。">'+esc(techNewsFeedLabel())+'</span>'+chartSortControls("technicalStack","三層技術分析圖")+'<div class="technical-stack-fullscreen-windows" role="group" aria-label="全螢幕圖表時間範圍"><span class="technical-stack-group-label">期間</span>'+Object.keys(chartWindows).map(n=>'<button type="button" data-tech-window="'+n+'" class="'+(!rangeCustom&&chartDays===n?"active":"")+'" aria-pressed="'+(!rangeCustom&&chartDays===n)+'">'+chartWindows[n]+'</button>').join("")+'</div><button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1" aria-pressed="'+(!techControlsHidden)+'">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch" role="group" aria-label="三層技術圖顯示模式"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'" aria-pressed="'+compact+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'" aria-pressed="'+(!compact)+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1" aria-pressed="'+techFullscreen+'">'+(techFullscreen?"⤢ 退出全螢幕":"⛶ 全螢幕（保留分頁）") +'</button>'+'</div></div>'+directNote+currentDayNote+'<div class="technical-stack-body"><div class="technical-stack-plot tech-osc-plot">'+svg+'<div class="tech-news-tooltip" data-tech-news-tooltip role="tooltip" hidden></div><div class="tech-news-readout" data-tech-news-readout hidden></div><div class="tech-news-list" data-tech-news-list'+(techNewsListOpen?"":" hidden")+' >'+techNewsListMarkup(allNews,news)+'</div>'+techOscControls(c.oscillator,oscSetting,100*((panel[1].end+panel[2].start)/2)/svgBottom)+'</div><aside class="technical-stack-sidebar" aria-label="三層圖資料選擇">'+controls+'</aside></div>'+rangeNavigator(navDays,start,end)+readouts+'<details class="technical-stack-source-details"><summary>資料來源與指標說明</summary>'+(oscLegend?'<small class="tech-osc-legend">'+esc(oscLegend)+'</small>':"")+compareNote+reportMenu+centerNote+'</details>'+details+'</div>',top,middle,osc,bb,ma,c,bottomKey,oscParams,ys,panel,changes,news};
  })();
 
  const newsReadState=techNewsReadState(host);
@@ -3537,7 +3548,7 @@ setInterval(()=>{if(!document.hidden)fetchIntradayMarket()},90000);
 setInterval(()=>{if(!document.hidden)sync(true)},300000);
 
 // Live public chart build check. No Library records or private data are fetched here.
-const TECH_LIVE_VERSION="V19.2.4";
+const TECH_LIVE_VERSION="V19.2.5";
 const TECH_LIVE_URL="https://kevintaiwan.github.io/KevinTaiwan-jenbao-dashboard/";
 const TECH_LIVE_STATE="jb-tech-live-reload-v1";
 function newerVersion(a,b){const parse=v=>/^V\d+\.\d+\.\d+$/.test(v)?v.slice(1).split(".").map(Number):null;const x=parse(a),y=parse(b);if(!x||!y)return false;for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i]}return false}
