@@ -66,6 +66,26 @@ jobs:
           python3 -m unittest discover -s scripts/tests -p 'test_public_news_stage.py'
           python3 -m unittest discover -s scripts/tests -p 'test_public_news_commit.py'
           python3 -m unittest discover -s scripts/tests -p 'test_public_news_reconcile.py'
+      - name: Collect and validate provisional intraday quotes independently
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[refresh-intraday]')
+        timeout-minutes: 4
+        run: |
+          # Public OHLC only; never change the official daily archive.
+          cp public/intraday-market.json /tmp/jenbao-intraday-prior.json
+          if ! python3 -u scripts/collect_intraday_market.py || ! python3 scripts/validate_intraday_market.py public/intraday-market.json; then
+            cp /tmp/jenbao-intraday-prior.json public/intraday-market.json
+            echo "::warning::Intraday collection/validation failed; preserving prior verified snapshot"
+          fi
+          if ! git diff --quiet -- public/intraday-market.json; then
+            git config user.name "jenbao-market-bot"
+            git config user.email "jenbao-market-bot@users.noreply.github.com"
+            git add public/intraday-market.json
+            git commit -m "Refresh validated provisional intraday market quotes [skip ci]"
+            if ! git push origin HEAD:main; then
+              echo "FAIL: main advanced; do not publish stale concurrent inputs"
+              exit 1
+            fi
+          fi
       - name: Refresh public market-history from official and attributable sources
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' || contains(github.event.head_commit.message, '[refresh-all]') || contains(github.event.head_commit.message, '[refresh-hourly]') || contains(github.event.head_commit.message, '[refresh-yields]') || contains(github.event.head_commit.message, '[refresh-etfs]')
         env:
