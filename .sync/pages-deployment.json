@@ -5,14 +5,14 @@
     "index-ohlc-history.json": "d9e3d1211c38d03b345172a372cd2450c19357ad3d46bcf6d9936840b30be8c9",
     "index.html": "b2c6331a162b1511a8adb70132aa69d9b277d3160fbca854023b39e0137fe1a6",
     "intraday-market.json": "5a40a53769ab35fc7dc81d5558036c20b9ddc37cab151a3d37daa8fdac831159",
-    "market-center-history.json": "38954e1e8da51e469f966f71deb6504a269405ffd8d50bf51adc8432dac23007",
+    "market-center-history.json": "64e56633344282c9ca36295a72ef2fdcb47080b42247501288d4e4f8c7127ae1",
     "market-data.json": "8ae1d67d01a8bbd757970f8fbd4314dcdfc6bcf83b582e82c8bbb12d458c95bf",
     "market-history.json": "40f4d16c56c9e194e13eaa85cde69e69b4edc52e61d7e909c2b1fb239e421e60",
     "public-news-events.json": "26a2e03f56cc40d4e7fd4064656fe7f04fceed03bd3e9e5f6b72efd1542846e7"
   },
-  "publicFingerprint": "c2f0aa4177096f25d842e5ecb3a391ae070f3b52afb9d496ee6e07b9ef80bfbb",
+  "publicFingerprint": "59d969f0a8dab65b5892b4ba626842fe677f99e98e429d40d03b5879dc84c0b8",
   "schemaVersion": 1,
-  "workflowRunId": 46401024874,
-  "sourceCommit": "23ed5922deca078dbcf51332c96019e4a51907ad",
-  "deployedAt": "2026-11-30T10:42:48.523584+00:00"
+  "workflowRunId": 46407007731,
+  "sourceCommit": "51b86d7337e7acf7f2a8c540b09cbad04918bf4c",
+  "deployedAt": "2026-11-30T11:13:43.374076+00:00"
 }
