@@ -5,6 +5,7 @@ Old values are immutable; missing feeds never become synthetic points.
 import csv
 import datetime as dt
 import io
+from html.parser import HTMLParser
 import json
 import math
 import pathlib
@@ -82,6 +83,103 @@ def fetch_yahoo(symbol):
     if day and v is not None and v>0:found[day]=round(v,7)
  if not found:raise ValueError("No completed daily quotes for "+symbol)
  return found
+
+GOLD_SPOT_PAGE="https://metalcharts.org/xauusd-historical-data"
+def gold_source_url(href):
+    url=urllib.parse.urljoin(GOLD_SPOT_PAGE,href)
+    p=urllib.parse.urlsplit(url)
+    if p.scheme!="https" or p.hostname not in ("metalcharts.org","www.metalcharts.org","api.metalcharts.org") or p.username or p.password:
+        raise ValueError("Unapproved XAU/USD CSV host")
+    return url
+
+class GoldCsvLinks(HTMLParser):
+    """Only follow explicit daily CSV links on the original XAU/USD page."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.current=None
+        self.links=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=="a":
+            a=dict(attrs)
+            self.current=(a.get("href",""),[a.get("title",""),a.get("aria-label",""),a.get("download","") or ""])
+    def handle_data(self,data):
+        if self.current:self.current[1].append(data)
+    def handle_endtag(self,tag):
+        if tag=="a" and self.current:
+            href,parts=self.current
+            self.current=None
+            label=" ".join(parts).lower()
+            path=href.lower()
+            if href and ("csv" in path or "csv" in label) and ("daily" in label or "daily" in path or "1d" in path) and not any(k in label+" "+path for k in ("hourly","15m","1h","intraday")):
+                try:self.links.append(gold_source_url(href))
+                except ValueError:pass
+
+def parse_gold_spot_csv(body,cutoff):
+    reader=csv.DictReader(io.StringIO(body.lstrip("\ufeff")))
+    expected=["date","open","high","low","close"]
+    if [s.strip().lower() for s in (reader.fieldnames or [])]!=expected:
+        raise ValueError("XAU/USD CSV schema mismatch")
+    reader.fieldnames=expected
+    found={}
+    for row in reader:
+        if None in row:raise ValueError("Extra XAU/USD CSV fields")
+        day=dt.date.fromisoformat(row["date"])
+        if day.isoformat()!=row["date"] or day.weekday()>=5:
+            raise ValueError("Invalid XAU/USD trading date")
+        if day>cutoff:continue
+        o,h,l,v=(valid_number(row[k]) for k in expected[1:])
+        if None in (o,h,l,v) or min(o,h,l,v)<=0 or not l<=min(o,v)<=max(o,v)<=h:
+            raise ValueError("Invalid XAU/USD OHLC")
+        if day.isoformat() in found:raise ValueError("Duplicate XAU/USD date")
+        found[day.isoformat()]=v
+    if not found:raise ValueError("No completed XAU/USD observations")
+    return found
+
+def gold_spot_overlap(found,original):
+    old=dict(original)
+    common=sorted(old.keys() & found.keys())
+    # Allow rounding to cents but never silently splice a different fixing/close.
+    if len(common)<5:raise ValueError("XAU/USD overlap under five dates")
+    matches=sum(abs(old[d]-found[d])<=0.01 for d in common)
+    if matches!=len(common):
+        raise ValueError("XAU/USD overlap mismatch "+str(matches)+"/"+str(len(common)))
+    return {d:v for d,v in found.items() if d not in old}
+
+def test_gold_spot():
+    body="date,open,high,low,close\n2026-11-23,3500,3600,3400,3550\n2026-11-24,3550,3650,3500,3600\n2026-11-25,3600,3650,3500,3550\n2026-11-26,3550,3600,3500,3550\n2026-11-27,3550,3650,3500,3600\n2026-11-30,3600,3700,3550,3650\n"
+    found=parse_gold_spot_csv(body,dt.date(2026,11,27))
+    if len(found)!=5 or gold_spot_overlap(found,list(found.items()))!={}:
+        raise RuntimeError("Gold fixture overlap/cutoff failed")
+    for invalid in (body.replace("3600,3400,3550","3400,3400,3550",1),body.replace("date,open,high,low,close","date,open,high,low,settle")):
+        try:parse_gold_spot_csv(invalid,dt.date(2026,11,27))
+        except ValueError:pass
+        else:raise RuntimeError("Gold invalid fixture accepted")
+    try:gold_spot_overlap(found,[(d,v+1) for d,v in found.items()])
+    except ValueError:pass
+    else:raise RuntimeError("Gold source mismatch accepted")
+    p=GoldCsvLinks();p.feed('<a href="/xau-daily.csv">XAU/USD daily bars</a><a href="/xau-hourly.csv">hourly bars</a><a href="https://example.com/daily.csv">daily</a>')
+    if p.links!=["https://metalcharts.org/xau-daily.csv"]:raise RuntimeError("Gold link filter failed")
+    print("GOLD SPOT OFFLINE GATE PASS",flush=True)
+
+def fetch_gold_spot(original):
+    # The existing Taiwan cutoff is conservative relative to the source's
+    # recent 20:00 UTC close (04:00 Taiwan next day). Enforce both cutoffs.
+    now=dt.datetime.now(dt.timezone.utc)
+    completed=(now-dt.timedelta(hours=20)).date()
+    cutoff=min(CUTOFF,completed)
+    parser=GoldCsvLinks()
+    parser.feed(download(GOLD_SPOT_PAGE,timeout=18))
+    links=list(dict.fromkeys(parser.links))
+    if not links:raise ValueError("No explicit daily XAU/USD CSV link")
+    errors=[]
+    for url in links[:3]:
+        try:
+            found=parse_gold_spot_csv(download(url,timeout=18),cutoff)
+            new=gold_spot_overlap(found,original)
+            print("GOLD SPOT SOURCE PASS",json.dumps({"source":url,"observed":len(found),"added":len(new),"last":max(found)},ensure_ascii=False),flush=True)
+            return new
+        except Exception as error:errors.append(str(error)[:160])
+    raise ValueError("MetalCharts daily CSV rejected: "+"; ".join(errors))
 
 def fetch_twse_stock(stock):
  """Fallback: official TWSE STOCK_DAY actual close for a named listed security.
@@ -184,6 +282,9 @@ def main():
  if not isinstance(center,dict):raise RuntimeError("Invalid center archive")
  pending={}
  problems=[]
+ test_gold_spot()
+ try:pending["goldSpot"]=fetch_gold_spot(center["goldSpot"])
+ except Exception as error:problems.append("goldSpot: "+str(error)[:240])
  for key,code in FRED.items():
     if key not in center:raise RuntimeError("Unknown center field: "+key)
     try:pending[key]=fetch_fred(code)
