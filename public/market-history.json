@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-01T01:33:15+00:00",
+  "generatedAt": "2026-12-01T04:13:54+00:00",
   "cutoff": "2026-11-30",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -62,10 +62,10 @@
       }
     },
     "vix": {
-      "count": 9326,
+      "count": 9327,
       "first": "1990-01-02",
-      "last": "2026-11-27",
-      "lastValue": 23.81,
+      "last": "2026-11-30",
+      "lastValue": 21.96,
       "status": "ready",
       "source": {
         "name": "Cboe VIX Index official daily close",
@@ -58049,28 +58049,22 @@
       "usdtwd": 32.864,
       "voo": 672.76,
       "qqq": 657.43,
-      "us10y2ySpread": 0.19
+      "us10y2ySpread": 0.19,
+      "vix": 21.96
     }
   ],
   "twseTurnoverAudit": {
-    "generatedAt": "2026-12-01T04:12:38.152529+00:00",
+    "generatedAt": "2026-12-01T04:14:20.947023+00:00",
     "target": 1000,
     "counts": {
       "marketTurnoverYiTwd": 1189,
       "dayTradeTurnoverYiTwd": 1189,
       "dayTradeTurnoverSharePct": 1189
     },
-    "marketDatesDownloaded": 986,
-    "dayTradeDatesDownloaded": 975,
-    "dayTradeDatesReconciled": 953,
+    "marketDatesDownloaded": 19,
+    "dayTradeDatesDownloaded": 19,
+    "dayTradeDatesReconciled": 19,
     "sourceIssues": [
-      "FMTQIK 2022-12-01",
-      "TWTB4U2 2022-12-01",
-      "FMTQIK 2023-08-01",
-      "TWTB4U2 2023-09-01",
-      "TWTB4U2 2024-02-01",
-      "FMTQIK 2024-03-01",
-      "TWTB4U2 2024-03-01",
       "FMTQIK 2026-12-01",
       "TWTB4U2 2026-12-01"
     ],
