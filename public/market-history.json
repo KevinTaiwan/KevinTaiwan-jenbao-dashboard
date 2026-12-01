@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-01T17:53:44+00:00",
+  "generatedAt": "2026-12-01T21:54:49+00:00",
   "cutoff": "2026-12-01",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -133,10 +133,10 @@
       "note": "The audit tracks the latest 240 Taiwan sessions. Cursor backfill on 2026-11-21 extended verified history to 2024-11-13. See sourceSnapshots for prior collections."
     },
     "us10yYield": {
-      "count": 1225,
+      "count": 1226,
       "first": "2022-01-03",
-      "last": "2026-11-27",
-      "lastValue": 4.94,
+      "last": "2026-11-30",
+      "lastValue": 4.93,
       "status": "ready",
       "source": {
         "name": "FRED DGS10 daily observations",
@@ -177,10 +177,10 @@
       }
     },
     "fedFundsEffective": {
-      "count": 1792,
+      "count": 1795,
       "first": "2022-01-01",
-      "last": "2026-11-27",
-      "lastValue": 3.88,
+      "last": "2026-11-30",
+      "lastValue": 3.89,
       "status": "ready",
       "source": {
         "name": "FRED DFF daily observations",
@@ -58033,6 +58033,14 @@
       "fedFundsEffective": 3.88
     },
     {
+      "date": "2026-11-28",
+      "fedFundsEffective": 3.88
+    },
+    {
+      "date": "2026-11-29",
+      "fedFundsEffective": 3.88
+    },
+    {
       "date": "2026-11-30",
       "taiex": 41119.55,
       "foreignNetYi": 342.8666,
@@ -58051,7 +58059,9 @@
       "qqq": 657.43,
       "us10y2ySpread": 0.19,
       "vix": 21.96,
-      "hyOas": 3.6
+      "hyOas": 3.6,
+      "us10yYield": 4.93,
+      "fedFundsEffective": 3.89
     },
     {
       "date": "2026-12-01",
