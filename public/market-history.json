@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-11-30T21:56:10+00:00",
+  "generatedAt": "2026-12-01T01:33:15+00:00",
   "cutoff": "2026-11-30",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -144,10 +144,10 @@
       }
     },
     "us10y2ySpread": {
-      "count": 1225,
+      "count": 1226,
       "first": "2022-01-03",
-      "last": "2026-11-27",
-      "lastValue": 0.25,
+      "last": "2026-11-30",
+      "lastValue": 0.19,
       "status": "ready",
       "source": {
         "name": "FRED T10Y2Y daily observations",
@@ -58048,11 +58048,12 @@
       "dxy": 104.555,
       "usdtwd": 32.864,
       "voo": 672.76,
-      "qqq": 657.43
+      "qqq": 657.43,
+      "us10y2ySpread": 0.19
     }
   ],
   "twseTurnoverAudit": {
-    "generatedAt": "2026-11-30T17:02:45.924760+00:00",
+    "generatedAt": "2026-12-01T01:34:08.998368+00:00",
     "target": 1000,
     "counts": {
       "marketTurnoverYiTwd": 1189,
@@ -58060,9 +58061,10 @@
       "dayTradeTurnoverSharePct": 1189
     },
     "marketDatesDownloaded": 19,
-    "dayTradeDatesDownloaded": 19,
-    "dayTradeDatesReconciled": 19,
+    "dayTradeDatesDownloaded": 0,
+    "dayTradeDatesReconciled": 0,
     "sourceIssues": [
+      "TWTB4U2 2026-10-01",
       "FMTQIK 2026-12-01",
       "TWTB4U2 2026-12-01"
     ],
