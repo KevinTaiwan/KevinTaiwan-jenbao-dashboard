@@ -58053,18 +58053,24 @@
     }
   ],
   "twseTurnoverAudit": {
-    "generatedAt": "2026-12-01T01:34:08.998368+00:00",
+    "generatedAt": "2026-12-01T04:12:38.152529+00:00",
     "target": 1000,
     "counts": {
       "marketTurnoverYiTwd": 1189,
       "dayTradeTurnoverYiTwd": 1189,
       "dayTradeTurnoverSharePct": 1189
     },
-    "marketDatesDownloaded": 19,
-    "dayTradeDatesDownloaded": 0,
-    "dayTradeDatesReconciled": 0,
+    "marketDatesDownloaded": 986,
+    "dayTradeDatesDownloaded": 975,
+    "dayTradeDatesReconciled": 953,
     "sourceIssues": [
-      "TWTB4U2 2026-10-01",
+      "FMTQIK 2022-12-01",
+      "TWTB4U2 2022-12-01",
+      "FMTQIK 2023-08-01",
+      "TWTB4U2 2023-09-01",
+      "TWTB4U2 2024-02-01",
+      "FMTQIK 2024-03-01",
+      "TWTB4U2 2024-03-01",
       "FMTQIK 2026-12-01",
       "TWTB4U2 2026-12-01"
     ],
