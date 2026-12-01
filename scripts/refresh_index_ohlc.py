@@ -371,6 +371,11 @@ def main():
     verified_backfill = [
         ("2026-11-23", 7227.41, 7295.60, 7152.66, 7237.17),
         ("2026-11-24", 7172.33, 7223.95, 7138.93, 7201.09),
+        # Cross-checked 2026-12-01: Yahoo ^GSPC daily history, YCharts
+        # ^SPX (Nov 25/27), ChartExchange SPX (Nov 30). Nov 26 NYSE closed.
+        ("2026-11-25", 7060.33, 7199.31, 6970.11, 7182.78),
+        ("2026-11-27", 7262.61, 7304.10, 7211.46, 7297.49),
+        ("2026-11-30", 7328.27, 7372.70, 7304.94, 7344.73),
     ]
     for date, op, hi, lo, cl in verified_backfill:
         if date not in ARCHIVE["sp500"] and date_of(date) is not None:
