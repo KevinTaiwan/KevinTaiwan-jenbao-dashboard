@@ -2,44 +2,44 @@
   "audience": "public-market-calculations",
   "indices": {
     "sp500": {
-      "asOf": "2026-11-24",
-      "close": 7201.09,
+      "asOf": "2026-11-30",
+      "close": 7344.73,
       "movingAverages": {
-        "10": 7337.868,
-        "120": 7580.4519,
-        "20": 7451.176,
-        "240": 7276.1906,
-        "5": 7169.622,
-        "60": 7617.067
+        "10": 7243.023,
+        "120": 7577.5259,
+        "20": 7390.204,
+        "240": 7281.5243,
+        "5": 7252.652,
+        "60": 7596.7207
       },
-      "previousClose": 7237.17,
-      "previousDate": "2026-11-23",
+      "previousClose": 7297.49,
+      "previousDate": "2026-11-27",
       "windows": {
         "20": {
-          "annualizedVolatilityPct": 31.763193,
+          "annualizedVolatilityPct": 32.045239,
           "availableReturns": 20,
-          "endDate": "2026-11-24",
-          "maxDrawdownPct": -10.76436,
+          "endDate": "2026-11-30",
+          "maxDrawdownPct": -10.121841,
           "requiredReturns": 20,
-          "startDate": "2026-10-27",
+          "startDate": "2026-10-30",
           "status": "computed_from_archive"
         },
         "252": {
-          "annualizedVolatilityPct": 15.013488,
+          "annualizedVolatilityPct": 14.994351,
           "availableReturns": 252,
-          "endDate": "2026-11-24",
+          "endDate": "2026-11-30",
           "maxDrawdownPct": -11.619747,
           "requiredReturns": 252,
-          "startDate": "2025-11-21",
+          "startDate": "2025-11-26",
           "status": "computed_from_archive"
         },
         "60": {
-          "annualizedVolatilityPct": 20.104439,
+          "annualizedVolatilityPct": 20.253869,
           "availableReturns": 60,
-          "endDate": "2026-11-24",
+          "endDate": "2026-11-30",
           "maxDrawdownPct": -11.619747,
           "requiredReturns": 60,
-          "startDate": "2026-08-31",
+          "startDate": "2026-09-03",
           "status": "computed_from_archive"
         }
       }
@@ -90,8 +90,8 @@
   },
   "inputs": {
     "index-ohlc-history.json": {
-      "gitBlobSha": "140d0c55ea84cda85a211268f01602dcd6668d0a",
-      "sha256": "a42cf618fbdebd3c1cde526f03a1d330313b13de3e7fb919833541af035e4ccf"
+      "gitBlobSha": "ce110fa430bfc9f2e846d16c5e449f6f9e34fed2",
+      "sha256": "50da593a52ecacc8a35d8b76cd86dec9e336ff917c4dbbabcfcc37d2f14ae286"
     },
     "market-center-history.json": {
       "gitBlobSha": "b0fb6bdfc4ed34b09d2587f6f00e2d2c2b949fc2",
