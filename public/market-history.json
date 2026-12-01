@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-01T09:35:11+00:00",
+  "generatedAt": "2026-12-01T14:14:46+00:00",
   "cutoff": "2026-12-01",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -84,10 +84,10 @@
       }
     },
     "marginDailyYi": {
-      "count": 1006,
+      "count": 1007,
       "first": "2022-10-04",
-      "last": "2026-11-30",
-      "lastValue": 8.926,
+      "last": "2026-12-01",
+      "lastValue": 29.8786,
       "status": "ready",
       "source": {
         "name": "TWSE MI_MARGN finance outstanding daily change, includes ETFs, TWD 100m",
@@ -231,10 +231,10 @@
       }
     },
     "creditBelow130Accounts": {
-      "count": 81,
+      "count": 82,
       "first": "2026-08-03",
-      "last": "2026-11-30",
-      "lastValue": 95,
+      "last": "2026-12-01",
+      "lastValue": 85,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND belowAccNum",
@@ -242,10 +242,10 @@
       }
     },
     "creditCallAmountTwd": {
-      "count": 81,
+      "count": 82,
       "first": "2026-08-03",
-      "last": "2026-11-30",
-      "lastValue": 1278000,
+      "last": "2026-12-01",
+      "lastValue": 2728700,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND callAmt",
@@ -253,10 +253,10 @@
       }
     },
     "creditDisposalAccounts": {
-      "count": 81,
+      "count": 82,
       "first": "2026-08-03",
-      "last": "2026-11-30",
-      "lastValue": 21,
+      "last": "2026-12-01",
+      "lastValue": 10,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND exeAccNum",
@@ -264,10 +264,10 @@
       }
     },
     "creditDisposalAmountTwd": {
-      "count": 81,
+      "count": 82,
       "first": "2026-08-03",
-      "last": "2026-11-30",
-      "lastValue": 6439516,
+      "last": "2026-12-01",
+      "lastValue": 7190650,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND exeAmt",
@@ -58059,7 +58059,12 @@
       "foreignCumulativeYi": -36239.1891,
       "marketTurnoverYiTwd": 10428.331224,
       "dayTradeTurnoverYiTwd": 4765.855082,
-      "dayTradeTurnoverSharePct": 45.701
+      "dayTradeTurnoverSharePct": 45.701,
+      "marginDailyYi": 29.8786,
+      "creditBelow130Accounts": 85,
+      "creditCallAmountTwd": 2728700,
+      "creditDisposalAccounts": 10,
+      "creditDisposalAmountTwd": 7190650
     }
   ],
   "twseTurnoverAudit": {
