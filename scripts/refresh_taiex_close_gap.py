@@ -7,6 +7,7 @@ retains prior OHLC and leaves a pending status for the summary generator.
 """
 import argparse, datetime as dt, json, math, os, pathlib, re, tempfile
 from urllib.request import Request, urlopen
+from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 
 TZ=ZoneInfo('Asia/Taipei')
@@ -33,16 +34,66 @@ def official_rows(payload):
         out[day]=row
     return out
 
-def fetch_month(month):
+class _ReportTables(HTMLParser):
+    """Collect table cells only; never infer OHLC from prose or chart data."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tables=[]; self.depth=0; self.table=None; self.row=None; self.cell=None
+    def handle_starttag(self,tag,attrs):
+        if tag=='table':
+            self.depth+=1
+            if self.depth==1:self.table=[]
+        elif self.depth==1 and tag=='tr':self.row=[]
+        elif self.depth==1 and self.row is not None and tag in ('th','td'):self.cell=[]
+    def handle_data(self,data):
+        if self.cell is not None and self.depth==1:self.cell.append(data)
+    def handle_endtag(self,tag):
+        if self.depth==1 and tag in ('th','td') and self.cell is not None:
+            self.row.append(''.join(self.cell).strip());self.cell=None
+        elif self.depth==1 and tag=='tr' and self.row is not None:
+            self.table.append(self.row);self.row=None;self.cell=None
+        elif tag=='table' and self.depth:
+            self.depth-=1
+            if self.depth==0:self.tables.append(self.table);self.table=None;self.row=None;self.cell=None
+
+def html_rows(raw,month):
+    """Accept exactly one matching five-column TWSE history table for requested month."""
+    parser=_ReportTables();parser.feed(raw);parser.close()
+    headers=['日期','開盤指數','最高指數','最低指數','收盤指數']
+    matches=[]
+    for table in parser.tables:
+        for i,row in enumerate(table):
+            if [re.sub(r'\s','',x) for x in row]==headers:
+                matches.append({'fields':headers,'data':[r for r in table[i+1:] if any(r)]})
+    if len(matches)!=1:raise ValueError('missing or ambiguous official OHLC table')
+    rows=official_rows(matches[0])
+    if not rows or any(d[:7]!=month for d in rows):raise ValueError('empty or wrong-month official HTML')
+    return rows
+
+def _read_url(url,accept):
+    req=Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':accept})
+    with urlopen(req,timeout=19) as resp:
+        raw=resp.read(5_000_001)
+    if len(raw)>5_000_000:raise ValueError('response too large')
+    return raw.decode('utf-8-sig')
+
+def fetch_month(month,read=_read_url,now=None):
     errors=[]
+    now=(now or dt.datetime.now(TZ)).astimezone(TZ)
+    if not re.fullmatch(r'\d{4}-\d{2}',month):raise ValueError('invalid requested month')
+    dt.date.fromisoformat(month+'-01')
+    date=month.replace('-','')+'01'
     for base in URLS:
         try:
-            url=f'{base}?date={month.replace("-", "")}01&response=json'
-            req=Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'})
-            with urlopen(req,timeout=19) as resp:
-                rows=official_rows(json.loads(resp.read(5_000_000).decode('utf-8-sig')))
-            if rows:return rows
-            raise ValueError('empty official month')
+            rows=official_rows(json.loads(read(f'{base}?date={date}&response=json','application/json')))
+            if rows and all(d[:7]==month for d in rows):return rows
+            raise ValueError('empty or wrong-month official JSON')
+        except Exception as exc:errors.append(type(exc).__name__+': '+str(exc)[:120])
+    # The undated HTML report serves current month only. Never use it for older requests.
+    urls=[f'{base}?date={date}&response=html' for base in URLS]
+    if month==now.strftime('%Y-%m'):urls.append(URLS[1]+'?response=html')
+    for url in urls:
+        try:return html_rows(read(url,'text/html'),month)
         except Exception as exc:errors.append(type(exc).__name__+': '+str(exc)[:120])
     raise ValueError('; '.join(errors))
 
