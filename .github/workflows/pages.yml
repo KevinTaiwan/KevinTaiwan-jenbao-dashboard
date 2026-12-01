@@ -13,6 +13,9 @@ on:
       - 'scripts/validate_public.py'
       - 'scripts/refresh_market_history.py'
       - 'scripts/sync_market_snapshot.py'
+      - 'scripts/refresh_taiex_close_gap.py'
+      - 'scripts/tests/test_taiex_close_gap.py'
+      - 'scripts/tests/test_index_ohlc_cutoff.py'
       - 'scripts/public_market_calculations.py'
       - 'scripts/tests/test_public_market_calculations.py'
       - 'scripts/tests/test_v18_hourly.py'
@@ -32,6 +35,8 @@ on:
       - 'scripts/refresh_index_ohlc.py'
       - 'scripts/validate_index_ohlc.py'
       - '.github/workflows/pages.yml'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '0 * * * *' # V18 hourly; 06:00 Taipei retains the daily deep refresh
@@ -42,11 +47,29 @@ permissions:
 # Shared write mutex: deployment/summary and long history backfill cannot
 # publish competing revisions of public/market-history.json concurrently.
 concurrency:
-  group: jenbao-public-market-writer
+  group: ${{ github.event_name == 'pull_request' && format('jenbao-pr-{0}', github.event.pull_request.number) || 'jenbao-public-market-writer' }}
   cancel-in-progress: false
 jobs:
+  pr-regression:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline OHLC regression
+        run: |
+          python3 -m py_compile scripts/refresh_index_ohlc.py scripts/refresh_taiex_close_gap.py scripts/sync_market_snapshot.py
+          python3 -m unittest discover -s scripts/tests -p 'test_taiex_close_gap.py'
+          python3 -m unittest discover -s scripts/tests -p 'test_index_ohlc_cutoff.py'
+          python3 scripts/validate_index_ohlc.py public/index-ohlc-history.json
+          python3 scripts/validate_public.py public/market-data.json
+          git diff --exit-code -- public
   publish:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -63,6 +86,8 @@ jobs:
         run: |
           python3 -m py_compile scripts/refresh_market_history.py scripts/sync_market_snapshot.py
           python3 -m unittest discover -s scripts/tests -p 'test_v18_hourly.py'
+          python3 -m unittest discover -s scripts/tests -p 'test_taiex_close_gap.py'
+          python3 -m unittest discover -s scripts/tests -p 'test_index_ohlc_cutoff.py'
           python3 -m unittest discover -s scripts/tests -p 'test_public_news_stage.py'
           python3 -m unittest discover -s scripts/tests -p 'test_public_news_commit.py'
           python3 -m unittest discover -s scripts/tests -p 'test_public_news_reconcile.py'
@@ -114,6 +139,8 @@ jobs:
       - name: Sync published summary to individually dated observed data
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' || contains(github.event.head_commit.message, '[refresh-all]') || contains(github.event.head_commit.message, '[refresh-hourly]') || contains(github.event.head_commit.message, '[refresh-yields]') || contains(github.event.head_commit.message, '[refresh-etfs]')
         run: |
+          python3 scripts/refresh_taiex_close_gap.py
+          python3 scripts/validate_index_ohlc.py public/index-ohlc-history.json
           python3 scripts/sync_market_snapshot.py
           python3 scripts/validate_public.py public/market-data.json
       - name: V18 dated observation receipt
@@ -152,7 +179,7 @@ jobs:
           if test -f public/intraday-market.json; then python3 scripts/validate_intraday_market.py public/intraday-market.json; fi
           git config user.name "jenbao-market-bot"
           git config user.email "jenbao-market-bot@users.noreply.github.com"
-          git add public/market-history.json public/market-data.json public/market-center-history.json
+          git add public/market-history.json public/market-data.json public/market-center-history.json public/index-ohlc-history.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh validated public market history and summary [skip ci]"
             # No rebase of an already calculated observation receipt onto changed inputs.

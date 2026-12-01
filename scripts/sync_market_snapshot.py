@@ -73,6 +73,13 @@ def main():
             snapshot["alerts"].append({"label":label,"status":status,"detail":detail})
             print("::warning::"+detail,flush=True)
         m["marginMaintenanceScope"]="TWSE financing maintenance excluding ETF (Wantgoo; observed date, no forward-fill)"
+    # Report pending official OHLC without treating a close-only row as a candle.
+    lag_label="台股正式日線待同步"
+    snapshot["alerts"]=[x for x in snapshot.get("alerts",[]) if x.get("label")!=lag_label]
+    latest_close=last(history["rows"],"taiex")
+    if latest_close and latest_close[0]>day:
+        detail=f"收盤序列已至 {latest_close[0]}；正式日線及均線維持 {day}，待來源完整K線。"
+        snapshot["alerts"].append({"label":lag_label,"status":"WARN","detail":detail})
     snapshot["asOf"]=day
     snapshot["updatedAt"]=datetime.now(timezone.utc).isoformat(timespec="seconds")
     snapshot["dataStatus"]="partial"
