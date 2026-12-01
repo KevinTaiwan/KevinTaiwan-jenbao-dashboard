@@ -23,9 +23,15 @@ from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEST = ROOT / "public" / "index-ohlc-history.json"
-TODAY = dt.datetime.now(ZoneInfo("Asia/Taipei")).date()
-# Run at 06:00 Taipei, after US close and before TWSE opens.
+TAIPEI_NOW = dt.datetime.now(ZoneInfo("Asia/Taipei"))
+TODAY = TAIPEI_NOW.date()
+# Preserve the original previous-day gate for every non-official-TWSE source.
 CUTOFF = TODAY - dt.timedelta(days=1)
+def official_taiwan_cutoff(now):
+    local = now.astimezone(ZoneInfo("Asia/Taipei"))
+    return local.date() if local.hour >= 17 else local.date() - dt.timedelta(days=1)
+
+TAIEX_CUTOFF = official_taiwan_cutoff(TAIPEI_NOW)
 MIN_DAYS = 240
 TWSE_URL = "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST"
 TWSE_URL_LEGACY = "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST"
@@ -55,7 +61,7 @@ def get_json(url, timeout=25):
         body=r.read(10_000_000)
     return json.loads(body.decode("utf-8-sig"))
 
-def date_of(v):
+def date_of(v, cutoff=None):
     if not isinstance(v, str):
         return None
     v=v.strip()
@@ -68,7 +74,7 @@ def date_of(v):
             result=dt.date(y,m,d)
         else:
             result=dt.date.fromisoformat(v[:10])
-        return result if result<=CUTOFF else None
+        return result if result<=(CUTOFF if cutoff is None else cutoff) else None
     except (ValueError,TypeError):
         return None
 
@@ -76,8 +82,9 @@ def parsed_float(v):
     return float(str(v).replace(",","").strip())
 
 def save_record(key,date,op,hi,lo,cl,source):
-    d=date if isinstance(date,dt.date) else date_of(date)
-    if d is None or d>CUTOFF:
+    cutoff = TAIEX_CUTOFF if key=="taiex" and source=="TWSE" else CUTOFF
+    d=date if isinstance(date,dt.date) else date_of(date,cutoff)
+    if d is None or d>cutoff:
         return False
     try:
         op,hi,lo,cl=(parsed_float(v) for v in (op,hi,lo,cl))
@@ -113,8 +120,7 @@ def load_previous():
             if row.get("source") not in SOURCE_REGISTRY:
                 raise ValueError("Unknown source in previously verified OHLC archive")
             if not save_record(key,row.get("date"),row.get("open"),row.get("high"),row.get("low"),row.get("close"),row["source"]):
-                if date_of(row.get("date")) is None:
-                    raise ValueError("Existing archive has a future/invalid date")
+                raise ValueError("Existing archive row invalid or conflicting; preserve archive: "+str(row.get("date")))
     print("PREVIOUS", {k:len(v) for k,v in ARCHIVE.items()},flush=True)
 
 def month_start(year,month):
@@ -143,7 +149,7 @@ def fetch_twse_month(year,month):
             for line in data:
                 if not isinstance(line,list) or len(line)<=max(indices):
                     continue
-                day=date_of(line[indices[0]])
+                day=date_of(line[indices[0]],TAIEX_CUTOFF)
                 if day and save_record("taiex",day,*[line[i] for i in indices[1:]],"TWSE"):
                     count+=1
             if count:
@@ -327,7 +333,7 @@ def fetch_public_sp500_duckdb():
 def finish():
     obj={"schemaVersion":1,"audience":"public-index-ohlc",
          "generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
-         "cutoff":CUTOFF.isoformat(),"retention":"permanent-no-date-limit",
+         "cutoff":max(CUTOFF,TAIEX_CUTOFF).isoformat(),"retention":"permanent-no-date-limit",
          "minimumTradingSessions":MIN_DAYS,
          "sourceRegistry":SOURCE_REGISTRY,
          "series":{}}
