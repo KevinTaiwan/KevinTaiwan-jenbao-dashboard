@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-index-ohlc",
-  "generatedAt": "2026-12-01T15:15:57.414686+00:00",
+  "generatedAt": "2026-12-01T23:29:43.544464+00:00",
   "cutoff": "2026-12-01",
   "retention": "permanent-no-date-limit",
   "minimumTradingSessions": 240,
