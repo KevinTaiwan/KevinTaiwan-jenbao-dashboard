@@ -94,12 +94,12 @@
       "sha256": "50da593a52ecacc8a35d8b76cd86dec9e336ff917c4dbbabcfcc37d2f14ae286"
     },
     "market-center-history.json": {
-      "gitBlobSha": "1384555f879b6fd66146f780535819d4f83d9665",
-      "sha256": "2577f4d04bbf3e6d28ccf55f272408c22321f7c112df2695a4314326ca82612b"
+      "gitBlobSha": "8d4fb4fff3a7b183e540b3eb5cb8249cf9fefdfb",
+      "sha256": "be253a0b07ec94fd526e216f3327b096f06022b63acf62c5880204f228e350af"
     },
     "market-history.json": {
-      "gitBlobSha": "954696abe2ee66379fb080572265262fb93caca1",
-      "sha256": "d8a1767bdee6d83d10e8874954c3730411da8a0e303cff5f2ffd3bb992909f88"
+      "gitBlobSha": "64a0b5ac7c3e71bb712be339de7fa0f280e45dab",
+      "sha256": "4406a9a65e3c3176b11ddc645f264b078fb3404968f99badabed29c860c11cb2"
     }
   },
   "method": {
