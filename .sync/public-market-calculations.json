@@ -90,8 +90,8 @@
   },
   "inputs": {
     "index-ohlc-history.json": {
-      "gitBlobSha": "ce110fa430bfc9f2e846d16c5e449f6f9e34fed2",
-      "sha256": "50da593a52ecacc8a35d8b76cd86dec9e336ff917c4dbbabcfcc37d2f14ae286"
+      "gitBlobSha": "b1fc7362ef60d6f074ef2d972743fa6200a3436a",
+      "sha256": "59de901b5364b34f67c42cd8638116fdcf03d77389a9aaba7c07d96ebf8642f6"
     },
     "market-center-history.json": {
       "gitBlobSha": "8d4fb4fff3a7b183e540b3eb5cb8249cf9fefdfb",
