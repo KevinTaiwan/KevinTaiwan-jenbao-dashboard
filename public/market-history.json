@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-02T07:12:56+00:00",
+  "generatedAt": "2026-12-02T13:03:33+00:00",
   "cutoff": "2026-12-02",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -84,10 +84,10 @@
       }
     },
     "marginDailyYi": {
-      "count": 1007,
+      "count": 1008,
       "first": "2022-10-04",
-      "last": "2026-12-01",
-      "lastValue": 29.8786,
+      "last": "2026-12-02",
+      "lastValue": 1.2716,
       "status": "ready",
       "source": {
         "name": "TWSE MI_MARGN finance outstanding daily change, includes ETFs, TWD 100m",
@@ -199,26 +199,26 @@
       "lastValue": 10198.754883
     },
     "dayTradeTurnoverYiTwd": {
-      "count": 1190,
+      "count": 1191,
       "status": "ready",
       "source": {
         "name": "TWSE day-trading traded value, (buy+sell)/2, 億元",
         "url": "https://www.twse.com.tw/rwd/zh/afterTrading/TWTB4U2"
       },
       "first": "2022-01-03",
-      "last": "2026-12-01",
-      "lastValue": 4765.855082
+      "last": "2026-12-02",
+      "lastValue": 5102.079583
     },
     "dayTradeTurnoverSharePct": {
-      "count": 1190,
+      "count": 1191,
       "status": "ready",
       "source": {
         "name": "TWSE day-trading成交金額占大盤成交金額, %",
         "url": "https://www.twse.com.tw/rwd/zh/afterTrading/TWTB4U2"
       },
       "first": "2022-01-03",
-      "last": "2026-12-01",
-      "lastValue": 45.701
+      "last": "2026-12-02",
+      "lastValue": 49.9004
     },
     "foreignCumulativeYi": {
       "count": 1008,
@@ -231,10 +231,10 @@
       }
     },
     "creditBelow130Accounts": {
-      "count": 82,
+      "count": 83,
       "first": "2026-08-03",
-      "last": "2026-12-01",
-      "lastValue": 85,
+      "last": "2026-12-02",
+      "lastValue": 84,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND belowAccNum",
@@ -242,10 +242,10 @@
       }
     },
     "creditCallAmountTwd": {
-      "count": 82,
+      "count": 83,
       "first": "2026-08-03",
-      "last": "2026-12-01",
-      "lastValue": 2728700,
+      "last": "2026-12-02",
+      "lastValue": 809000,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND callAmt",
@@ -253,10 +253,10 @@
       }
     },
     "creditDisposalAccounts": {
-      "count": 82,
+      "count": 83,
       "first": "2026-08-03",
-      "last": "2026-12-01",
-      "lastValue": 10,
+      "last": "2026-12-02",
+      "lastValue": 8,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND exeAccNum",
@@ -264,10 +264,10 @@
       }
     },
     "creditDisposalAmountTwd": {
-      "count": 82,
+      "count": 83,
       "first": "2026-08-03",
-      "last": "2026-12-01",
-      "lastValue": 7190650,
+      "last": "2026-12-02",
+      "lastValue": 827600,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND exeAmt",
@@ -58087,20 +58087,27 @@
       "taiex": 41252.01,
       "foreignNetYi": -2.6712,
       "foreignCumulativeYi": -36241.8603,
-      "marketTurnoverYiTwd": 10198.754883
+      "marketTurnoverYiTwd": 10198.754883,
+      "marginDailyYi": 1.2716,
+      "creditBelow130Accounts": 84,
+      "creditCallAmountTwd": 809000,
+      "creditDisposalAccounts": 8,
+      "creditDisposalAmountTwd": 827600,
+      "dayTradeTurnoverYiTwd": 5102.079583,
+      "dayTradeTurnoverSharePct": 49.9004
     }
   ],
   "twseTurnoverAudit": {
-    "generatedAt": "2026-12-02T07:13:10.167353+00:00",
+    "generatedAt": "2026-12-02T13:03:49.429130+00:00",
     "target": 1000,
     "counts": {
       "marketTurnoverYiTwd": 1191,
-      "dayTradeTurnoverYiTwd": 1190,
-      "dayTradeTurnoverSharePct": 1190
+      "dayTradeTurnoverYiTwd": 1191,
+      "dayTradeTurnoverSharePct": 1191
     },
     "marketDatesDownloaded": 21,
-    "dayTradeDatesDownloaded": 20,
-    "dayTradeDatesReconciled": 20,
+    "dayTradeDatesDownloaded": 21,
+    "dayTradeDatesReconciled": 21,
     "sourceIssues": [],
     "mismatchExamples": [],
     "mismatchCount": 0,
