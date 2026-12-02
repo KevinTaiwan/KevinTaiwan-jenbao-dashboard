@@ -376,6 +376,9 @@ def main():
         ("2026-11-25", 7060.33, 7199.31, 6970.11, 7182.78),
         ("2026-11-27", 7262.61, 7304.10, 7211.46, 7297.49),
         ("2026-11-30", 7328.27, 7372.70, 7304.94, 7344.73),
+        # 2026-12-02: Yahoo ^GSPC and Stocknear ^SPX daily OHLC agree.
+        # https://www.stocknear.com/index/%5ESPX/history
+        ("2026-12-01", 7368.47, 7417.36, 7350.23, 7404.20),
     ]
     for date, op, hi, lo, cl in verified_backfill:
         if date not in ARCHIVE["sp500"] and date_of(date) is not None:
