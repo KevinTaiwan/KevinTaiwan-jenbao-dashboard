@@ -45,3 +45,5 @@ jobs:
           git commit -m 'Refresh provisional daily OHLC snapshot [market-session]'
           git pull --rebase origin main
           git push origin HEAD:main
+      - name: Check actual regular-session freshness (separate from data integrity)
+        run: python3 -u scripts/collect_intraday_market.py --check-freshness
