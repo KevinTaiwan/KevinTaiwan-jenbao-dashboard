@@ -2,7 +2,7 @@
   "publicFileSha256": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "fedwatch-history.json": "751af2131a196f62abdf323a94e85803a9d930a6adbdf85cbc331447f54272c2",
-    "index-ohlc-history.json": "d2d57b732d5a57e52df0880d83fb75d2bb693baf55ea62bc0a0a5fe720b657ed",
+    "index-ohlc-history.json": "692ba4a9d883fa06957514a6f47eb96bad6ac371cdb84035dccdc48c7474a6e5",
     "index.html": "d7b7363f1d02096d86bb8f2750eb3aba060a8098568a801ecc14333f91e202b4",
     "intraday-market.json": "bca927fefbdf40b0e616b1eab4682f2af5ddfb31e54c8cafc3a7a05f21cc59d8",
     "margin-maintenance-candidate.json": "196fdc6368b76714a87310fabf16cec4de26e3e6ffd7e1a667483e497a22552e",
@@ -11,9 +11,9 @@
     "market-history.json": "f0f13ef906716b2bd5f19fed8fd6e5399ceca1ab280ba6753d234ab43051dc85",
     "public-news-events.json": "26a2e03f56cc40d4e7fd4064656fe7f04fceed03bd3e9e5f6b72efd1542846e7"
   },
-  "publicFingerprint": "49abf10b5f5f955ef955bd094918edc52af65723dadc3262ce35ca0d7fed08be",
+  "publicFingerprint": "ad5cf9338d4fcce82adc0273dba6523ee2d58770ed25090a62ce8240a2a0edec",
   "schemaVersion": 1,
-  "workflowRunId": 46989386010,
-  "sourceCommit": "96da7edf13f145dfc07cea46274135b36eff5bf0",
-  "deployedAt": "2026-12-02T22:56:36.322127+00:00"
+  "workflowRunId": 46997139025,
+  "sourceCommit": "2d6c05917efaddf61e43a5f4ad2ffb77fb41a89d",
+  "deployedAt": "2026-12-02T23:47:20.063295+00:00"
 }
