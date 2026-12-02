@@ -9,6 +9,7 @@ import pathlib
 import time
 import urllib.parse
 import urllib.request
+from treasury_cmt import stamp_latest_10y, observed_10y
 
 PATH = pathlib.Path("public/market-history.json")
 TODAY = dt.datetime.now(dt.timezone.utc).date()
@@ -58,13 +59,16 @@ def fred(rows, key, ticker):
            + urllib.parse.quote(ticker) + "&cosd=" + START.isoformat())
     data = list(csv.DictReader(io.StringIO(download(url))))
     total = 0
+    observed = {}
     for row in data:
         d = row.get("DATE") or row.get("observation_date")
         val = number(row.get(ticker))
         if val is not None:
             insert(rows, key, d, val)
+            observed[d] = val
             total += 1
     print("FRED", ticker, "downloaded", total)
+    return observed
 
 def yahoo_fx(rows):
     start = int(dt.datetime.combine(START, dt.time.min, dt.timezone.utc).timestamp())
@@ -108,9 +112,12 @@ def main():
             rows[date] = {k: v for k, v in r.items() if k != "date" and v is not None}
     original = {k: sum(k in r for r in rows.values()) for k in payload["units"]}
     errors = []
+    fred_10y = None
     for key, series in FRED.items():
         try:
-            fred(rows, key, series)
+            confirmed = fred(rows, key, series)
+            if key == "us10yYield":
+                fred_10y = confirmed
         except Exception as exc:
             errors.append(f"{key}: {exc}")
     try:
@@ -135,6 +142,8 @@ def main():
             stat["status"] = "ready" if len(series) >= 1000 else "partial"
         else:
             stat.update(count=0, status="partial")
+    stamp_latest_10y(payload["stats"]["us10yYield"],fred=fred_10y)
+    observed_10y(payload)
     payload["generatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
     payload["backfillAudit"] = {
         "targetObservations": 1000, "collectedAt": payload["generatedAt"],

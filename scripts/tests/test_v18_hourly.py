@@ -6,6 +6,8 @@ import unittest
 from unittest.mock import patch
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 import refresh_market_history as r
+from treasury_cmt import parse_treasury_current, stamp_latest_10y, observed_10y, sync_10y, validate_publish_10y
+import json
 
 def html(rows, title="扣除ETF資券進出行情"):
     return "<h1>"+title+"</h1><table>"+ "".join("<tr>"+"".join("<td>"+str(x)+"</td>" for x in row)+"</tr>" for row in rows)+"</table>"
@@ -13,6 +15,29 @@ def row(day, ratio, close):
     return [day,"3985","51",""+ratio,"1","2","3",close,"4","5"]
 
 class V18Tests(unittest.TestCase):
+    def test_10y_treasury_fallback_and_fred_confirmation(self):
+        day, prior = "2025-03-04", "2025-03-03"
+        treasury = parse_treasury_current(json.dumps({"schema_version":1,"complete":True,
+            "rate_type":"par_yield_curve","legacy_type":"daily_treasury_yield_curve",
+            "effective_date":day,"published_at":"2025-03-04T22:00:00Z",
+            "current":dict.fromkeys(("1 Yr","2 Yr","3 Yr","5 Yr","10 Yr","30 Yr"),"4.27") | {"Date":"03/04/2025"}}), dt.date(2025,3,4))
+        stat={"last":day,"lastValue":4.27,"count":2}
+        stamp_latest_10y(stat,fred={prior:4.11},treasury=treasury)
+        self.assertEqual(stat["latestObservationSource"]["fredStatus"],"pending")
+        stamp_latest_10y(stat,fred={prior:4.11})
+        self.assertEqual(stat["latestObservationSource"]["fredStatus"],"pending")
+        rows=[{"date":prior,"us10yYield":4.11},{"date":day,"us10yYield":4.27}]
+        history={"rows":rows,"stats":{"us10yYield":stat}}
+        snap={"market":{"us10y":4.11},"sources":[{"label":"us10y 觀測日 "+prior,"date":prior}]}
+        snap["sources"]=[sync_10y(snap,history)]
+        self.assertEqual(validate_publish_10y(snap,history,history),(day,4.27))
+        before={"rows":rows[:-1],"stats":{"us10yYield":{"last":prior,"lastValue":4.11,"count":1}}}
+        with self.assertRaisesRegex(ValueError,"older"):
+            sync_10y(snap,before)
+        with self.assertRaisesRegex(ValueError,"older"):
+            validate_publish_10y({"market":{"us10y":4.11},"sources":[{"label":"us10y x","date":prior}]},before,history)
+        stamp_latest_10y(stat,fred={day:4.27})
+        self.assertEqual(observed_10y(history)[1]["fredStatus"],"confirmed")
     def test_valid(self):
         self.assertEqual(r.parse_wantgoo_ex_etf(html([row("11/26","139.67%","39,151.81")]),dt.date(2026,11,26),{"2026-11-26":39151.81}),{"2026-11-26":139.67})
     def test_reject_wrong_scope(self):

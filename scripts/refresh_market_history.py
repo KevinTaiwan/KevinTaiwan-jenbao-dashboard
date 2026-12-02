@@ -12,6 +12,7 @@ import csv
 import io
 import json
 from market_material_write import write_public_if_materially_changed
+from treasury_cmt import TREASURY_URL, parse_treasury_current, stamp_latest_10y, observed_10y
 import math
 import os
 import pathlib
@@ -40,6 +41,8 @@ FIELDS = ("taiex", "dxy", "usdtwd", "vix", "hyOas", "marginDailyYi", "foreignNet
 SOURCE = {}
 OBS = {key: {} for key in FIELDS}
 SUCCESS = {}
+FRED_10Y = {}
+TREASURY_10Y = None
 URLS = {
     "taiex": "https://www.twse.com.tw/exchangeReport/FMTQIK",
     "dxy": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB",
@@ -223,9 +226,25 @@ def fetch_fred(key,series):
         value=row.get(series)
         if valid_day(day) and value not in (None,"","."):
             add(key,day,value);count+=1
+            if key=="us10yYield" and day in OBS[key]:
+                FRED_10Y[day]=OBS[key][day]
     if count<(1 if HOURLY else 20):raise ValueError(f"FRED {series} only {count} rows")
     SOURCE[key]={"name":f"FRED {series} daily observations"+(" (ICE BofA HY OAS, percent)" if key=="hyOas" else ""),"url":f"https://fred.stlouisfed.org/series/{series}"}
     return count
+
+def collect_treasury_10y(raw=None):
+    global TREASURY_10Y
+    TREASURY_10Y=parse_treasury_current(raw if raw is not None else get(TREASURY_URL,timeout=12),CUTOFF)
+    day, _, rates=TREASURY_10Y
+    if day not in OBS["us10yYield"]:
+        add("us10yYield",day,rates["us10yYield"])
+    elif OBS["us10yYield"][day]!=rates["us10yYield"]:
+        print("WARN Treasury and FRED 10Y disagree on",day,"; kept FRED",flush=True)
+    return 1
+
+def fetch_us10y():
+    attempt("US10Y_FRED",lambda:fetch_fred("us10yYield","DGS10"))
+    attempt("US10Y_TREASURY_CMT",collect_treasury_10y)
 
 
 def _twse_tables(payload):
@@ -372,7 +391,7 @@ def main():
         attempt("VOO_Yahoo",lambda:fetch_yahoo("VOO","voo"))
         attempt("QQQ_Yahoo",lambda:fetch_yahoo("QQQ","qqq"))
     elif os.environ.get("JENBAO_YIELD_ONLY")=="1":
-        attempt("US10Y_FRED",lambda:fetch_fred("us10yYield","DGS10"))
+        fetch_us10y()
         attempt("US10Y_MINUS_US2Y_FRED",lambda:fetch_fred("us10y2ySpread","T10Y2Y"))
         attempt("FED_FUNDS_EFFECTIVE_DFF_FRED",lambda:fetch_fred("fedFundsEffective","DFF"))
     else:
@@ -394,7 +413,7 @@ def full_refresh():
     attempt("VIX_Cboe",fetch_cboe)
     attempt("VIX_FRED",lambda:fetch_fred("vix","VIXCLS"))
     attempt("HY_OAS_FRED",lambda:fetch_fred("hyOas","BAMLH0A0HYM2"))
-    attempt("US10Y_FRED",lambda:fetch_fred("us10yYield","DGS10"))
+    fetch_us10y()
     attempt("US10Y_MINUS_US2Y_FRED",lambda:fetch_fred("us10y2ySpread","T10Y2Y"))
     attempt("FED_FUNDS_EFFECTIVE_DFF_FRED",lambda:fetch_fred("fedFundsEffective","DFF"))
     attempt("VOO_Yahoo",lambda:fetch_yahoo("VOO","voo"))
@@ -426,6 +445,7 @@ def finalize_history(include_credit=False):
           "status":"ready" if len(values)>=55 else "partial",
           "source":stats.get(key, {}).get("source") or SOURCE.get(key,{"name":"Previously verified market observations","url":None})
         }
+    stamp_latest_10y(stats["us10yYield"],fred=FRED_10Y,treasury=TREASURY_10Y)
     out={
       "schemaVersion":1,
       "audience":"public-market-history",
@@ -465,6 +485,7 @@ def finalize_history(include_credit=False):
     if stats["taiex"]["count"]<20:raise SystemExit("FAIL: insufficient TAIEX source history")
     if include_credit:
         attempt("TWSE_CREDIT_CALLS", lambda: merge_credit(out))
+    observed_10y(out)
     write_public_if_materially_changed(DEST,out,kind="market-history")
     print("FINAL COUNTS",json.dumps({k:(v["count"],v["last"]) for k,v in stats.items()},ensure_ascii=False),flush=True)
 

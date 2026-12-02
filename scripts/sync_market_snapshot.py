@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import json
 from validate_public import validate
 from market_material_write import write_public_if_materially_changed
+from treasury_cmt import observed_10y, sync_10y
 
 PUBLIC=Path(__file__).resolve().parents[1]/"public"
 read=lambda name:json.loads((PUBLIC/name).read_text(encoding="utf-8"))
@@ -42,7 +43,7 @@ def main():
     for n in (5,10,20,60,120,240):
         m["ma"+str(n)]=round(sum(r["close"] for r in records[-n:])/n,4)
     history_keys={"dxy":"dxy","usdtwd":"usdtwd","vix":"vix",
-                  "hyOas":"hyOas","us10y":"us10yYield",
+                  "hyOas":"hyOas",
                   "marginDailyYi":"marginDailyYi",
                   "foreignNetYi":"foreignNetYi",
                   "marginMaintenance":"marginMaintenanceExEtf"}
@@ -54,6 +55,8 @@ def main():
                  "futuresNetContracts":"foreignTxOpenInterestNetContracts",
                  "oil":"wtiFuturesUsd","goldPrice":"goldSpot"}
     for key,field in history_keys.items():write(key,last(history["rows"],field))
+    treasury_source=sync_10y(snapshot,history)
+    used["us10y"]=observed_10y(history)[0]
     for key,field in center_keys.items():write(key,center_latest(center,field))
     if "marginMaintenance" in used:m["marginMaintenanceAsOf"]=used["marginMaintenance"][0]
     # Derive coverage and freshness from the exact history revision consumed.
@@ -95,7 +98,6 @@ def main():
       "taiex":"https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST",
       "vix":"https://fred.stlouisfed.org/series/VIXCLS",
       "hyOas":"https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-      "us10y":"https://fred.stlouisfed.org/series/DGS10",
       "singleBOas":"https://fred.stlouisfed.org/series/BAMLH0A2HYB",
       "marginDailyYi":"https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN",
       "marginMaintenance":"https://www.wantgoo.com/stock/margin-trading/exclude-etf/taiex",
@@ -113,6 +115,7 @@ def main():
       "goldPrice":"https://metalcharts.org/xauusd-historical-data"}
     snapshot["sources"]=[{"label":k+" 觀測日 "+d,"date":d,"url":source_links[k]}
         for k,(d,_) in used.items() if k in source_links]
+    snapshot["sources"].append(treasury_source)
     note="各指標保留自身原始觀測日，來源延遲不以最新交易日補值；市場敘事僅引用已核對資料。"
     snapshot["notes"]=[note]+[
         f"{key} 實際觀測日 {value[0]}；不保證等於首頁加權指數收盤日"

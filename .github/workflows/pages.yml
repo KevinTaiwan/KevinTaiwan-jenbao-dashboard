@@ -12,6 +12,8 @@ on:
       - 'public/**'
       - 'scripts/validate_public.py'
       - 'scripts/refresh_market_history.py'
+      - 'scripts/treasury_cmt.py'
+      - 'scripts/verified_treasury_cmt_seed.json'
       - 'scripts/sync_market_snapshot.py'
       - 'scripts/refresh_taiex_close_gap.py'
       - 'scripts/refresh_sp500_close_gap.py'
@@ -174,8 +176,14 @@ jobs:
                    "scope":"archive consistency only; source freshness follows independent source release calendars"}
           print(json.dumps(receipt,ensure_ascii=False,sort_keys=True))
           PY
+      - name: Apply source-verified nominal CMT seed
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[apply-verified-cmt]')
+        run: |
+          python3 scripts/treasury_cmt.py scripts/verified_treasury_cmt_seed.json
+          python3 scripts/validate_market_history.py public/market-history.json
+          python3 scripts/validate_public.py public/market-data.json
       - name: Commit validated public market-history snapshot
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' || contains(github.event.head_commit.message, '[refresh-all]') || contains(github.event.head_commit.message, '[refresh-hourly]') || contains(github.event.head_commit.message, '[refresh-yields]') || contains(github.event.head_commit.message, '[refresh-etfs]')
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' || contains(github.event.head_commit.message, '[refresh-all]') || contains(github.event.head_commit.message, '[refresh-hourly]') || contains(github.event.head_commit.message, '[refresh-yields]') || contains(github.event.head_commit.message, '[refresh-etfs]') || contains(github.event.head_commit.message, '[apply-verified-cmt]')
         run: |
           # Validate all public files before any push; deployment validation is repeated later.
           python3 scripts/validate_public.py public/market-data.json
@@ -345,6 +353,23 @@ jobs:
           print(json.dumps({"status":"DEPLOY" if deploy else "SKIP_NO_PUBLIC_CHANGE",
                             "event":os.environ.get("EVENT_NAME"),"public_files":len(files),
                             "fingerprint":fingerprint,"matched_last_success":equal}))
+          PY
+      - name: Verify 10Y source pair against current main before publishing
+        if: steps.pages_gate.outputs.deploy == 'true'
+        env:
+          PYTHONPATH: scripts
+        run: |
+          git fetch --no-tags origin main
+          git show FETCH_HEAD:public/market-history.json > /tmp/jenbao-current-market-history.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from treasury_cmt import validate_publish_10y
+          def read(path):
+              return json.loads(Path(path).read_text(encoding="utf-8"))
+          day, value = validate_publish_10y(read("public/market-data.json"),
+              read("public/market-history.json"), read("/tmp/jenbao-current-market-history.json"))
+          print(f"PASS: 10Y Pages publish observation {day} = {value:g}%")
           PY
       - name: Configure GitHub Pages
         if: steps.pages_gate.outputs.deploy == 'true'

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "fredDaily": "https://fred.stlouisfed.org/series/DGS10",
+  "fredObservationSha256": "d38d3dc13481bf2d1a8c1f38fb28ac6df9e518f9582eb34178e2125641a36714",
+  "fredRows": {
+    "2026-11-30": {
+      "us1y": 4.64,
+      "us2y": 4.74,
+      "us3y": 4.74,
+      "us5y": 4.76,
+      "us10yYield": 4.93,
+      "us30y": 5.31
+    },
+    "2026-12-01": {
+      "us1y": 4.69,
+      "us2y": 4.84,
+      "us3y": 4.85,
+      "us5y": 4.89,
+      "us10yYield": 5.06,
+      "us30y": 5.41
+    }
+  },
+  "treasuryRawSha256": "355e59d9081388e43155cf47f1b1f957abcff6fb2de552707224e8bcc2f9d966",
+  "treasuryResponse": "{\n  \"schema_version\": 1,\n  \"render_mode\": \"rate_type\",\n  \"source\": \"s3://daily-interest-rates-intake-prod\",\n  \"complete\": true,\n  \"rate_type\": \"par_yield_curve\",\n  \"legacy_type\": \"daily_treasury_yield_curve\",\n  \"slug\": \"par-yield-curve\",\n  \"title\": \"Daily Treasury Par Yield Curve CMT Rates\",\n  \"published_at\": \"2026-12-02T20:57:52.646Z\",\n  \"effective_date\": \"2026-12-02\",\n  \"current\": {\n    \"Date\": \"12/02/2026\",\n    \"1 Mo\": \"4.29\",\n    \"1.5 Month\": \"4.31\",\n    \"2 Mo\": \"4.30\",\n    \"3 Mo\": \"4.33\",\n    \"4 Mo\": \"4.45\",\n    \"6 Mo\": \"4.52\",\n    \"1 Yr\": \"4.72\",\n    \"2 Yr\": \"4.86\",\n    \"3 Yr\": \"4.88\",\n    \"5 Yr\": \"4.91\",\n    \"7 Yr\": \"4.98\",\n    \"10 Yr\": \"5.07\",\n    \"20 Yr\": \"5.46\",\n    \"30 Yr\": \"5.42\"\n  },\n  \"source_files\": [\n    \"interest-rates/current-month/par-yield-curve/csv/current-month.csv\",\n    \"interest-rates/current-month/par-yield-curve/xml/current-month.xml\",\n    \"interest-rates/current-month/par-yield-curve/view-xml/current-month.xml\"\n  ]\n}\n"
+}

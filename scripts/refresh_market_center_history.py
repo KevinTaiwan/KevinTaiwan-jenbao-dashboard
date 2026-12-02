@@ -12,6 +12,7 @@ import pathlib
 import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
+from treasury_cmt import TREASURY_URL, parse_treasury_current
 
 PATH=pathlib.Path(__file__).resolve().parents[1]/"public"/"market-center-history.json"
 TODAY=dt.datetime.now(ZoneInfo("Asia/Taipei")).date()
@@ -365,6 +366,15 @@ def main():
     if key not in center:raise RuntimeError("Unknown center field: "+key)
     try:pending[key]=fetch_fred(code)
     except Exception as error:problems.append(key+": "+str(error)[:100])
+ try:
+    day, published, rates=parse_treasury_current(download(TREASURY_URL),CUTOFF)
+    for key in rates.keys() & FRED.keys():
+        series=pending.setdefault(key,{})
+        if day in series and series[day]!=rates[key]:
+            problems.append(key+": Treasury and FRED disagree on "+day)
+        series.setdefault(day,rates[key])
+    print("TREASURY NOMINAL CMT",day,published,flush=True)
+ except Exception as error:problems.append("Treasury CMT: "+str(error)[:100])
  for key,code in YAHOO.items():
     if key not in center:raise RuntimeError("Unknown center field: "+key)
     try:pending[key]=fetch_yahoo(code)

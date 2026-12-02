@@ -2,6 +2,7 @@
 """Strict validator: this published JSON is PUBLIC market data only."""
 import json, datetime as dt, pathlib, math, sys
 from twse_credit_calls import FIELDS as credit_fields
+from treasury_cmt import observed_10y
 path=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else "public/market-history.json")
 d=json.loads(path.read_text(encoding="utf-8"))
 expected={"schemaVersion","audience","generatedAt","cutoff","calendar","units","stats","rows"}
@@ -73,6 +74,8 @@ for r in d["rows"]:
 for k,st in d["stats"].items():
     required={"count","first","last","lastValue","status","source"}
     optional=set()
+    if k=="us10yYield":
+        optional.add("latestObservationSource")
     if k in {"foreignNetYi", "marginDailyYi"} and "backfillSource" in st:
         optional.add("backfillSource")
         src=st["backfillSource"]
@@ -90,6 +93,10 @@ for k,st in d["stats"].items():
     src=st["source"]
     if set(src) not in ([{"name"},{"name","url"}] if k=="foreignCumulativeYi" else [{"name","url"}]) or not isinstance(src["name"],str):raise SystemExit("FAIL: bad source")
     if src.get("url") is not None and (not isinstance(src["url"],str) or not src["url"].startswith("https://")):raise SystemExit("FAIL: untrusted source")
+try:
+    observed_10y(d)
+except (ValueError, TypeError, KeyError) as exc:
+    raise SystemExit("FAIL: "+str(exc))
 if "twseTurnoverAudit" in d:
     audit=d["twseTurnoverAudit"]
     if any(audit["counts"][key]!=counts[key] for key in turnover_keys):
