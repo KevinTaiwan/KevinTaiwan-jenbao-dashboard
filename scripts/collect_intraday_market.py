@@ -13,6 +13,7 @@ import json
 import math
 import os
 import pathlib
+import sys
 import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
@@ -76,12 +77,13 @@ def normalize(raw,day,tz,opens,closes):
             continue
     return [bytime[k] for k in sorted(bytime)]
 
-def yahoo(m,local,host="query1.finance.yahoo.com"):
+def yahoo(m,local,host="query1.finance.yahoo.com",interval="5m"):
     symbol=urllib.parse.quote(m["symbol"],safe="")
-    url=f"https://{host}/v8/finance/chart/{symbol}?interval=5m&range=2d&includePrePost=false"
+    url=f"https://{host}/v8/finance/chart/{symbol}?interval={interval}&range=2d&includePrePost=false"
     root=read_json(url)["chart"]
     if root.get("error"):raise ValueError("Yahoo chart error "+str(root["error"]))
     result=root["result"][0]
+    if result.get("meta",{}).get("symbol")!=m["symbol"]:raise ValueError("Yahoo index identity mismatch")
     stamps=result.get("timestamp") or []
     q=(result.get("indicators",{}).get("quote") or [{}])[0]
     raw=[]
@@ -93,7 +95,29 @@ def yahoo(m,local,host="query1.finance.yahoo.com"):
         candle["time"]=dt.datetime.fromtimestamp(t,UTC).isoformat()
         raw.append(candle)
     # Index 'volume' has no trustworthy TWD turnover monetary unit: exclude.
-    return normalize(raw,local.date().isoformat(),m["tz"],m["open"],m["close"]),int(result.get("meta",{}).get("exchangeDataDelayedBy") or 0)
+    rows=aggregate_complete_minutes(raw,m,local) if interval=="1m" else raw
+    return normalize(rows,local.date().isoformat(),m["tz"],m["open"],m["close"]),int(result.get("meta",{}).get("exchangeDataDelayedBy") or 0)
+
+def aggregate_complete_minutes(raw,m,local):
+    """Aggregate five actual minute bars; do not interpolate missing minutes."""
+    groups={}
+    for b in raw:
+        try:
+            stamp=dt.datetime.fromisoformat(b["time"]).astimezone(m["tz"])
+            if stamp.date()!=local.date() or stamp.second or stamp.microsecond:continue
+            if not m["open"]<=stamp.time()<m["close"]:continue
+            vals=[number(b.get(k)) for k in ("open","high","low","close")]
+            if None in vals or min(vals)<=0 or vals[1]<max(vals) or vals[2]>min(vals):continue
+            start=stamp.replace(minute=stamp.minute-stamp.minute%5)
+            groups.setdefault(start,{})[stamp.minute%5]=vals
+        except (KeyError,TypeError,ValueError,OverflowError):continue
+    out=[]
+    for stamp,mins in sorted(groups.items()):
+        if set(mins)!=set(range(5)):continue
+        rows=[mins[i] for i in range(5)]
+        out.append({"time":stamp.isoformat(),"open":rows[0][0],"high":max(r[1] for r in rows),
+                    "low":min(r[2] for r in rows),"close":rows[-1][3]})
+    return out
 
 def cnyes_taiex(m,local):
     """Same public index chart source as Dashboard; use actual 5m bars only."""
@@ -131,6 +155,9 @@ def select_price_source(name,m,local,now):
     sources=[("Yahoo query1",lambda:yahoo(m,local,"query1.finance.yahoo.com")),
              ("Yahoo query2",lambda:yahoo(m,local,"query2.finance.yahoo.com"))]
     if name=="taiex":sources.append(("Cnyes",lambda:cnyes_taiex(m,local)))
+    if name=="sp500":
+        sources.extend([("Yahoo query1 1m to 5m",lambda:yahoo(m,local,"query1.finance.yahoo.com","1m")),
+                        ("Yahoo query2 1m to 5m",lambda:yahoo(m,local,"query2.finance.yahoo.com","1m"))])
     best=([],None,None)
     for label,fetch in sources:
         try:
@@ -293,5 +320,45 @@ def main():
     PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Intraday updated",updated,{k:len(fresh[k]["candles"]) for k in updated})
 
+def freshness_status(name,market,now):
+    """Regular weekday session expectation, not independent holiday verification."""
+    m=MARKETS[name]
+    local=now.astimezone(m["tz"])
+    opening=dt.datetime.combine(local.date(),m["open"],tzinfo=m["tz"])
+    closing=dt.datetime.combine(local.date(),m["close"],tzinfo=m["tz"])
+    if local.weekday()>=5 or not opening<=local<=closing+dt.timedelta(minutes=12):
+        return "NOT_EXPECTED",None
+    elapsed=(local-opening).total_seconds()/60
+    try:
+        last=dt.datetime.fromisoformat(market["latest"]["lastCandleTime"])
+        if last.utcoffset() is None or last.astimezone(m["tz"]).date()!=local.date() or market["date"]!=local.date().isoformat():
+            raise ValueError("not same session")
+        lag=(now-last.astimezone(UTC)-dt.timedelta(minutes=5)).total_seconds()/60
+        if lag<0:raise ValueError("not completed")
+    except (KeyError,TypeError,ValueError,OverflowError):
+        return ("OPENING_WAIT" if elapsed<=15 else "FAIL_NO_CURRENT_SESSION"),None
+    if local>=closing and last.astimezone(m["tz"])+dt.timedelta(minutes=5)>=closing:
+        return "PASS_FINAL_BAR",round(lag,1)
+    return ("PASS" if lag<=5 else "WARN_5_10" if lag<=10 else "WARN_10_15" if lag<=15 else "FAIL_STALE"),round(lag,1)
+
+def check_freshness():
+    now=dt.datetime.now(UTC)
+    try: markets=json.loads(PATH.read_text(encoding="utf-8")).get("markets",{})
+    except (OSError,ValueError):markets={}
+    failed=False
+    for name in MARKETS:
+        status,lag=freshness_status(name,markets.get(name,{}),now)
+        detail={"market":name,"expected_date":now.astimezone(MARKETS[name]["tz"]).date().isoformat(),
+                "actual_date":markets.get(name,{}).get("date"),"last_bar_start":markets.get(name,{}).get("latest",{}).get("lastCandleTime"),
+                "lag_from_bar_end_min":lag,"status":status}
+        print("INTRADAY_FRESHNESS "+json.dumps(detail,ensure_ascii=False),flush=True)
+        if status.startswith("FAIL"):
+            failed=True
+            print("::error::"+name+" "+status+"; last valid data retained, not live PASS",flush=True)
+        elif status.startswith("WARN") or status=="OPENING_WAIT":
+            print("::warning::"+name+" "+status,flush=True)
+    return 1 if failed else 0
+
 if __name__=="__main__":
+    if "--check-freshness" in sys.argv:sys.exit(check_freshness())
     main()
