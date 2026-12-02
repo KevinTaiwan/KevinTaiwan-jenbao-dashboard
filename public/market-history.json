@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-02T22:18:19+00:00",
+  "generatedAt": "2026-12-02T22:55:23+00:00",
   "cutoff": "2026-12-02",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -40,10 +40,10 @@
       }
     },
     "dxy": {
-      "count": 1264,
+      "count": 1265,
       "first": "2021-11-22",
-      "last": "2026-12-01",
-      "lastValue": 104.696,
+      "last": "2026-12-02",
+      "lastValue": 104.827,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance DX-Y.NYB daily market close (not ICE licensed feed)",
@@ -51,10 +51,10 @@
       }
     },
     "usdtwd": {
-      "count": 1442,
+      "count": 1443,
       "first": "2021-11-22",
-      "last": "2026-12-01",
-      "lastValue": 32.923,
+      "last": "2026-12-02",
+      "lastValue": 32.966,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance TWD=X daily indicative FX quote; Library values override on overlapping dates",
@@ -73,10 +73,10 @@
       }
     },
     "hyOas": {
-      "count": 793,
+      "count": 794,
       "first": "2023-11-21",
-      "last": "2026-11-30",
-      "lastValue": 3.6,
+      "last": "2026-12-01",
+      "lastValue": 3.51,
       "status": "ready",
       "source": {
         "name": "FRED BAMLH0A0HYM2 daily observations (ICE BofA HY OAS, percent)",
@@ -152,10 +152,10 @@
       }
     },
     "us10y2ySpread": {
-      "count": 1226,
+      "count": 1228,
       "first": "2022-01-03",
-      "last": "2026-11-30",
-      "lastValue": 0.19,
+      "last": "2026-12-02",
+      "lastValue": 0.21,
       "status": "ready",
       "source": {
         "name": "FRED T10Y2Y daily observations",
@@ -163,10 +163,10 @@
       }
     },
     "voo": {
-      "count": 1261,
+      "count": 1262,
       "first": "2021-11-22",
-      "last": "2026-12-01",
-      "lastValue": 679.42,
+      "last": "2026-12-02",
+      "lastValue": 679.17,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance VOO daily ETF Close, USD, unadjusted; excludes distributions",
@@ -174,10 +174,10 @@
       }
     },
     "qqq": {
-      "count": 1261,
+      "count": 1262,
       "first": "2021-11-22",
-      "last": "2026-12-01",
-      "lastValue": 668.385,
+      "last": "2026-12-02",
+      "lastValue": 666.26,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance QQQ daily ETF Close, USD, unadjusted; excludes distributions",
@@ -185,9 +185,9 @@
       }
     },
     "fedFundsEffective": {
-      "count": 1795,
+      "count": 1796,
       "first": "2022-01-01",
-      "last": "2026-11-30",
+      "last": "2026-12-01",
       "lastValue": 3.89,
       "status": "ready",
       "source": {
@@ -58089,7 +58089,10 @@
       "voo": 679.42,
       "qqq": 668.385,
       "vix": 19.26,
-      "us10yYield": 5.06
+      "us10yYield": 5.06,
+      "hyOas": 3.51,
+      "us10y2ySpread": 0.22,
+      "fedFundsEffective": 3.89
     },
     {
       "date": "2026-12-02",
@@ -58104,7 +58107,12 @@
       "creditDisposalAmountTwd": 827600,
       "dayTradeTurnoverYiTwd": 5102.079583,
       "dayTradeTurnoverSharePct": 49.9004,
-      "us10yYield": 5.07
+      "us10yYield": 5.07,
+      "dxy": 104.827,
+      "usdtwd": 32.966,
+      "us10y2ySpread": 0.21,
+      "voo": 679.17,
+      "qqq": 666.26
     }
   ],
   "twseTurnoverAudit": {
