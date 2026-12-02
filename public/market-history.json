@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-02T13:03:33+00:00",
+  "generatedAt": "2026-12-02T22:18:19+00:00",
   "cutoff": "2026-12-02",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -133,21 +133,22 @@
       "note": "The audit tracks the latest 240 Taiwan sessions. Cursor backfill on 2026-11-21 extended verified history to 2024-11-13. See sourceSnapshots for prior collections."
     },
     "us10yYield": {
-      "count": 1227,
+      "count": 1228,
       "first": "2022-01-03",
-      "last": "2026-12-01",
-      "lastValue": 5.06,
+      "last": "2026-12-02",
+      "lastValue": 5.07,
       "status": "ready",
       "source": {
-        "name": "FRED DGS10 daily observations; 2026-12-01 official US Treasury CMT source (FRED publication pending)",
-        "url": "https://fred.stlouisfed.org/series/DGS10"
+        "name": "US Treasury Daily Treasury Par Yield Curve CMT",
+        "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json"
       },
       "latestObservationSource": {
-        "name": "US Department of the Treasury, Daily Treasury Par Yield Curve CMT Rates",
-        "url": "https://home.treasury.gov/",
-        "date": "2026-12-01",
-        "value": 5.06,
-        "fredStatus": "pending"
+        "name": "US Treasury Daily Treasury Par Yield Curve CMT",
+        "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+        "date": "2026-12-02",
+        "value": 5.07,
+        "fredStatus": "pending",
+        "publishedAt": "2026-12-02T20:57:52.646Z"
       }
     },
     "us10y2ySpread": {
@@ -58102,7 +58103,8 @@
       "creditDisposalAccounts": 8,
       "creditDisposalAmountTwd": 827600,
       "dayTradeTurnoverYiTwd": 5102.079583,
-      "dayTradeTurnoverSharePct": 49.9004
+      "dayTradeTurnoverSharePct": 49.9004,
+      "us10yYield": 5.07
     }
   ],
   "twseTurnoverAudit": {

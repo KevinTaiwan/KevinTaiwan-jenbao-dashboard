@@ -3,7 +3,7 @@
   "audience": "public-market",
   "asOf": "2026-12-02",
   "dataStatus": "partial",
-  "updatedAt": "2026-12-02T13:03:50+00:00",
+  "updatedAt": "2026-12-02T22:18:19+00:00",
   "headline": "台股最新正式收盤 2026-12-02：41,252.01 點；其他市場指標各按自身觀測日",
   "summary": "taiex 41,252.010（觀測日 2026-12-02）｜vix 19.260（觀測日 2026-12-01）｜usdtwd 32.923（觀測日 2026-12-01）｜hyOas 3.600（觀測日 2026-11-30）｜foreignNetYi -2.671（觀測日 2026-12-02）",
   "market": {
@@ -17,7 +17,7 @@
     "move": 90.5419006,
     "usdtwd": 32.923,
     "dxy": 104.696,
-    "us10y": 5.06,
+    "us10y": 5.07,
     "de10y": 3.3428,
     "cnn": 28.8285714285714,
     "marginBalanceYi": 4340.52438,
@@ -139,11 +139,6 @@
       "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
     },
     {
-      "label": "us10y 觀測日 2026-12-01（美國財政部 CMT；FRED 待發布）",
-      "date": "2026-12-01",
-      "url": "https://home.treasury.gov/"
-    },
-    {
       "label": "marginDailyYi 觀測日 2026-12-02",
       "date": "2026-12-02",
       "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN"
@@ -207,6 +202,11 @@
       "label": "goldPrice 觀測日 2026-11-30",
       "date": "2026-11-30",
       "url": "https://metalcharts.org/xauusd-historical-data"
+    },
+    {
+      "label": "us10y 觀測日 2026-12-02（美國財政部 CMT，FRED 待發布）",
+      "date": "2026-12-02",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json"
     }
   ],
   "marketHistory": [
@@ -338,7 +338,7 @@
     "usdtwd 實際觀測日 2026-12-01；不保證等於首頁加權指數收盤日",
     "vix 實際觀測日 2026-12-01；不保證等於首頁加權指數收盤日",
     "hyOas 實際觀測日 2026-11-30；不保證等於首頁加權指數收盤日",
-    "us10y 實際觀測日 2026-12-01；美國財政部官方 CMT 5.06%，FRED DGS10 待發布核對",
+    "us10y 實際觀測日 2026-12-02；不保證等於首頁加權指數收盤日",
     "marginDailyYi 實際觀測日 2026-12-02；不保證等於首頁加權指數收盤日",
     "foreignNetYi 實際觀測日 2026-12-02；不保證等於首頁加權指數收盤日",
     "marginMaintenance 實際觀測日 2026-11-26；不保證等於首頁加權指數收盤日",
