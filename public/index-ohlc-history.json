@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-index-ohlc",
-  "generatedAt": "2026-12-02T10:29:52.911554+00:00",
+  "generatedAt": "2026-12-02T15:02:12.047469+00:00",
   "cutoff": "2026-12-02",
   "retention": "permanent-no-date-limit",
   "minimumTradingSessions": 240,
@@ -9806,9 +9806,9 @@
       "label": "S&P 500 Index",
       "symbol": "^GSPC",
       "unit": "index points",
-      "count": 11812,
+      "count": 11813,
       "first": "1978-08-02",
-      "last": "2026-11-30",
+      "last": "2026-12-01",
       "rows": [
         {
           "date": "1978-08-02",
@@ -104304,6 +104304,14 @@
           "high": 7372.7,
           "low": 7304.94,
           "close": 7344.73,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-01",
+          "open": 7368.47,
+          "high": 7417.36,
+          "low": 7350.23,
+          "close": 7404.2,
           "source": "YAHOO_GSPC"
         }
       ]
