@@ -706,6 +706,13 @@ body.technical-embed .technical-stack-fullscreen{top:0!important}
  .technical-stack-row.technical-stack-inline-controls .technical-stack-sidebar>.technical-stack-selectors{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
  .technical-stack-row.technical-stack-inline-controls .technical-stack-selectors select{height:31px!important}
 }
+.tech-draw-toolbar{position:absolute;left:4px;top:4px;z-index:12;display:flex;flex-direction:column;gap:3px;max-height:calc(100% - 8px);width:64px;overflow:auto;padding:4px;border:1px solid #c1cbd7;background:#fffef9f5;border-radius:5px;box-shadow:0 2px 8px #20364b22;color:#20364b;font-size:10px;overscroll-behavior:contain}
+.tech-draw-toolbar[hidden]{display:none!important}
+.tech-draw-toolbar button,.tech-draw-toolbar select{font:inherit;color:#20364b;background:#fff;border:1px solid #c9d3dd;border-radius:3px;min-height:23px;width:100%;padding:2px}
+.tech-draw-toolbar button[aria-pressed="true"]{background:#dcecff;border-color:#255bb5;color:#16458c;font-weight:700}
+.tech-draw-toolbar button:disabled{opacity:.4}
+.tech-draw-toolbar label,.tech-draw-toolbar small{display:block;font-size:9px;line-height:1.2}
+@media(max-width:700px){.tech-draw-toolbar{width:52px;font-size:9px}}
 </style></head>
 <body>
 <header><div class="topbar">
@@ -2641,7 +2648,7 @@ function drawMarketObservationDates(){
  }
 }
 function showHistory(){
- if(techNewsDeferRedraw())return;
+ if(techNewsDeferRedraw()||techDrawDrag)return;
  drawMarketObservationDates();
  updateTechnicalFreshness();
  const host=$("marketCrossCharts"),note=$("historynote");
@@ -2965,7 +2972,13 @@ function showHistory(){
    return '<small>'+esc(meta[0]+"｜"+meta[2]+"｜"+(rows?.length?rows.length+" 筆 · "+rows[0].date+" 至 "+rows.at(-1).date: (FEDWATCH_KEYS.includes(key)?"尚無已核實觀測":centerError||"載入中"))+(["月","季"].includes(meta[1])?"（日期為觀測期）":""))+source+(lag?' <strong style="color:#8a4b00">'+esc(lag)+'</strong>':"")+'</small>';
   }).join("<br>");
   const compareNote=paired?'<div style="color:'+rightColor+'">右軸｜'+esc(techSeriesName(c.right))+' · '+(indexed?'共同起點 100（'+base.date+'）':requestedIndex?'首個共同觀測日缺少正基值，顯示原始值':'原始值')+' <span data-tech-right-value></span></div>':"";
-  return {sessionScale,topCandles,rightByDate,rightY,paired,indexed,leftScale,rightScale,markup:'<div class="cross-row technical-stack-row technical-stack-inline-controls '+(compact?"technical-stack-compact":"technical-stack-standard")+(techFullscreen?" technical-stack-fullscreen":"")+(techFullscreen&&techControlsHidden?" technical-stack-controls-hidden":"")+'" data-cross-row="technicalStack"><div class="technical-stack-head technical-stack-head-with-ma"><div class="technical-stack-heading"><strong>三層技術分析圖｜上・中・下</strong><span class="technical-ui-revision">介面 V19.2.8</span><span class="technical-theme-version">白底專業看盤 · 市場分類選單 v2026.11.23</span><div class="technical-stack-instructions">上、中層可選不同市場指標，共用日期游標</div></div>'+overlayButtons+'<div class="technical-stack-top-actions"><button type="button" class="technical-stack-news-btn" data-oas-import title="匯入獲授權的 V15-IG-OAS-001_raw_history.csv；僅本機記憶體、不上傳">'+(Object.keys(privateOasRows).length?"公司債 "+Object.keys(privateOasRows).length+"/9":"匯入公司債 CSV")+'</button><button type="button" class="technical-stack-news-btn" data-gold-import title="僅匯入有權使用的 XAU/USD 日線 OHLC CSV，本機記憶體、不上傳">'+(localGoldOhlc.length?"黃金 OHLC "+localGoldOhlc.length:"匯入黃金 OHLC")+'</button><button type="button" class="technical-stack-news-btn" data-tech-news-toggle aria-pressed="'+techNewsEnabled+'" title="黃金圓點：移入看頭條，點擊看新聞摘要與來源；公開事件選錄，非完整即時新聞">'+(techNewsEnabled?"圓點 ✓":"圓點關閉")+(techNewsEnabled?" "+news.groups.size:"")+'</button><button type="button" class="technical-stack-news-btn tech-news-open-btn" data-tech-news-open aria-expanded="'+techNewsListOpen+'">查看新聞（'+allNews.length+'）</button><span class="tech-public-news-status" title="僅載入獨立核准的公開新聞，不直接讀取私人媒體資料。">'+esc(techNewsFeedLabel())+'</span>'+chartSortControls("technicalStack","三層技術分析圖")+'<div class="technical-stack-fullscreen-windows" role="group" aria-label="全螢幕圖表時間範圍"><span class="technical-stack-group-label">期間</span>'+Object.keys(chartWindows).map(n=>'<button type="button" data-tech-window="'+n+'" class="'+(!rangeCustom&&chartDays===n?"active":"")+'" aria-pressed="'+(!rangeCustom&&chartDays===n)+'">'+chartWindows[n]+'</button>').join("")+'</div><button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1" aria-pressed="'+(!techControlsHidden)+'">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch" role="group" aria-label="三層技術圖顯示模式"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'" aria-pressed="'+compact+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'" aria-pressed="'+(!compact)+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1" aria-pressed="'+techFullscreen+'">'+(techFullscreen?"⤢ 退出全螢幕":"⛶ 全螢幕（保留分頁）") +'</button>'+'</div></div>'+directNote+currentDayNote+'<div class="technical-stack-body"><div class="technical-stack-plot tech-osc-plot">'+svg+'<div class="tech-news-tooltip" data-tech-news-tooltip role="tooltip" hidden></div><div class="tech-news-readout" data-tech-news-readout hidden></div><div class="tech-news-list" data-tech-news-list'+(techNewsListOpen?"":" hidden")+' >'+techNewsListMarkup(allNews,news)+'</div>'+techOscControls(c.oscillator,oscSetting,100*((panel[1].end+panel[2].start)/2)/svgBottom)+'</div><aside class="technical-stack-sidebar" aria-label="三層圖資料選擇">'+controls+'</aside></div>'+rangeNavigator(navDays,start,end)+readouts+'<details class="technical-stack-source-details"><summary>資料來源與指標說明</summary>'+(oscLegend?'<small class="tech-osc-legend">'+esc(oscLegend)+'</small>':"")+compareNote+reportMenu+centerNote+'</details>'+details+'</div>',top,middle,osc,bb,ma,c,bottomKey,oscParams,ys,panel,changes,news};
+  const drawAxes=[
+   {left:{key:c.top,y:ys[0],available:top.length>0},right:c.top==="turnoverWithDayTrade"?{key:"dayTradeTurnoverSharePct",y:topRatioY,available:top.some(r=>Number.isFinite(r.ratio))}:paired?{key:c.right,y:rightY,available:right.length>0}:null},
+   {left:{key:c.middle,y:ys[1],available:middle.length>0},right:dualTurnover?{key:"dayTradeTurnoverSharePct",y:ratioY,available:middle.some(r=>Number.isFinite(r.ratio))}:null},
+   {left:{key:bottomKey+"|"+c.oscillator+"|"+oscParams.join(","),y:ys[2],available:osc.length>0},right:null}
+  ];
+  const drawDays=[...new Set([...fullTop,...fullRight,...fullMiddle,...fullOsc].map(r=>r.date).concat(sessionScale.days))].sort();
+  return {sessionScale,drawAxes,drawDays,topCandles,rightByDate,rightY,paired,indexed,leftScale,rightScale,markup:'<div class="cross-row technical-stack-row technical-stack-inline-controls '+(compact?"technical-stack-compact":"technical-stack-standard")+(techFullscreen?" technical-stack-fullscreen":"")+(techFullscreen&&techControlsHidden?" technical-stack-controls-hidden":"")+'" data-cross-row="technicalStack"><div class="technical-stack-head technical-stack-head-with-ma"><div class="technical-stack-heading"><strong>三層技術分析圖｜上・中・下</strong><span class="technical-ui-revision">介面 V19.2.9</span><span class="technical-theme-version">白底專業看盤 · 市場分類選單 v2026.11.23</span><div class="technical-stack-instructions">上、中層可選不同市場指標，共用日期游標</div></div>'+overlayButtons+'<div class="technical-stack-top-actions"><button type="button" class="technical-stack-news-btn" data-oas-import title="匯入獲授權的 V15-IG-OAS-001_raw_history.csv；僅本機記憶體、不上傳">'+(Object.keys(privateOasRows).length?"公司債 "+Object.keys(privateOasRows).length+"/9":"匯入公司債 CSV")+'</button><button type="button" class="technical-stack-news-btn" data-gold-import title="僅匯入有權使用的 XAU/USD 日線 OHLC CSV，本機記憶體、不上傳">'+(localGoldOhlc.length?"黃金 OHLC "+localGoldOhlc.length:"匯入黃金 OHLC")+'</button><button type="button" class="technical-stack-news-btn" data-tech-news-toggle aria-pressed="'+techNewsEnabled+'" title="黃金圓點：移入看頭條，點擊看新聞摘要與來源；公開事件選錄，非完整即時新聞">'+(techNewsEnabled?"圓點 ✓":"圓點關閉")+(techNewsEnabled?" "+news.groups.size:"")+'</button><button type="button" class="technical-stack-news-btn tech-news-open-btn" data-tech-news-open aria-expanded="'+techNewsListOpen+'">查看新聞（'+allNews.length+'）</button><span class="tech-public-news-status" title="僅載入獨立核准的公開新聞，不直接讀取私人媒體資料。">'+esc(techNewsFeedLabel())+'</span>'+chartSortControls("technicalStack","三層技術分析圖")+'<div class="technical-stack-fullscreen-windows" role="group" aria-label="全螢幕圖表時間範圍"><span class="technical-stack-group-label">期間</span>'+Object.keys(chartWindows).map(n=>'<button type="button" data-tech-window="'+n+'" class="'+(!rangeCustom&&chartDays===n?"active":"")+'" aria-pressed="'+(!rangeCustom&&chartDays===n)+'">'+chartWindows[n]+'</button>').join("")+'</div><button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1" aria-pressed="'+(!techControlsHidden)+'">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch" role="group" aria-label="三層技術圖顯示模式"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'" aria-pressed="'+compact+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'" aria-pressed="'+(!compact)+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1" aria-pressed="'+techFullscreen+'">'+(techFullscreen?"⤢ 退出全螢幕":"⛶ 全螢幕（保留分頁）") +'</button>'+'</div></div>'+directNote+currentDayNote+'<div class="technical-stack-body"><div class="technical-stack-plot tech-osc-plot">'+svg+'<div class="tech-news-tooltip" data-tech-news-tooltip role="tooltip" hidden></div><div class="tech-news-readout" data-tech-news-readout hidden></div><div class="tech-news-list" data-tech-news-list'+(techNewsListOpen?"":" hidden")+' >'+techNewsListMarkup(allNews,news)+'</div>'+techOscControls(c.oscillator,oscSetting,100*((panel[1].end+panel[2].start)/2)/svgBottom)+'</div><aside class="technical-stack-sidebar" aria-label="三層圖資料選擇">'+controls+'</aside></div>'+rangeNavigator(navDays,start,end)+readouts+'<details class="technical-stack-source-details"><summary>資料來源與指標說明</summary>'+(oscLegend?'<small class="tech-osc-legend">'+esc(oscLegend)+'</small>':"")+compareNote+reportMenu+centerNote+'</details>'+details+'</div>',top,middle,osc,bb,ma,c,bottomKey,oscParams,ys,panel,changes,news};
  })();
 
  const newsReadState=techNewsReadState(host);
@@ -2976,7 +2989,7 @@ function showHistory(){
  if(technicalStack.curveMode)ustCurveSelect(ustCursor,host);
  if(chartContext.dates.length)syncChartCursor(chartCursorDate||chartContext.dates.at(-1));
  else{$("crossCursorDate").textContent="無可比較日期";$("crossCursorCoverage").textContent="等待歷史資料"}
- techNewsRestoreState(host,newsReadState);techNewsWindowPlace(host);techMeasureRefresh();
+ techNewsRestoreState(host,newsReadState);techNewsWindowPlace(host);techMeasureRefresh();techDrawRefresh();
 }
 async function fetchIndexOhlc(){
  try{
@@ -3061,6 +3074,203 @@ crossHost.addEventListener("click",event=>{
  });input.click();
 },true);
 let techMeasureMode=false,techMeasureDates=[null,null],techMeasurePanel=0,techMeasureSeries=null,techMeasureWindowPos=null,techMeasureDrag=null;
+// V19.2.9: local-only manual drawings; date and raw series coordinates, no network.
+const TECH_DRAW_KEY="jb-tech-drawings-v1:"+(technicalEmbed?"embed":"standalone");
+const TECH_DRAW_TOOLS=["trend","horizontal","vertical","ray"];
+const TECH_DRAW_COLORS=["#255bb5","#c0392b","#18794e","#8052a2","#424b57"];
+function techDrawPointValid(p){return !!p&&typeof p.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&Number.isFinite(Date.parse(p.date))&&new Date(p.date).toISOString().slice(0,10)===p.date&&Number.isFinite(p.value)&&Math.abs(p.value)<1e12}
+function techDrawValid(d){return !!d&&typeof d.id==="string"&&/^[a-z0-9-]{1,64}$/.test(d.id)&&TECH_DRAW_TOOLS.includes(d.type)&&Number.isInteger(d.panel)&&d.panel>=0&&d.panel<=2&&["left","right"].includes(d.axis)&&typeof d.key==="string"&&d.key.length<240&&techDrawPointValid(d.a)&&techDrawPointValid(d.b)&&TECH_DRAW_COLORS.includes(d.color)&&[1,2,3].includes(d.width)&&typeof d.dash==="boolean"&&typeof d.locked==="boolean"}
+function techDrawCanPersist(){try{return window.self===window.top||window.parent.location.origin===location.origin}catch(e){return false}}
+function techDrawLoad(){try{if(!techDrawCanPersist())return [];const a=JSON.parse(localStorage.getItem(TECH_DRAW_KEY)||"[]");return Array.isArray(a)?a.filter(techDrawValid).slice(0,300):[]}catch(e){return []}}
+let techDrawRows=techDrawLoad(),techDrawUndo=[],techDrawRedo=[],techDrawMode="off",techDrawOpen=false,techDrawHidden=false,techDrawPending=null,techDrawPreview=null,techDrawSelected=null,techDrawDrag=null,techDrawAxis="left",techDrawColor=TECH_DRAW_COLORS[0],techDrawWidth=2,techDrawDash=false,techDrawSaveWarn=false;
+function techDrawSave(){try{if(techDrawCanPersist())localStorage.setItem(TECH_DRAW_KEY,JSON.stringify(techDrawRows));else techDrawSaveWarn=true}catch(e){techDrawSaveWarn=true}}
+function techDrawCommit(next){if(next.length>300||!next.every(techDrawValid))return false;techDrawUndo.push(techDrawRows);if(techDrawUndo.length>40)techDrawUndo.shift();techDrawRedo=[];techDrawRows=next;techDrawSave();return true}
+function techDrawHistory(redo=false){const from=redo?techDrawRedo:techDrawUndo,to=redo?techDrawUndo:techDrawRedo;if(!from.length)return;to.push(techDrawRows);techDrawRows=from.pop();techDrawSelected=null;techDrawPending=null;techDrawPreview=null;techDrawSave();techDrawRefresh()}
+function techDrawAxisKey(t,p,axis){return t?.drawAxes?.[p]?.[axis]?.key||null}
+function techDrawDateIndex(days,date){
+ let lo=0,hi=days.length;while(lo<hi){const m=(lo+hi)>>>1;if(days[m]<date)lo=m+1;else hi=m}
+ if(days[lo]===date)return lo;
+ // Interpolate missing dates by calendar time only between actual known sessions.
+ if(!days.length)return 0;
+ if(lo===0)return (Date.parse(date)-Date.parse(days[0]))/86400000;
+ if(lo===days.length)return days.length-1+(Date.parse(date)-Date.parse(days.at(-1)))/86400000;
+ return lo-1+(Date.parse(date)-Date.parse(days[lo-1]))/(Date.parse(days[lo])-Date.parse(days[lo-1]));
+}
+function techDrawX(t,date){
+ const s=t.sessionScale,days=s.days;if(!days.length)return NaN;
+ if(s.positions.has(date))return s.x(date);
+ const all=t.drawDays,idx=techDrawDateIndex(all,date);
+ const first=techDrawDateIndex(all,days[0]),last=techDrawDateIndex(all,days.at(-1));
+ return 38+(idx-first)/Math.max(1,last-first)*720;
+}
+// Parametric clipping: segment/ray, including anchors outside the visible range.
+function techDrawClip(x1,y1,x2,y2,box,ray=false){
+ if(![x1,y1,x2,y2,box.start,box.end].every(Number.isFinite))return null;
+ const dx=x2-x1,dy=y2-y1;if(Math.abs(dx)+Math.abs(dy)<1e-9)return null;
+ let a=0,b=ray?Infinity:1;
+ for(const [p,q] of [[-dx,x1-38],[dx,758-x1],[-dy,y1-box.start],[dy,box.end-y1]]){
+  if(Math.abs(p)<1e-12){if(q<0)return null;continue}
+  const n=q/p;if(p<0)a=Math.max(a,n);else b=Math.min(b,n);if(a>b)return null;
+ }
+ return Number.isFinite(b)?[x1+a*dx,y1+a*dy,x1+b*dx,y1+b*dy]:null;
+}
+function techDrawSegment(t,d){
+ const ax=t.drawAxes?.[d.panel]?.[d.axis],p=t.panel?.[d.panel];
+ if(!ax||ax.key!==d.key||!p||!t.sessionScale.days.length)return null;
+ const x=techDrawX(t,d.a.date),y=ax.y(d.a.value),xx=techDrawX(t,d.b.date),yy=ax.y(d.b.value);
+ if(d.type==="horizontal")return y>=p.start&&y<=p.end?[38,y,758,y]:null;
+ if(d.type==="vertical")return x>=38&&x<=758?[x,p.start,x,p.end]:null;
+ return techDrawClip(x,y,xx,yy,p,d.type==="ray");
+}
+function techDrawSvgNode(tag,attrs){const el=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el}
+function techDrawRender(){
+ const t=chartContext?.technicalStack,svg=crossHost.querySelector('svg[data-tech-svg="1"]');if(!svg||!t||t.curveMode)return;
+ svg.querySelector("[data-tech-draw-layer]")?.remove();
+ if(techDrawHidden)return;
+ const layer=techDrawSvgNode("g",{"data-tech-draw-layer":"1"});
+ const draw=(d,preview=false)=>{
+  const s=techDrawSegment(t,d);if(!s)return;
+  const [x1,y1,x2,y2]=s,selected=!preview&&d.id===techDrawSelected,editable=techDrawMode==="edit"&&!d.locked;
+  const attrs={x1,y1,x2,y2,stroke:d.color,"stroke-width":d.width,fill:"none","vector-effect":"non-scaling-stroke","stroke-linecap":"round","pointer-events":"none"};
+  if(d.dash||preview)attrs["stroke-dasharray"]="7 5";
+  if(preview)attrs.opacity=".65";
+  if(selected)attrs["stroke-width"]=d.width+1;
+  layer.append(techDrawSvgNode("line",attrs));
+  if(!preview&&techDrawMode==="edit"){
+   const hit=techDrawSvgNode("line",{x1,y1,x2,y2,stroke:"transparent","stroke-width":15,"vector-effect":"non-scaling-stroke","pointer-events":"stroke","data-tech-draw-id":d.id,"data-tech-draw-part":"whole"});hit.style.cursor=editable?"move":"not-allowed";layer.append(hit);
+   if(selected&&editable&&["trend","ray"].includes(d.type)){
+    const ax=t.drawAxes[d.panel][d.axis],p=t.panel[d.panel];
+    for(const part of ["a","b"]){const px=techDrawX(t,d[part].date),py=ax.y(d[part].value);
+     if(px>=38&&px<=758&&py>=p.start&&py<=p.end){const handle=techDrawSvgNode("circle",{cx:px,cy:py,r:4.5,fill:"#fff",stroke:d.color,"stroke-width":2,"vector-effect":"non-scaling-stroke","data-tech-draw-id":d.id,"data-tech-draw-part":part});handle.style.cursor="grab";layer.append(handle)}
+    }
+   }
+  }
+ };
+ for(const d of techDrawRows)draw(techDrawDrag?.id===d.id?techDrawDrag.next:d);
+ if(techDrawPreview)draw(techDrawPreview,true);
+ // Insert before hover/news layers so existing readout and markers stay on top.
+ const anchor=svg.querySelector("[data-tech-hover]")?.closest("g")||svg.querySelector("[data-tech-news-date]")?.closest("g");
+ if(anchor&&anchor.parentNode===svg)svg.insertBefore(layer,anchor);else svg.append(layer);
+}
+function techDrawRefresh(){
+ const t=chartContext?.technicalStack,svg=crossHost.querySelector('svg[data-tech-svg="1"]');
+ if(!t||!svg||t.curveMode){techDrawMode="off";techDrawPending=techDrawPreview=null;return}
+ const actions=crossHost.querySelector(".technical-stack-top-actions"),plot=svg.parentElement;if(!actions||!plot)return;
+ let toggle=actions.querySelector("[data-tech-draw-toggle]");
+ if(!toggle){toggle=document.createElement("button");toggle.type="button";toggle.className="technical-stack-news-btn";toggle.dataset.techDrawToggle="1";actions.prepend(toggle)}
+ toggle.textContent=techDrawOpen?"畫線 ✓":"畫線工具";toggle.setAttribute("aria-expanded",String(techDrawOpen));
+ let bar=plot.querySelector("[data-tech-draw-toolbar]");
+ if(!bar){bar=document.createElement("div");bar.dataset.techDrawToolbar="1";bar.className="tech-draw-toolbar";bar.setAttribute("role","toolbar");bar.setAttribute("aria-label","手動畫線工具");
+  bar.innerHTML='<button type="button" data-draw-mode="edit" title="選取、拖曳及端點編輯">選取</button><button type="button" data-draw-mode="trend" title="兩點趨勢線">╱ 趨勢</button><button type="button" data-draw-mode="horizontal" title="水平支撐壓力線">─ 水平</button><button type="button" data-draw-mode="vertical" title="日期垂直線">│ 垂直</button><button type="button" data-draw-mode="ray" title="由第一點經第二點延伸">↗ 射線</button><label>數值軸<select data-draw-axis aria-label="畫線數值軸"><option value="left">左／主軸</option><option value="right">右軸</option></select></label><label>顏色<select data-draw-color aria-label="線條顏色">'+TECH_DRAW_COLORS.map((v,i)=>'<option value="'+v+'">'+["藍","紅","綠","紫","灰"][i]+'</option>').join("")+'</select></label><label>粗細<select data-draw-width aria-label="線條粗細"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label><button type="button" data-draw-action="dash">虛線</button><button type="button" data-draw-action="lock">鎖定</button><button type="button" data-draw-action="delete">刪除</button><button type="button" data-draw-action="undo">復原</button><button type="button" data-draw-action="redo">重做</button><button type="button" data-draw-action="hide">隱藏</button><button type="button" data-draw-mode="off">退出畫線</button><small data-draw-status role="status"></small>';
+  plot.append(bar);
+ }
+ bar.hidden=!techDrawOpen;
+ const sel=techDrawRows.find(d=>d.id===techDrawSelected);
+ for(const b of bar.querySelectorAll("[data-draw-mode]"))b.setAttribute("aria-pressed",String(b.dataset.drawMode===techDrawMode));
+ for(const [q,v] of [["[data-draw-axis]",techDrawAxis],["[data-draw-color]",sel?.color||techDrawColor],["[data-draw-width]",sel?.width||techDrawWidth]])bar.querySelector(q).value=String(v);
+ bar.querySelector('[data-draw-action="dash"]').setAttribute("aria-pressed",String(sel?.dash??techDrawDash));
+ bar.querySelector('[data-draw-action="lock"]').textContent=sel?.locked?"解鎖":"鎖定";
+ bar.querySelector('[data-draw-action="lock"]').disabled=!sel;
+ bar.querySelector('[data-draw-action="delete"]').disabled=!sel||sel.locked;
+ bar.querySelector('[data-draw-action="undo"]').disabled=!techDrawUndo.length;
+ bar.querySelector('[data-draw-action="redo"]').disabled=!techDrawRedo.length;
+ bar.querySelector('[data-draw-action="hide"]').textContent=techDrawHidden?"顯示":"隱藏";
+ bar.querySelector("[data-draw-status]").textContent=(techDrawHidden?"已隱藏":techDrawMode==="off"?"一般游標":techDrawMode==="edit"?"點選線條拖曳／編輯":techDrawPending?"點選第二點":"點選第一點")+(techDrawSaveWarn?"｜本次工作階段":"");
+ if(techDrawMode!=="off")svg.style.cursor=techDrawMode==="edit"?"default":"crosshair";
+ techDrawRender();
+}
+function techDrawSetMode(mode){
+ if(!["off","edit",...TECH_DRAW_TOOLS].includes(mode))return;
+ techDrawPending=techDrawPreview=techDrawDrag=null;techDrawSelected=null;techDrawMode=mode;
+ if(mode!=="off"){techDrawOpen=true;techDrawHidden=false;techMeasureEnd();techMeasureMode=false;techNewsHover(crossHost,null)}
+ techMeasureRefresh();techDrawRefresh();
+}
+function techDrawPointer(e,panelIndex=null,axis=null){
+ const t=chartContext?.technicalStack,svg=crossHost.querySelector('svg[data-tech-svg="1"]');
+ if(!t||t.curveMode||!svg||!t.sessionScale.days.length)return null;
+ const rect=svg.getBoundingClientRect();if(!rect.width||!rect.height)return null;
+ const x=chartPointerX(e,svg),y=(e.clientY-rect.top)/rect.height*svg.viewBox.baseVal.height+svg.viewBox.baseVal.y;
+ if(!Number.isFinite(x)||!Number.isFinite(y))return null;
+ const p=panelIndex===null?t.panel.findIndex(b=>y>=b.start&&y<=b.end):panelIndex;
+ if(p<0||p>2||(!axis&&(x<38||x>758)))return null;
+ const side=axis||(p===2?"left":techDrawAxis),a=t.drawAxes[p]?.[side],b=t.panel[p];
+ if(!a||!a.available)return null;
+ const px=Math.max(38,Math.min(758,x)),py=Math.max(b.start,Math.min(b.end,y));
+ const v0=a.y(0),v1=a.y(1),value=(py-v0)/(v1-v0);
+ if(!Number.isFinite(value))return null;
+ return {panel:p,axis:side,key:a.key,date:t.sessionScale.fromX(px),value};
+}
+function techDrawNew(type,p,q=p){
+ return {id:"d-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10),type,panel:p.panel,axis:p.axis,key:p.key,a:{date:p.date,value:p.value},b:{date:q.date,value:q.value},color:techDrawColor,width:techDrawWidth,dash:techDrawDash,locked:false}
+}
+function techDrawMove(d,start,point,t,part){
+ if(!point||point.key!==d.key)return d;
+ if(part==="a"||part==="b")return {...d,[part]:{date:point.date,value:point.value}};
+ const days=t.drawDays,ia=days.indexOf(d.a.date),ib=days.indexOf(d.b.date),is=days.indexOf(start.date),ip=days.indexOf(point.date);
+ const delta=ia>=0&&ib>=0&&is>=0&&ip>=0?Math.max(-Math.min(ia,ib),Math.min(days.length-1-Math.max(ia,ib),ip-is)):0;
+ const dy=d.type==="vertical"?0:point.value-start.value;
+ const move=(q,i)=>({date:d.type==="horizontal"||i<0?q.date:days[i+delta],value:q.value+dy});
+ return {...d,a:move(d.a,ia),b:move(d.b,ib)};
+}
+function techDrawEditSelected(patch){const d=techDrawRows.find(x=>x.id===techDrawSelected);if(!d||d.locked&&!("locked" in patch))return;techDrawCommit(techDrawRows.map(x=>x.id===d.id?{...x,...patch}:x));techDrawRefresh()}
+function techDrawDelete(){const d=techDrawRows.find(x=>x.id===techDrawSelected);if(d&&!d.locked){techDrawCommit(techDrawRows.filter(x=>x.id!==d.id));techDrawSelected=null;techDrawRefresh()}}
+crossHost.addEventListener("click",e=>{
+ if(e.target.closest?.("[data-tech-draw-toggle]")){e.preventDefault();e.stopImmediatePropagation();techDrawOpen=!techDrawOpen;if(!techDrawOpen)techDrawSetMode("off");else techDrawRefresh();return}
+ const bar=e.target.closest?.("[data-tech-draw-toolbar]");if(!bar)return;
+ const mode=e.target.closest?.("[data-draw-mode]")?.dataset.drawMode,action=e.target.closest?.("[data-draw-action]")?.dataset.drawAction;
+ if(!mode&&!action)return;e.preventDefault();e.stopImmediatePropagation();
+ if(mode){techDrawSetMode(mode);return}
+ if(action==="undo"||action==="redo"){techDrawHistory(action==="redo");return}
+ if(action==="delete"){techDrawDelete();return}
+ if(action==="hide"){techDrawHidden=!techDrawHidden;if(techDrawHidden)techDrawSetMode("off");else techDrawRefresh();return}
+ const d=techDrawRows.find(x=>x.id===techDrawSelected);
+ if(action==="lock"&&d)techDrawEditSelected({locked:!d.locked});
+ if(action==="dash"){if(d)techDrawEditSelected({dash:!d.dash});else{techDrawDash=!techDrawDash;techDrawRefresh()}}
+},true);
+crossHost.addEventListener("change",e=>{
+ if(!e.target.closest?.("[data-tech-draw-toolbar]"))return;e.stopImmediatePropagation();
+ if(e.target.matches("[data-draw-axis]")){techDrawAxis=e.target.value==="right"?"right":"left";techDrawPending=techDrawPreview=null}
+ if(e.target.matches("[data-draw-color]")&&TECH_DRAW_COLORS.includes(e.target.value)){techDrawColor=e.target.value;if(techDrawSelected)techDrawEditSelected({color:techDrawColor})}
+ if(e.target.matches("[data-draw-width]")&&[1,2,3].includes(Number(e.target.value))){techDrawWidth=Number(e.target.value);if(techDrawSelected)techDrawEditSelected({width:techDrawWidth})}
+ techDrawRefresh();
+},true);
+crossHost.addEventListener("pointerdown",e=>{
+ const svg=e.target.closest?.('svg[data-tech-svg="1"]'),t=chartContext?.technicalStack;
+ if(techDrawMode==="off"||!svg||t?.curveMode||e.button!==0)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(techDrawMode==="edit"){
+  const hit=e.target.closest?.("[data-tech-draw-id]"),d=techDrawRows.find(x=>x.id===hit?.dataset.techDrawId);
+  techDrawSelected=d?.id||null;
+  if(d&&!d.locked){const p=techDrawPointer(e,d.panel,d.axis);if(p){techDrawDrag={id:d.id,pointerId:e.pointerId,part:hit.dataset.techDrawPart,start:p,original:d,next:d};try{crossHost.setPointerCapture(e.pointerId)}catch(err){}}}
+  techDrawRefresh();return;
+ }
+ const p=techDrawPointer(e);if(!p)return;
+ if(["horizontal","vertical"].includes(techDrawMode)){techDrawCommit([...techDrawRows,techDrawNew(techDrawMode,p)]);techDrawRefresh();return}
+ if(!techDrawPending){techDrawPending=p;techDrawRefresh();return}
+ const a=techDrawPending;
+ if(a.panel!==p.panel||a.axis!==p.axis||a.key!==p.key){techDrawPending=p;techDrawPreview=null;techDrawRefresh();return}
+ if(a.date===p.date&&Math.abs(a.value-p.value)<1e-9)return;
+ techDrawCommit([...techDrawRows,techDrawNew(techDrawMode,a,p)]);techDrawPending=techDrawPreview=null;techDrawRefresh();
+},true);
+crossHost.addEventListener("pointermove",e=>{
+ if(techDrawMode==="off")return;
+ if(techDrawDrag&&e.pointerId===techDrawDrag.pointerId){const d=techDrawDrag,p=techDrawPointer(e,d.original.panel,d.original.axis);if(p)d.next=techDrawMove(d.original,d.start,p,chartContext.technicalStack,d.part);techDrawRender();e.preventDefault();e.stopImmediatePropagation();return}
+ if(!e.target.closest?.('svg[data-tech-svg="1"]'))return;
+ if(techDrawPending){const a=techDrawPending,p=techDrawPointer(e,a.panel,a.axis);techDrawPreview=p&&p.key===a.key?techDrawNew(techDrawMode,a,p):null;techDrawRender()}
+ e.stopImmediatePropagation();
+},true);
+for(const type of ["pointerup","pointercancel","lostpointercapture"])crossHost.addEventListener(type,e=>{
+ const d=techDrawDrag;if(!d||d.pointerId!==e.pointerId)return;
+ techDrawDrag=null;if(type==="pointerup"&&JSON.stringify(d.original)!==JSON.stringify(d.next))techDrawCommit(techDrawRows.map(x=>x.id===d.id?d.next:x));
+ try{if(crossHost.hasPointerCapture(e.pointerId))crossHost.releasePointerCapture(e.pointerId)}catch(err){}
+ techDrawRefresh();e.stopImmediatePropagation();
+},true);
+document.addEventListener("keydown",e=>{
+ if(techDrawMode==="off"||e.target.closest?.("input,select,textarea,[contenteditable=true]"))return;
+ if(e.key==="Escape"){techDrawSetMode("off");e.preventDefault();e.stopImmediatePropagation()}
+ else if(e.key==="Delete"&&techDrawMode==="edit"){techDrawDelete();e.preventDefault();e.stopImmediatePropagation()}
+},true);
+
 function techMeasurePanelSeries(t){return techMeasurePanel===1?t.c.middle:t.c.top}
 function techMeasureShift(a,b,d,n){if(![a,b,d,n].every(Number.isInteger)||a<0||b<0||a>=n||b>=n)return null;const k=Math.max(-Math.min(a,b),Math.min(n-1-Math.max(a,b),d));return [a+k,b+k]}
 function techMeasurePlace(box){
@@ -3229,7 +3439,7 @@ crossHost.addEventListener("auxclick",event=>{
 crossHost.addEventListener("contextmenu",event=>{if(techMeasureMode&&event.target.closest?.('svg[data-tech-svg="1"]')&&!event.target.closest("[data-tech-news-date]")){event.preventDefault();event.stopImmediatePropagation()}},true);
 crossHost.addEventListener("click",event=>{
  if(event.target.closest?.("[data-tech-measure-clear]")){techMeasureEnd();techMeasureDates=[null,null];techMeasureRefresh();event.preventDefault();event.stopImmediatePropagation();return}
- if(event.target.closest?.("[data-tech-measure-toggle]")){techMeasureEnd();techMeasureMode=!techMeasureMode;techMeasureDates=[null,null];techNewsHover(crossHost,null);techMeasureRefresh();event.preventDefault();event.stopImmediatePropagation();return}
+ if(event.target.closest?.("[data-tech-measure-toggle]")){if(techDrawMode!=="off")techDrawSetMode("off");techMeasureEnd();techMeasureMode=!techMeasureMode;techMeasureDates=[null,null];techNewsHover(crossHost,null);techMeasureRefresh();event.preventDefault();event.stopImmediatePropagation();return}
  if(techMeasureMode&&event.target.closest?.('svg[data-tech-svg="1"]')&&!event.target.closest("[data-tech-news-date]")){event.preventDefault();event.stopImmediatePropagation()}
 },true);
 for(const type of ["pointermove","pointerover"])crossHost.addEventListener(type,event=>{
@@ -3659,7 +3869,7 @@ setInterval(()=>{if(!document.hidden)fetchIntradayMarket()},90000);
 setInterval(()=>{if(!document.hidden)sync(true)},300000);
 
 // Live public chart build check. No Library records or private data are fetched here.
-const TECH_LIVE_VERSION="V19.2.8";
+const TECH_LIVE_VERSION="V19.2.9";
 const TECH_LIVE_URL="https://kevintaiwan.github.io/KevinTaiwan-jenbao-dashboard/";
 const TECH_LIVE_STATE="jb-tech-live-reload-v1";
 function newerVersion(a,b){const parse=v=>/^V\d+\.\d+\.\d+$/.test(v)?v.slice(1).split(".").map(Number):null;const x=parse(a),y=parse(b);if(!x||!y)return false;for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i]}return false}
@@ -3685,7 +3895,7 @@ function restoreTechnicalLiveState(){
 }
 async function checkTechnicalLiveVersion(){
  if(!technicalEmbed||location.origin!==new URL(TECH_LIVE_URL).origin||document.hidden||techLiveChecking||Date.now()-techLiveLastAttempt<15000)return;
- if(techMeasureDrag||rangeDrag||techNewsWindowDrag||Object.keys(privateOasRows).length)return;
+ if(techDrawDrag||techDrawPending||techMeasureDrag||rangeDrag||techNewsWindowDrag||Object.keys(privateOasRows).length)return;
  techLiveChecking=true;techLiveLastAttempt=Date.now();
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);
  try{
@@ -3693,7 +3903,7 @@ async function checkTechnicalLiveVersion(){
   const response=await fetch(u,{cache:"no-store",credentials:"omit",redirect:"error",signal:ctrl.signal});
   if(!response.ok||!response.headers.get("content-type")?.includes("text/html"))return;
   const html=await response.text(),match=html.match(/介面 (V\d+\.\d+\.\d+)<\/span>/),next=match?.[1];
-  if(!newerVersion(next,TECH_LIVE_VERSION)||document.hidden||techMeasureDrag||rangeDrag||techNewsWindowDrag||Object.keys(privateOasRows).length)return;
+  if(!newerVersion(next,TECH_LIVE_VERSION)||document.hidden||techDrawDrag||techDrawPending||techMeasureDrag||rangeDrag||techNewsWindowDrag||Object.keys(privateOasRows).length)return;
   // Restore only public UI preferences, never imported observations.
   sessionStorage.setItem(TECH_LIVE_STATE,JSON.stringify({target:next,at:Date.now(),window:chartDays,range:rangeCustom,top:techSettings.top,middle:techSettings.middle,measure:techMeasureMode,dates:techMeasureDates,panel:techMeasurePanel,pos:techMeasureWindowPos,full:techFullscreen,hidden:techControlsHidden}));
   const dest=new URL(location.href);dest.searchParams.set("view","technical");dest.searchParams.set("v",next);dest.searchParams.set("refresh",String(Date.now()));
