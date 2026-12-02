@@ -133,14 +133,21 @@
       "note": "The audit tracks the latest 240 Taiwan sessions. Cursor backfill on 2026-11-21 extended verified history to 2024-11-13. See sourceSnapshots for prior collections."
     },
     "us10yYield": {
-      "count": 1226,
+      "count": 1227,
       "first": "2022-01-03",
-      "last": "2026-11-30",
-      "lastValue": 4.93,
+      "last": "2026-12-01",
+      "lastValue": 5.06,
       "status": "ready",
       "source": {
-        "name": "FRED DGS10 daily observations",
+        "name": "FRED DGS10 daily observations; 2026-12-01 official US Treasury CMT source (FRED publication pending)",
         "url": "https://fred.stlouisfed.org/series/DGS10"
+      },
+      "latestObservationSource": {
+        "name": "US Department of the Treasury, Daily Treasury Par Yield Curve CMT Rates",
+        "url": "https://home.treasury.gov/",
+        "date": "2026-12-01",
+        "value": 5.06,
+        "fredStatus": "pending"
       }
     },
     "us10y2ySpread": {
@@ -58080,7 +58087,8 @@
       "usdtwd": 32.923,
       "voo": 679.42,
       "qqq": 668.385,
-      "vix": 19.26
+      "vix": 19.26,
+      "us10yYield": 5.06
     },
     {
       "date": "2026-12-02",
