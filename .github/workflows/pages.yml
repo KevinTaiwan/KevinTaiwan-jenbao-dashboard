@@ -14,6 +14,8 @@ on:
       - 'scripts/refresh_market_history.py'
       - 'scripts/sync_market_snapshot.py'
       - 'scripts/refresh_taiex_close_gap.py'
+      - 'scripts/refresh_sp500_close_gap.py'
+      - 'scripts/tests/test_sp500_close_gap.py'
       - 'scripts/tests/test_taiex_close_gap.py'
       - 'scripts/tests/test_index_ohlc_cutoff.py'
       - 'scripts/public_market_calculations.py'
@@ -65,6 +67,7 @@ jobs:
           python3 -m py_compile scripts/refresh_index_ohlc.py scripts/refresh_taiex_close_gap.py scripts/sync_market_snapshot.py
           python3 -m unittest discover -s scripts/tests -p 'test_taiex_close_gap.py'
           python3 -m unittest discover -s scripts/tests -p 'test_index_ohlc_cutoff.py'
+          python3 -m unittest discover -s scripts/tests -p 'test_sp500_close_gap.py'
           python3 scripts/validate_index_ohlc.py public/index-ohlc-history.json
           python3 scripts/validate_public.py public/market-data.json
           git diff --exit-code -- public
@@ -88,6 +91,7 @@ jobs:
           python3 -m unittest discover -s scripts/tests -p 'test_v18_hourly.py'
           python3 -m unittest discover -s scripts/tests -p 'test_taiex_close_gap.py'
           python3 -m unittest discover -s scripts/tests -p 'test_index_ohlc_cutoff.py'
+          python3 -m unittest discover -s scripts/tests -p 'test_sp500_close_gap.py'
           python3 -m unittest discover -s scripts/tests -p 'test_public_news_stage.py'
           python3 -m unittest discover -s scripts/tests -p 'test_public_news_commit.py'
           python3 -m unittest discover -s scripts/tests -p 'test_public_news_reconcile.py'
@@ -140,6 +144,7 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' || contains(github.event.head_commit.message, '[refresh-all]') || contains(github.event.head_commit.message, '[refresh-hourly]') || contains(github.event.head_commit.message, '[refresh-yields]') || contains(github.event.head_commit.message, '[refresh-etfs]')
         run: |
           python3 scripts/refresh_taiex_close_gap.py
+          python3 scripts/refresh_sp500_close_gap.py --apply
           python3 scripts/validate_index_ohlc.py public/index-ohlc-history.json
           python3 scripts/sync_market_snapshot.py
           python3 scripts/validate_public.py public/market-data.json
