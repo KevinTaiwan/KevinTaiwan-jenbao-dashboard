@@ -17,7 +17,7 @@
     "move": 90.5419006,
     "usdtwd": 32.923,
     "dxy": 104.696,
-    "us10y": 4.93,
+    "us10y": 5.06,
     "de10y": 3.3428,
     "cnn": 28.8285714285714,
     "marginBalanceYi": 4340.52438,
@@ -27,7 +27,7 @@
     "futuresNetContracts": -110584,
     "hyOas": 3.6,
     "singleBOas": 3.95,
-    "sofrMinusIorb": 12.0,
+    "sofrMinusIorb": 12,
     "t10yie": 2.15,
     "t5yie": 2.17,
     "oil": 86.0400009,
@@ -139,9 +139,9 @@
       "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
     },
     {
-      "label": "us10y 觀測日 2026-11-30",
-      "date": "2026-11-30",
-      "url": "https://fred.stlouisfed.org/series/DGS10"
+      "label": "us10y 觀測日 2026-12-01（美國財政部 CMT；FRED 待發布）",
+      "date": "2026-12-01",
+      "url": "https://home.treasury.gov/"
     },
     {
       "label": "marginDailyYi 觀測日 2026-12-02",
@@ -338,7 +338,7 @@
     "usdtwd 實際觀測日 2026-12-01；不保證等於首頁加權指數收盤日",
     "vix 實際觀測日 2026-12-01；不保證等於首頁加權指數收盤日",
     "hyOas 實際觀測日 2026-11-30；不保證等於首頁加權指數收盤日",
-    "us10y 實際觀測日 2026-11-30；不保證等於首頁加權指數收盤日",
+    "us10y 實際觀測日 2026-12-01；美國財政部官方 CMT 5.06%，FRED DGS10 待發布核對",
     "marginDailyYi 實際觀測日 2026-12-02；不保證等於首頁加權指數收盤日",
     "foreignNetYi 實際觀測日 2026-12-02；不保證等於首頁加權指數收盤日",
     "marginMaintenance 實際觀測日 2026-11-26；不保證等於首頁加權指數收盤日",
