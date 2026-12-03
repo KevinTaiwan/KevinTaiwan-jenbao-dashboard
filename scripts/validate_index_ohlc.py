@@ -18,12 +18,12 @@ symbols={"taiex":"TAIEX","sp500":"^GSPC","nasdaq":"^IXIC","sox":"^SOX"}
 per_index_sources={
     "taiex":{"TWSE","YAHOO_TWII"},
     "sp500":{"YAHOO_GSPC","STOOQ_SPX","GITHUB_SPX_DATASET","CBOE_SPX"},
-    "nasdaq":{"YAHOO_IXIC"},"sox":{"YAHOO_SOX"},
+    "nasdaq":{"YAHOO_IXIC","NASDAQ_COMP"},"sox":{"YAHOO_SOX","NASDAQ_SOX"},
 }
 if not {"taiex","sp500"}<=set(d["series"])<=set(symbols):
     raise SystemExit("FAIL: index symbols incorrect")
 sources=set(d["sourceRegistry"])
-required=set().union(*(per_index_sources[key] for key in d["series"]))
+required=per_index_sources["taiex"]|per_index_sources["sp500"]
 if not required<=sources<=set().union(*per_index_sources.values()):
     raise SystemExit("FAIL: source registry changed")
 limit=dt.date.fromisoformat(d["cutoff"])
@@ -46,7 +46,7 @@ for key,meta in d["series"].items():
         if day>limit or prev is not None and day<=prev:
             raise SystemExit("FAIL: OHLC dates not sorted or future")
         prev=day
-        if row["source"] not in per_index_sources[key]:
+        if row["source"] not in per_index_sources[key] or row["source"] not in sources:
             raise SystemExit(f"FAIL: wrong OHLC provenance for {key}")
         vals=[row[k] for k in ("open","high","low","close")]
         if any(type(v) not in (int,float) or not math.isfinite(v) or not 100<=v<=200000 for v in vals):
