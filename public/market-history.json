@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-03T17:58:08+00:00",
+  "generatedAt": "2026-12-03T21:53:59+00:00",
   "cutoff": "2026-12-03",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -133,10 +133,10 @@
       "note": "The audit tracks the latest 240 Taiwan sessions. Cursor backfill on 2026-11-21 extended verified history to 2024-11-13. See sourceSnapshots for prior collections."
     },
     "us10yYield": {
-      "count": 1228,
+      "count": 1229,
       "first": "2022-01-03",
-      "last": "2026-12-02",
-      "lastValue": 5.07,
+      "last": "2026-12-03",
+      "lastValue": 5.08,
       "status": "ready",
       "source": {
         "name": "US Treasury Daily Treasury Par Yield Curve CMT",
@@ -145,10 +145,10 @@
       "latestObservationSource": {
         "name": "US Treasury Daily Treasury Par Yield Curve CMT",
         "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
-        "date": "2026-12-02",
-        "value": 5.07,
+        "date": "2026-12-03",
+        "value": 5.08,
         "fredStatus": "pending",
-        "publishedAt": "2026-12-02T20:57:52.646Z"
+        "publishedAt": "2026-12-03T20:50:01.448Z"
       }
     },
     "us10y2ySpread": {
@@ -185,9 +185,9 @@
       }
     },
     "fedFundsEffective": {
-      "count": 1796,
+      "count": 1797,
       "first": "2022-01-01",
-      "last": "2026-12-01",
+      "last": "2026-12-02",
       "lastValue": 3.89,
       "status": "ready",
       "source": {
@@ -58114,7 +58114,8 @@
       "voo": 679.17,
       "qqq": 666.26,
       "vix": 18.38,
-      "hyOas": 3.48
+      "hyOas": 3.48,
+      "fedFundsEffective": 3.89
     },
     {
       "date": "2026-12-03",
@@ -58132,7 +58133,8 @@
       "dxy": 105.075,
       "usdtwd": 32.942,
       "voo": 680.1353,
-      "qqq": 674.13
+      "qqq": 674.13,
+      "us10yYield": 5.08
     }
   ],
   "twseTurnoverAudit": {
