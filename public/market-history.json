@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-03T21:53:59+00:00",
+  "generatedAt": "2026-12-03T23:20:26+00:00",
   "cutoff": "2026-12-03",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -152,10 +152,10 @@
       }
     },
     "us10y2ySpread": {
-      "count": 1228,
+      "count": 1229,
       "first": "2022-01-03",
-      "last": "2026-12-02",
-      "lastValue": 0.21,
+      "last": "2026-12-03",
+      "lastValue": 0.22,
       "status": "ready",
       "source": {
         "name": "FRED T10Y2Y daily observations",
@@ -58134,7 +58134,8 @@
       "usdtwd": 32.942,
       "voo": 680.1353,
       "qqq": 674.13,
-      "us10yYield": 5.08
+      "us10yYield": 5.08,
+      "us10y2ySpread": 0.22
     }
   ],
   "twseTurnoverAudit": {
