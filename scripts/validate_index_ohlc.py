@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate permanently archived public-only TAIEX and S&P 500 index OHLC."""
+"""Validate permanently archived public-only index OHLC."""
 import datetime as dt
 import json
 import math
@@ -14,16 +14,25 @@ if d["schemaVersion"]!=1 or d["audience"]!="public-index-ohlc" or d["retention"]
     raise SystemExit("FAIL: wrong OHLC identity/retention")
 if d["minimumTradingSessions"]!=240:
     raise SystemExit("FAIL: minimum must be 240 real sessions")
-if set(d["series"])!={"taiex","sp500"}:raise SystemExit("FAIL: index symbols incorrect")
-sources={"TWSE","YAHOO_TWII","YAHOO_GSPC","STOOQ_SPX","GITHUB_SPX_DATASET","CBOE_SPX"}
-if set(d["sourceRegistry"])!=sources:raise SystemExit("FAIL: source registry changed")
+symbols={"taiex":"TAIEX","sp500":"^GSPC","nasdaq":"^IXIC","sox":"^SOX"}
+per_index_sources={
+    "taiex":{"TWSE","YAHOO_TWII"},
+    "sp500":{"YAHOO_GSPC","STOOQ_SPX","GITHUB_SPX_DATASET","CBOE_SPX"},
+    "nasdaq":{"YAHOO_IXIC"},"sox":{"YAHOO_SOX"},
+}
+if not {"taiex","sp500"}<=set(d["series"])<=set(symbols):
+    raise SystemExit("FAIL: index symbols incorrect")
+sources=set(d["sourceRegistry"])
+required=set().union(*(per_index_sources[key] for key in d["series"]))
+if not required<=sources<=set().union(*per_index_sources.values()):
+    raise SystemExit("FAIL: source registry changed")
 limit=dt.date.fromisoformat(d["cutoff"])
 counts={}
 for key,meta in d["series"].items():
     if set(meta)!={"label","symbol","unit","count","first","last","rows"}:
         raise SystemExit("FAIL: unexpected OHLC series metadata")
-    if meta["symbol"]!=("TAIEX" if key=="taiex" else "^GSPC"):
-        raise SystemExit("FAIL: wrong symbol - ensure real S&P 500 INDEX")
+    if meta["symbol"]!=symbols[key]:
+        raise SystemExit(f"FAIL: wrong index symbol for {key}")
     rows=meta["rows"]
     if len(rows)<240 or len(rows)!=meta["count"]:
         raise SystemExit(f"FAIL: {key} OHLC history contains fewer than 240 real sessions")
@@ -37,10 +46,8 @@ for key,meta in d["series"].items():
         if day>limit or prev is not None and day<=prev:
             raise SystemExit("FAIL: OHLC dates not sorted or future")
         prev=day
-        if row["source"] not in sources:
-            raise SystemExit("FAIL: unknown OHLC provenance")
-        if key=="sp500" and row["source"] not in {"YAHOO_GSPC","STOOQ_SPX","GITHUB_SPX_DATASET","CBOE_SPX"}:
-            raise SystemExit("FAIL: S&P 500 index data are not ^GSPC")
+        if row["source"] not in per_index_sources[key]:
+            raise SystemExit(f"FAIL: wrong OHLC provenance for {key}")
         vals=[row[k] for k in ("open","high","low","close")]
         if any(type(v) not in (int,float) or not math.isfinite(v) or not 100<=v<=200000 for v in vals):
             raise SystemExit("FAIL: invalid index OHLC number")

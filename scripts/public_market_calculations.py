@@ -83,7 +83,7 @@ def calculate():
     o,os=load_public("index-ohlc-history.json")
     h,hs=load_public("market-history.json")
     c,cs=load_public("market-center-history.json")
-    if o.get("audience")!="public-index-ohlc" or h.get("audience")!="public-market-history" or set(o["series"])!={"taiex","sp500"}:
+    if o.get("audience")!="public-index-ohlc" or h.get("audience")!="public-market-history" or not {"taiex","sp500"}<=set(o["series"]):
         raise ValueError("unexpected input identity")
     ratios={}
     for k,unit in (("hyOas","percentage_points"),("vix","index_points")):

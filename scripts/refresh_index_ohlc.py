@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Maintain a permanent PUBLIC TAIEX and S&P 500 true-index daily OHLC archive.
+"""Maintain a permanent PUBLIC daily OHLC archive for TAIEX and US indices.
 
 TAIEX primary: official TWSE MI_5MINS_HIST (monthly, market index OHLC).
 TAIEX optional backup: Yahoo Finance ^TWII (explicitly identified per row).
-S&P 500: Yahoo Finance ^GSPC INDEX, not SPY or VOO ETF.
+US indices: Yahoo Finance ^GSPC, ^IXIC and ^SOX, using the index itself.
 Initial backfill verifies >=240 complete trading sessions per index; incremental
 updates merge by date and NEVER truncate or discard valid historical records.
 """
@@ -38,12 +38,17 @@ TWSE_URL_LEGACY = "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST"
 YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/"
 SERIES = {
     "taiex": {"label": "Taiwan Stock Exchange Capitalization Weighted Stock Index", "symbol": "TAIEX", "unit": "index points"},
-    "sp500": {"label": "S&P 500 Index", "symbol": "^GSPC", "unit": "index points"}
+    "sp500": {"label": "S&P 500 Index", "symbol": "^GSPC", "unit": "index points"},
+    "nasdaq": {"label": "Nasdaq Composite Index", "symbol": "^IXIC", "unit": "index points"},
+    "sox": {"label": "PHLX Semiconductor Index", "symbol": "^SOX", "unit": "index points"},
 }
+ADDITIONAL_INDICES = {"nasdaq": "YAHOO_IXIC", "sox": "YAHOO_SOX"}
 SOURCE_REGISTRY = {
     "TWSE": {"name": "Taiwan Stock Exchange MI_5MINS_HIST official TAIEX OHLC", "url": TWSE_URL},
     "YAHOO_TWII": {"name": "Yahoo Finance ^TWII TAIEX index OHLC fallback", "url": "https://finance.yahoo.com/quote/%5ETWII/history/"},
     "YAHOO_GSPC": {"name": "Yahoo Finance ^GSPC S&P 500 index OHLC", "url": "https://finance.yahoo.com/quote/%5EGSPC/history/"},
+    "YAHOO_IXIC": {"name": "Yahoo Finance ^IXIC Nasdaq Composite index OHLC", "url": "https://finance.yahoo.com/quote/%5EIXIC/history/"},
+    "YAHOO_SOX": {"name": "Yahoo Finance ^SOX PHLX Semiconductor index OHLC", "url": "https://finance.yahoo.com/quote/%5ESOX/history/"},
     "STOOQ_SPX": {"name": "Stooq ^SPX S&P 500 cash index OHLC fallback (not SPY)", "url": "https://stooq.com/q/d/?s=%5Espx&i=d"},
     "GITHUB_SPX_DATASET": {"name": "Public S&P 500 index OHLC historical dataset by jingerzz, based on Stooq ^SPX and Yahoo ^SPX (baseline only)", "url": "https://github.com/jingerzz/historical-index-api/tree/main/data/sp500"},
     "CBOE_SPX": {"name": "Cboe official SPX cash-index delayed historical daily OHLC", "url": "https://cdn.cboe.com/api/global/delayed_quotes/charts/historical/_SPX.json"}
@@ -207,6 +212,10 @@ def fetch_yahoo(symbol,key,source):
             if chart.get("error"):
                 raise ValueError(str(chart["error"]))
             item=chart["result"][0]
+            if key in ADDITIONAL_INDICES:
+                meta=item.get("meta",{})
+                if (meta.get("symbol"),meta.get("instrumentType"),meta.get("exchangeTimezoneName")) != (symbol,"INDEX","America/New_York"):
+                    raise ValueError(f"Unexpected Yahoo index identity for {symbol}")
             times=item.get("timestamp") or []
             quote=item["indicators"]["quote"][0]
             tz=ZoneInfo("Asia/Taipei" if key=="taiex" else "America/New_York")
@@ -340,6 +349,9 @@ def finish():
     for key,meta in SERIES.items():
         rows=sorted(ARCHIVE[key].values(),key=lambda r:r["date"])
         if len(rows)<MIN_DAYS:
+            if key in ADDITIONAL_INDICES:
+                ERRORS.append(f"{key}: {len(rows)} sessions; waiting for {MIN_DAYS} complete OHLC rows")
+                continue
             raise ValueError(f"{key} only {len(rows)} verified complete OHLC trading days; need {MIN_DAYS}; archive NOT overwritten")
         obj["series"][key]={**meta,"count":len(rows),"first":rows[0]["date"],"last":rows[-1]["date"],"rows":rows}
     tmp=DEST.with_suffix(".tmp")
@@ -358,6 +370,8 @@ def main():
     fetch_cboe_spx()
     # Unavailable Cboe observations can be augmented from Yahoo; official bars win.
     fetch_yahoo("^GSPC","sp500","YAHOO_GSPC")
+    for key,source in ADDITIONAL_INDICES.items():
+        fetch_yahoo(SERIES[key]["symbol"],key,source)
     if len(ARCHIVE["sp500"])<1000 or recent_sp500_weekday_gaps():
         fetch_stooq_spx()
     if len(ARCHIVE["sp500"])<1000:
