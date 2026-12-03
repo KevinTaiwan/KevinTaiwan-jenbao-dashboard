@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-index-ohlc",
-  "generatedAt": "2026-12-03T09:42:42.177873+00:00",
+  "generatedAt": "2026-12-03T23:14:09.243227+00:00",
   "cutoff": "2026-12-03",
   "retention": "permanent-no-date-limit",
   "minimumTradingSessions": 240,
@@ -17,6 +17,14 @@
     "YAHOO_GSPC": {
       "name": "Yahoo Finance ^GSPC S&P 500 index OHLC",
       "url": "https://finance.yahoo.com/quote/%5EGSPC/history/"
+    },
+    "YAHOO_IXIC": {
+      "name": "Yahoo Finance ^IXIC Nasdaq Composite index OHLC",
+      "url": "https://finance.yahoo.com/quote/%5EIXIC/history/"
+    },
+    "YAHOO_SOX": {
+      "name": "Yahoo Finance ^SOX PHLX Semiconductor index OHLC",
+      "url": "https://finance.yahoo.com/quote/%5ESOX/history/"
     },
     "STOOQ_SPX": {
       "name": "Stooq ^SPX S&P 500 cash index OHLC fallback (not SPY)",
