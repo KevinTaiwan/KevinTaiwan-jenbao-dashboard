@@ -90,16 +90,16 @@
   },
   "inputs": {
     "index-ohlc-history.json": {
-      "gitBlobSha": "ef5bf941bc641304694cfd8c65187fbd8b62cf30",
-      "sha256": "3bef3820f88304d282796c9723488b51f2e82b3b2e8d7a30ac2da21318da6563"
+      "gitBlobSha": "75d175aed1d0795ed603962b31012d8f877a93a6",
+      "sha256": "9def9741db71e3c73f124fc47615464ad6e3af72b27b58da89f30dd762df366e"
     },
     "market-center-history.json": {
-      "gitBlobSha": "759ad7c3b19835d2fcfeeb65b567dace87afc3b9",
-      "sha256": "ddcf493b68ea44011b0773a83ef52a1cfba6cc924aef5095afdf3d1c1836cfe7"
+      "gitBlobSha": "664adbd18f1e75c181ed40907fac21c5e00a53a7",
+      "sha256": "4b8180c0bdf202fa5e4ad12f8e0f12c187b96bdfd7e7fa82b3e1d1a3a83e221d"
     },
     "market-history.json": {
-      "gitBlobSha": "3a76ebf9d007da1824c035367beb20ff5e4b2c41",
-      "sha256": "5ad695ec59e7600dc2540b3df44fa36e7bd34838b6baa0e40d9552822ec9ccfd"
+      "gitBlobSha": "b584b450251a6c3fc9c3fd7472a84c590ea095c7",
+      "sha256": "1a38039dfbacf9470db6cd2b093a34a865d0157fe7746620b75cec435d922858"
     }
   },
   "method": {
