@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-04T02:09:36+00:00",
+  "generatedAt": "2026-12-04T04:15:46+00:00",
   "cutoff": "2026-12-03",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -62,10 +62,10 @@
       }
     },
     "vix": {
-      "count": 9329,
+      "count": 9330,
       "first": "1990-01-02",
-      "last": "2026-12-02",
-      "lastValue": 18.38,
+      "last": "2026-12-03",
+      "lastValue": 18.46,
       "status": "ready",
       "source": {
         "name": "Cboe VIX Index official daily close",
@@ -58135,20 +58135,21 @@
       "voo": 680.1353,
       "qqq": 674.13,
       "us10yYield": 5.08,
-      "us10y2ySpread": 0.22
+      "us10y2ySpread": 0.22,
+      "vix": 18.46
     }
   ],
   "twseTurnoverAudit": {
-    "generatedAt": "2026-12-04T03:20:59.107212+00:00",
+    "generatedAt": "2026-12-04T04:15:55.812141+00:00",
     "target": 1000,
     "counts": {
       "marketTurnoverYiTwd": 1192,
       "dayTradeTurnoverYiTwd": 1192,
       "dayTradeTurnoverSharePct": 1192
     },
-    "marketDatesDownloaded": 1054,
-    "dayTradeDatesDownloaded": 1054,
-    "dayTradeDatesReconciled": 1054,
+    "marketDatesDownloaded": 22,
+    "dayTradeDatesDownloaded": 22,
+    "dayTradeDatesReconciled": 22,
     "sourceIssues": [],
     "mismatchExamples": [],
     "mismatchCount": 0,
