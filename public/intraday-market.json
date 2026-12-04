@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-intraday",
-  "generatedAt": "2026-12-04T04:15:34+00:00",
-  "asOfTaipei": "2026-12-04T12:15:34+08:00",
+  "generatedAt": "2026-12-04T05:35:06+00:00",
+  "asOfTaipei": "2026-12-04T13:35:06+08:00",
   "refreshIntentMinutes": 5,
   "actualQuoteDelayVaries": true,
   "tradingSessions": "TAIEX 09:00-13:30 Asia/Taipei; SP500 09:30-16:00 America/New_York",
@@ -16,9 +16,9 @@
       "latest": {
         "open": 42043.09,
         "high": 42461.42,
-        "low": 41193.07,
-        "close": 41337.67,
-        "lastCandleTime": "2026-12-04T12:10:00+08:00"
+        "low": 40937.9,
+        "close": 40963.46,
+        "lastCandleTime": "2026-12-04T13:30:00+08:00"
       },
       "candles": [
         {
@@ -293,6 +293,118 @@
           "high": 41339.79,
           "low": 41230.08,
           "close": 41337.67
+        },
+        {
+          "time": "2026-12-04T12:15:00+08:00",
+          "open": 41337.67,
+          "high": 41337.67,
+          "low": 41174.19,
+          "close": 41207.62
+        },
+        {
+          "time": "2026-12-04T12:20:00+08:00",
+          "open": 41207.62,
+          "high": 41236.88,
+          "low": 41165.29,
+          "close": 41224.13
+        },
+        {
+          "time": "2026-12-04T12:25:00+08:00",
+          "open": 41224.13,
+          "high": 41350.07,
+          "low": 41217.92,
+          "close": 41341.83
+        },
+        {
+          "time": "2026-12-04T12:30:00+08:00",
+          "open": 41341.83,
+          "high": 41395.66,
+          "low": 41254.95,
+          "close": 41255.73
+        },
+        {
+          "time": "2026-12-04T12:35:00+08:00",
+          "open": 41255.73,
+          "high": 41310.45,
+          "low": 41221.19,
+          "close": 41295.73
+        },
+        {
+          "time": "2026-12-04T12:40:00+08:00",
+          "open": 41295.73,
+          "high": 41295.73,
+          "low": 41220.55,
+          "close": 41266.9
+        },
+        {
+          "time": "2026-12-04T12:45:00+08:00",
+          "open": 41266.21,
+          "high": 41269.4,
+          "low": 41202.08,
+          "close": 41252.68
+        },
+        {
+          "time": "2026-12-04T12:50:00+08:00",
+          "open": 41251.1,
+          "high": 41260.4,
+          "low": 41199.03,
+          "close": 41234.0
+        },
+        {
+          "time": "2026-12-04T12:55:00+08:00",
+          "open": 41229.51,
+          "high": 41245.36,
+          "low": 41166.64,
+          "close": 41166.64
+        },
+        {
+          "time": "2026-12-04T13:00:00+08:00",
+          "open": 41166.64,
+          "high": 41173.92,
+          "low": 41097.06,
+          "close": 41130.48
+        },
+        {
+          "time": "2026-12-04T13:05:00+08:00",
+          "open": 41130.48,
+          "high": 41157.36,
+          "low": 41093.76,
+          "close": 41147.44
+        },
+        {
+          "time": "2026-12-04T13:10:00+08:00",
+          "open": 41147.44,
+          "high": 41154.42,
+          "low": 41034.08,
+          "close": 41035.76
+        },
+        {
+          "time": "2026-12-04T13:15:00+08:00",
+          "open": 41035.76,
+          "high": 41083.91,
+          "low": 41033.69,
+          "close": 41078.01
+        },
+        {
+          "time": "2026-12-04T13:20:00+08:00",
+          "open": 41029.06,
+          "high": 41080.49,
+          "low": 40937.9,
+          "close": 40985.8
+        },
+        {
+          "time": "2026-12-04T13:25:00+08:00",
+          "open": 40985.8,
+          "high": 40985.8,
+          "low": 40945.95,
+          "close": 40945.95
+        },
+        {
+          "time": "2026-12-04T13:30:00+08:00",
+          "open": 40945.95,
+          "high": 40963.46,
+          "low": 40945.95,
+          "close": 40963.46
         }
       ],
       "turnoverYiTwd": null,
@@ -301,7 +413,7 @@
       "projectionIsEstimate": false,
       "turnoverStatus": "unavailable_not_inferred_from_shares",
       "note": "OHLC are 5-minute provisional candles, not official closing values. Volume is monetary turnover (億元), never index share count.",
-      "quoteAgeMinutes": 5.6
+      "quoteAgeMinutes": 5.1
     },
     "sp500": {
       "market": "sp500",
