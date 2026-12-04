@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-04T17:06:14+00:00",
+  "generatedAt": "2026-12-04T19:00:51+00:00",
   "cutoff": "2026-12-04",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -148,7 +148,7 @@
         "date": "2026-12-03",
         "value": 5.08,
         "fredStatus": "pending",
-        "publishedAt": "2026-12-04T01:27:42.300Z"
+        "publishedAt": "2026-12-04T17:09:20.698Z"
       }
     },
     "us10y2ySpread": {
