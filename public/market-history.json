@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-04T19:00:51+00:00",
+  "generatedAt": "2026-12-04T20:49:57+00:00",
   "cutoff": "2026-12-04",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -133,10 +133,10 @@
       "note": "The audit tracks the latest 240 Taiwan sessions. Cursor backfill on 2026-11-21 extended verified history to 2024-11-13. See sourceSnapshots for prior collections."
     },
     "us10yYield": {
-      "count": 1229,
+      "count": 1230,
       "first": "2022-01-03",
-      "last": "2026-12-03",
-      "lastValue": 5.08,
+      "last": "2026-12-04",
+      "lastValue": 5.01,
       "status": "ready",
       "source": {
         "name": "US Treasury Daily Treasury Par Yield Curve CMT",
@@ -145,10 +145,10 @@
       "latestObservationSource": {
         "name": "US Treasury Daily Treasury Par Yield Curve CMT",
         "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
-        "date": "2026-12-03",
-        "value": 5.08,
+        "date": "2026-12-04",
+        "value": 5.01,
         "fredStatus": "pending",
-        "publishedAt": "2026-12-04T17:09:20.698Z"
+        "publishedAt": "2026-12-04T20:46:57.759Z"
       }
     },
     "us10y2ySpread": {
@@ -58155,7 +58155,8 @@
       "dxy": 104.807,
       "usdtwd": 33.02,
       "voo": 672.93,
-      "qqq": 659.38
+      "qqq": 659.38,
+      "us10yYield": 5.01
     }
   ],
   "twseTurnoverAudit": {
