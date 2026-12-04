@@ -45,44 +45,44 @@
       }
     },
     "taiex": {
-      "asOf": "2026-12-03",
-      "close": 42043.09,
+      "asOf": "2026-12-04",
+      "close": 40963.46,
       "movingAverages": {
-        "10": 39557.754,
-        "120": 44905.1157,
-        "20": 40521.5465,
-        "240": 39879.2411,
-        "5": 41052.554,
-        "60": 44817.1468
+        "10": 40050.771,
+        "120": 44886.265,
+        "20": 40584.6375,
+        "240": 39933.3351,
+        "5": 41383.63,
+        "60": 44724.019
       },
-      "previousClose": 41252.01,
-      "previousDate": "2026-12-02",
+      "previousClose": 42043.09,
+      "previousDate": "2026-12-03",
       "windows": {
         "20": {
-          "annualizedVolatilityPct": 64.528277,
+          "annualizedVolatilityPct": 63.029763,
           "availableReturns": 20,
-          "endDate": "2026-12-03",
+          "endDate": "2026-12-04",
           "maxDrawdownPct": -18.581992,
           "requiredReturns": 20,
-          "startDate": "2026-11-05",
+          "startDate": "2026-11-06",
           "status": "computed_from_archive"
         },
         "252": {
-          "annualizedVolatilityPct": 32.58165,
+          "annualizedVolatilityPct": 32.687983,
           "availableReturns": 252,
-          "endDate": "2026-12-03",
+          "endDate": "2026-12-04",
           "maxDrawdownPct": -27.676745,
           "requiredReturns": 252,
-          "startDate": "2025-11-18",
+          "startDate": "2025-11-19",
           "status": "computed_from_archive"
         },
         "60": {
-          "annualizedVolatilityPct": 41.250605,
+          "annualizedVolatilityPct": 41.41181,
           "availableReturns": 60,
-          "endDate": "2026-12-03",
+          "endDate": "2026-12-04",
           "maxDrawdownPct": -27.676745,
           "requiredReturns": 60,
-          "startDate": "2026-09-03",
+          "startDate": "2026-09-04",
           "status": "computed_from_archive"
         }
       }
@@ -90,8 +90,8 @@
   },
   "inputs": {
     "index-ohlc-history.json": {
-      "gitBlobSha": "8a4be704bec55328962253e0d2a848b10e434545",
-      "sha256": "0e775bec7885fe2f7dc765dc320bc9c25993a18d26c3d62acd3cf62fbdf3c788"
+      "gitBlobSha": "ef5bf941bc641304694cfd8c65187fbd8b62cf30",
+      "sha256": "3bef3820f88304d282796c9723488b51f2e82b3b2e8d7a30ac2da21318da6563"
     },
     "market-center-history.json": {
       "gitBlobSha": "a1657d8512d1e7b9e14805bf486dd29e7d4dd238",
