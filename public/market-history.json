@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-04T14:17:46+00:00",
+  "generatedAt": "2026-12-04T15:59:47+00:00",
   "cutoff": "2026-12-04",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -73,9 +73,9 @@
       }
     },
     "hyOas": {
-      "count": 795,
+      "count": 796,
       "first": "2023-11-21",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "lastValue": 3.48,
       "status": "ready",
       "source": {
@@ -58136,7 +58136,8 @@
       "qqq": 674.13,
       "us10yYield": 5.08,
       "us10y2ySpread": 0.22,
-      "vix": 18.46
+      "vix": 18.46,
+      "hyOas": 3.48
     },
     {
       "date": "2026-12-04",
