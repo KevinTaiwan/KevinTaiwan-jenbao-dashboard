@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-04T21:50:24+00:00",
+  "generatedAt": "2026-12-04T22:46:17+00:00",
   "cutoff": "2026-12-04",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -152,9 +152,9 @@
       }
     },
     "us10y2ySpread": {
-      "count": 1229,
+      "count": 1230,
       "first": "2022-01-03",
-      "last": "2026-12-03",
+      "last": "2026-12-04",
       "lastValue": 0.22,
       "status": "ready",
       "source": {
@@ -58157,7 +58157,8 @@
       "usdtwd": 33.02,
       "voo": 672.93,
       "qqq": 659.38,
-      "us10yYield": 5.01
+      "us10yYield": 5.01,
+      "us10y2ySpread": 0.22
     }
   ],
   "twseTurnoverAudit": {
