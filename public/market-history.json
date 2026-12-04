@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-04T20:49:57+00:00",
+  "generatedAt": "2026-12-04T21:50:24+00:00",
   "cutoff": "2026-12-04",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -185,9 +185,9 @@
       }
     },
     "fedFundsEffective": {
-      "count": 1797,
+      "count": 1798,
       "first": "2022-01-01",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "lastValue": 3.89,
       "status": "ready",
       "source": {
@@ -58137,7 +58137,8 @@
       "us10yYield": 5.08,
       "us10y2ySpread": 0.22,
       "vix": 18.46,
-      "hyOas": 3.48
+      "hyOas": 3.48,
+      "fedFundsEffective": 3.89
     },
     {
       "date": "2026-12-04",
