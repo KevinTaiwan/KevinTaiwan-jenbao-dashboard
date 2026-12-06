@@ -6,14 +6,14 @@
     "index.html": "d7b7363f1d02096d86bb8f2750eb3aba060a8098568a801ecc14333f91e202b4",
     "intraday-market.json": "d9460f333df9b41053c557432ec43f0f7455c64926195f0cdeda65bd354b9600",
     "margin-maintenance-candidate.json": "196fdc6368b76714a87310fabf16cec4de26e3e6ffd7e1a667483e497a22552e",
-    "market-center-history.json": "55196c38b482cf63b0766dc1bd670a736bbf5df7eb860ca7710d55c453acd809",
+    "market-center-history.json": "6a1d1462cfcf1c5b11ee64bf7b6bcb5bf33aa7f0d5e4b4a357095476572fce69",
     "market-data.json": "34b92a987f7d2951c895638ebfd7115048cf2d5fe7b67212035bd2cacf72a647",
     "market-history.json": "ba0332e746459e0a59c2d4b9de71dd209f5744cee3ea43eb5343d45ee25ad571",
     "public-news-events.json": "26a2e03f56cc40d4e7fd4064656fe7f04fceed03bd3e9e5f6b72efd1542846e7"
   },
-  "publicFingerprint": "8cffdb91b13903ac121960d20dce37da9d1bbd922baedc0f25f758dbd7d50780",
+  "publicFingerprint": "f64fe78fe890b813da81c43c9c084664fc2ffd8fdfd8695643d5401eab298016",
   "schemaVersion": 1,
-  "workflowRunId": 47577560325,
-  "sourceCommit": "7c3af8be1d9b478afb52612909211dc4711a9108",
-  "deployedAt": "2026-12-05T22:37:35.279928+00:00"
+  "workflowRunId": 47674910304,
+  "sourceCommit": "dedb5c7158447f878045e5ca1c82a74b5947a021",
+  "deployedAt": "2026-12-06T16:46:26.838305+00:00"
 }
