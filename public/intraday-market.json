@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-intraday",
-  "generatedAt": "2026-12-07T16:43:52+00:00",
-  "asOfTaipei": "2026-12-08T00:43:52+08:00",
+  "generatedAt": "2026-12-07T17:00:13+00:00",
+  "asOfTaipei": "2026-12-08T01:00:13+08:00",
   "refreshIntentMinutes": 5,
   "actualQuoteDelayVaries": true,
   "tradingSessions": "TAIEX 09:00-13:30 Asia/Taipei; SP500 09:30-16:00 America/New_York",
@@ -354,9 +354,9 @@
       "latest": {
         "open": 7259.1001,
         "high": 7265.6299,
-        "low": 7209.4199,
-        "close": 7210.2402,
-        "lastCandleTime": "2026-12-07T11:35:00-05:00"
+        "low": 7208.5298,
+        "close": 7226.23,
+        "lastCandleTime": "2026-12-07T11:55:00-05:00"
       },
       "candles": [
         {
@@ -540,6 +540,34 @@
           "high": 7216.8398,
           "low": 7209.4199,
           "close": 7210.2402
+        },
+        {
+          "time": "2026-12-07T11:40:00-05:00",
+          "open": 7210.2598,
+          "high": 7218.5098,
+          "low": 7208.5298,
+          "close": 7216.4902
+        },
+        {
+          "time": "2026-12-07T11:45:00-05:00",
+          "open": 7216.5,
+          "high": 7221.6001,
+          "low": 7215.23,
+          "close": 7221.6001
+        },
+        {
+          "time": "2026-12-07T11:50:00-05:00",
+          "open": 7221.5498,
+          "high": 7231.1401,
+          "low": 7219.7402,
+          "close": 7230.6401
+        },
+        {
+          "time": "2026-12-07T11:55:00-05:00",
+          "open": 7230.7202,
+          "high": 7236.6201,
+          "low": 7226.23,
+          "close": 7226.23
         }
       ],
       "turnoverYiTwd": null,
@@ -548,7 +576,7 @@
       "projectionIsEstimate": false,
       "turnoverStatus": "unavailable_not_inferred_from_shares",
       "note": "OHLC are 5-minute provisional candles, not official closing values. Volume is monetary turnover (億元), never index share count.",
-      "quoteAgeMinutes": 8.9
+      "quoteAgeMinutes": 5.2
     }
   },
   "updatedMarkets": [
