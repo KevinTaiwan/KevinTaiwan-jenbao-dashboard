@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-intraday",
-  "generatedAt": "2026-12-07T17:48:10+00:00",
-  "asOfTaipei": "2026-12-08T01:48:10+08:00",
+  "generatedAt": "2026-12-07T18:06:19+00:00",
+  "asOfTaipei": "2026-12-08T02:06:19+08:00",
   "refreshIntentMinutes": 5,
   "actualQuoteDelayVaries": true,
   "tradingSessions": "TAIEX 09:00-13:30 Asia/Taipei; SP500 09:30-16:00 America/New_York",
@@ -354,9 +354,9 @@
       "latest": {
         "open": 7259.1001,
         "high": 7265.6299,
-        "low": 7204.6201,
-        "close": 7210.71,
-        "lastCandleTime": "2026-12-07T12:40:00-05:00"
+        "low": 7201.2402,
+        "close": 7206.5498,
+        "lastCandleTime": "2026-12-07T13:00:00-05:00"
       },
       "candles": [
         {
@@ -631,6 +631,34 @@
           "high": 7211.96,
           "low": 7207.0698,
           "close": 7210.71
+        },
+        {
+          "time": "2026-12-07T12:45:00-05:00",
+          "open": 7210.6602,
+          "high": 7211.77,
+          "low": 7203.8599,
+          "close": 7205.75
+        },
+        {
+          "time": "2026-12-07T12:50:00-05:00",
+          "open": 7205.73,
+          "high": 7209.27,
+          "low": 7201.7002,
+          "close": 7202.4399
+        },
+        {
+          "time": "2026-12-07T12:55:00-05:00",
+          "open": 7202.4399,
+          "high": 7204.23,
+          "low": 7201.2402,
+          "close": 7202.6802
+        },
+        {
+          "time": "2026-12-07T13:00:00-05:00",
+          "open": 7202.6802,
+          "high": 7206.7002,
+          "low": 7201.3198,
+          "close": 7206.5498
         }
       ],
       "turnoverYiTwd": null,
@@ -639,7 +667,7 @@
       "projectionIsEstimate": false,
       "turnoverStatus": "unavailable_not_inferred_from_shares",
       "note": "OHLC are 5-minute provisional candles, not official closing values. Volume is monetary turnover (億元), never index share count.",
-      "quoteAgeMinutes": 8.2
+      "quoteAgeMinutes": 6.3
     }
   },
   "updatedMarkets": [
