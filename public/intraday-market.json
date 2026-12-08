@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-intraday",
-  "generatedAt": "2026-12-08T16:00:00+00:00",
-  "asOfTaipei": "2026-12-09T00:00:00+08:00",
+  "generatedAt": "2026-12-08T16:39:05+00:00",
+  "asOfTaipei": "2026-12-09T00:39:05+08:00",
   "refreshIntentMinutes": 5,
   "actualQuoteDelayVaries": true,
   "tradingSessions": "TAIEX 09:00-13:30 Asia/Taipei; SP500 09:30-16:00 America/New_York",
@@ -424,9 +424,9 @@
       "latest": {
         "open": 7235.29,
         "high": 7270.1001,
-        "low": 7208.6099,
-        "close": 7212.1299,
-        "lastCandleTime": "2026-12-08T10:55:00-05:00"
+        "low": 7204.8901,
+        "close": 7209.7002,
+        "lastCandleTime": "2026-12-08T11:30:00-05:00"
       },
       "candles": [
         {
@@ -554,6 +554,55 @@
           "high": 7222.79,
           "low": 7212.1299,
           "close": 7212.1299
+        },
+        {
+          "time": "2026-12-08T11:00:00-05:00",
+          "open": 7211.8701,
+          "high": 7213.4502,
+          "low": 7205.7798,
+          "close": 7206.9102
+        },
+        {
+          "time": "2026-12-08T11:05:00-05:00",
+          "open": 7206.8799,
+          "high": 7216.2798,
+          "low": 7204.8901,
+          "close": 7215.9502
+        },
+        {
+          "time": "2026-12-08T11:10:00-05:00",
+          "open": 7215.8198,
+          "high": 7218.52,
+          "low": 7211.73,
+          "close": 7218.52
+        },
+        {
+          "time": "2026-12-08T11:15:00-05:00",
+          "open": 7218.5698,
+          "high": 7218.5698,
+          "low": 7213.6401,
+          "close": 7215.5801
+        },
+        {
+          "time": "2026-12-08T11:20:00-05:00",
+          "open": 7215.3398,
+          "high": 7217.25,
+          "low": 7211.6299,
+          "close": 7215.2998
+        },
+        {
+          "time": "2026-12-08T11:25:00-05:00",
+          "open": 7215.1401,
+          "high": 7217.9302,
+          "low": 7212.4399,
+          "close": 7214.3101
+        },
+        {
+          "time": "2026-12-08T11:30:00-05:00",
+          "open": 7214.3999,
+          "high": 7214.5,
+          "low": 7209.0,
+          "close": 7209.7002
         }
       ],
       "turnoverYiTwd": null,
@@ -562,7 +611,7 @@
       "projectionIsEstimate": false,
       "turnoverStatus": "unavailable_not_inferred_from_shares",
       "note": "OHLC are 5-minute provisional candles, not official closing values. Volume is monetary turnover (億元), never index share count.",
-      "quoteAgeMinutes": 5.0
+      "quoteAgeMinutes": 9.1
     }
   },
   "updatedMarkets": [
