@@ -7,6 +7,8 @@ on:
     paths:
       - 'scripts/refresh_index_ohlc.py'
       - 'scripts/validate_index_ohlc.py'
+      - 'scripts/refresh_sp500_close_gap.py'
+      - 'scripts/tests/test_us_session_completeness.py'
       - '.github/workflows/index-ohlc.yml'
   workflow_dispatch:
   schedule:
@@ -27,6 +29,8 @@ jobs:
           fetch-depth: 0
       - name: Install index-history archive reader
         run: python3 -m pip install --disable-pip-version-check --quiet duckdb
+      - name: Test US session completeness offline
+        run: python3 -m unittest discover -s scripts/tests -p 'test_us_session_completeness.py'
       - name: Backfill or increment 240-plus true-index OHLC sessions
         run: |
           python3 scripts/refresh_index_ohlc.py
@@ -47,3 +51,5 @@ jobs:
             echo "FAIL: could not safely push OHLC archive"
             exit 1
           fi
+      - name: Verify all three US indices cover completed cash sessions
+        run: python3 scripts/refresh_index_ohlc.py --check-us-sessions

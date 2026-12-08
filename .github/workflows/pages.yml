@@ -20,6 +20,7 @@ on:
       - 'scripts/tests/test_sp500_close_gap.py'
       - 'scripts/tests/test_taiex_close_gap.py'
       - 'scripts/tests/test_index_ohlc_cutoff.py'
+      - 'scripts/tests/test_us_session_completeness.py'
       - 'scripts/public_market_calculations.py'
       - 'scripts/tests/test_public_market_calculations.py'
       - 'scripts/tests/test_v18_hourly.py'
@@ -69,6 +70,7 @@ jobs:
           python3 -m py_compile scripts/refresh_index_ohlc.py scripts/refresh_taiex_close_gap.py scripts/sync_market_snapshot.py
           python3 -m unittest discover -s scripts/tests -p 'test_taiex_close_gap.py'
           python3 -m unittest discover -s scripts/tests -p 'test_index_ohlc_cutoff.py'
+          python3 -m unittest discover -s scripts/tests -p 'test_us_session_completeness.py'
           python3 -m unittest discover -s scripts/tests -p 'test_sp500_close_gap.py'
           python3 scripts/validate_index_ohlc.py public/index-ohlc-history.json
           python3 scripts/validate_public.py public/market-data.json
@@ -93,6 +95,7 @@ jobs:
           python3 -m unittest discover -s scripts/tests -p 'test_v18_hourly.py'
           python3 -m unittest discover -s scripts/tests -p 'test_taiex_close_gap.py'
           python3 -m unittest discover -s scripts/tests -p 'test_index_ohlc_cutoff.py'
+          python3 -m unittest discover -s scripts/tests -p 'test_us_session_completeness.py'
           python3 -m unittest discover -s scripts/tests -p 'test_sp500_close_gap.py'
           python3 -m unittest discover -s scripts/tests -p 'test_public_news_stage.py'
           python3 -m unittest discover -s scripts/tests -p 'test_public_news_commit.py'
@@ -147,6 +150,15 @@ jobs:
         run: |
           python3 scripts/refresh_taiex_close_gap.py
           python3 scripts/refresh_sp500_close_gap.py --apply
+          # Preserve independent verified increments even if one US source is late.
+          # Exit 2 is an explicit incomplete-session receipt; other errors fail.
+          rc=0
+          python3 scripts/refresh_index_ohlc.py --repair-us-gaps || rc=$?
+          if [ "$rc" -eq 2 ]; then
+            echo "::warning::US OHLC incomplete; see US_SESSION_COMPLETENESS for exact missing sessions"
+          elif [ "$rc" -ne 0 ]; then
+            exit "$rc"
+          fi
           python3 scripts/validate_index_ohlc.py public/index-ohlc-history.json
           python3 scripts/sync_market_snapshot.py
           python3 scripts/validate_public.py public/market-data.json

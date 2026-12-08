@@ -21,6 +21,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
+from refresh_sp500_close_gap import session as nyse_session
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEST = ROOT / "public" / "index-ohlc-history.json"
@@ -28,6 +30,51 @@ TAIPEI_NOW = dt.datetime.now(ZoneInfo("Asia/Taipei"))
 TODAY = TAIPEI_NOW.date()
 # Preserve the original previous-day gate for every non-official-TWSE source.
 CUTOFF = TODAY - dt.timedelta(days=1)
+US_KEYS = ("sp500", "nasdaq", "sox")
+US_WINDOW_DAYS = 30
+# NYSE existing published calendar and Nasdaq 2026/2027 cash-market calendar.
+# Unknown year/exceptional closure is not inferred from weekdays.
+US_CALENDAR_YEARS = {2026, 2027}
+
+def completed_us_cutoff(now):
+    if now.tzinfo is None:
+        raise ValueError("timezone required")
+    local = now.astimezone(ZoneInfo("America/New_York"))
+    # Regular close 16:00 ET; conservative 45-minute finality buffer,
+    # including on early-close days. Never use extended-hours bars.
+    return local.date() if local.time() >= dt.time(16,45) else local.date()-dt.timedelta(days=1)
+
+US_CUTOFF = completed_us_cutoff(TAIPEI_NOW)
+
+def expected_us_sessions(end):
+    days = [end-dt.timedelta(days=i) for i in range(US_WINDOW_DAYS-1,-1,-1)]
+    if any(d.year not in US_CALENDAR_YEARS for d in days):
+        raise ValueError("US_CALENDAR_OUTSIDE_VERIFIED_RANGE")
+    return [d.isoformat() for d in days if nyse_session(d) is not None]
+
+def us_session_audit(archive, end):
+    expected = expected_us_sessions(end)
+    start = (end-dt.timedelta(days=US_WINDOW_DAYS-1)).isoformat()
+    result = {}
+    for key in US_KEYS:
+        seen = set(archive.get(key, {}))
+        missing = [d for d in expected if d not in seen]
+        unexpected = sorted(d for d in seen if start <= d <= end.isoformat() and d not in expected)
+        result[key] = {"expected_last":expected[-1], "actual_last":max(seen,default=None),
+                       "missing":missing, "unexpected":unexpected,
+                       "status":"WARN" if missing or unexpected else "PASS"}
+    return result
+
+def recent_us_gaps(key):
+    return us_session_audit(ARCHIVE,min(CUTOFF,US_CUTOFF))[key]["missing"]
+
+def check_us_archive():
+    obj = json.loads(DEST.read_text(encoding="utf-8"))
+    archive = {k:{r["date"] for r in v["rows"]} for k,v in obj["series"].items()}
+    audit = us_session_audit(archive,min(CUTOFF,US_CUTOFF))
+    print("US_SESSION_COMPLETENESS",json.dumps(audit,sort_keys=True),flush=True)
+    return all(v["status"]=="PASS" for v in audit.values())
+
 def official_taiwan_cutoff(now):
     local = now.astimezone(ZoneInfo("Asia/Taipei"))
     return local.date() if local.hour >= 17 else local.date() - dt.timedelta(days=1)
@@ -91,10 +138,12 @@ def date_of(v, cutoff=None):
 def parsed_float(v):
     return float(str(v).replace(",","").strip())
 
-def save_record(key,date,op,hi,lo,cl,source):
-    cutoff = TAIEX_CUTOFF if key=="taiex" and source=="TWSE" else CUTOFF
+def save_record(key,date,op,hi,lo,cl,source,existing=False):
+    cutoff = TAIEX_CUTOFF if key=="taiex" and source=="TWSE" else (min(CUTOFF,US_CUTOFF) if key in US_KEYS else CUTOFF)
     d=date if isinstance(date,dt.date) else date_of(date,cutoff)
     if d is None or d>cutoff:
+        return False
+    if not existing and key in US_KEYS and d.year in US_CALENDAR_YEARS and nyse_session(d) is None:
         return False
     try:
         op,hi,lo,cl=(parsed_float(v) for v in (op,hi,lo,cl))
@@ -109,6 +158,9 @@ def save_record(key,date,op,hi,lo,cl,source):
     date_key=d.isoformat()
     row={"date":date_key, "open":round(op,4),"high":round(hi,4),"low":round(lo,4),"close":round(cl,4),"source":source}
     old=ARCHIVE[key].get(date_key)
+    # Incremental US gap repair never revises an existing archived bar.
+    if old and key in US_KEYS:
+        return all(old[k]==row[k] for k in ('open','high','low','close'))
     # Prefer the official TWSE value, then the existing verified row.
     if old and old["source"]=="TWSE" and source!="TWSE":
         return False
@@ -129,7 +181,7 @@ def load_previous():
         for row in obj.get("series",{}).get(key,{}).get("rows",[]):
             if row.get("source") not in SOURCE_REGISTRY:
                 raise ValueError("Unknown source in previously verified OHLC archive")
-            if not save_record(key,row.get("date"),row.get("open"),row.get("high"),row.get("low"),row.get("close"),row["source"]):
+            if not save_record(key,row.get("date"),row.get("open"),row.get("high"),row.get("low"),row.get("close"),row["source"],existing=True):
                 raise ValueError("Existing archive row invalid or conflicting; preserve archive: "+str(row.get("date")))
     print("PREVIOUS", {k:len(v) for k,v in ARCHIVE.items()},flush=True)
 
@@ -188,12 +240,8 @@ def fetch_twse():
     return total
 
 def recent_sp500_weekday_gaps():
-    """Source refresh candidates only; weekdays can include US exchange holidays.
-    Never create records from this calendar or infer a missing price."""
-    first=CUTOFF-dt.timedelta(days=9)
-    return [(first+dt.timedelta(days=i)).isoformat() for i in range(10)
-            if (first+dt.timedelta(days=i)).weekday()<5
-            and (first+dt.timedelta(days=i)).isoformat() not in ARCHIVE["sp500"]]
+    # Compatibility name; now exchange-session aware, not a weekday proxy.
+    return recent_us_gaps("sp500")
 
 def fetch_yahoo(symbol,key,source):
     # Fetch five years for the 1,000-session collection target.
@@ -204,9 +252,9 @@ def fetch_yahoo(symbol,key,source):
     best_count=0
     hosts=("query1.finance.yahoo.com","query2.finance.yahoo.com")
     requests=[(host,query) for host in hosts]
-    if key=="sp500" and recent_sp500_weekday_gaps():
+    if key in US_KEYS and recent_us_gaps(key):
         ny=ZoneInfo("America/New_York")
-        p1=int(dt.datetime.combine(CUTOFF-dt.timedelta(days=21),dt.time.min,tzinfo=ny).timestamp())
+        p1=int(dt.datetime.combine(min(CUTOFF,US_CUTOFF)-dt.timedelta(days=US_WINDOW_DAYS-1),dt.time.min,tzinfo=ny).timestamp())
         p2=int(dt.datetime.combine(CUTOFF+dt.timedelta(days=1),dt.time.min,tzinfo=ny).timestamp())
         requests.extend((host,f"period1={p1}&period2={p2}") for host in hosts)
     for host,request_query in requests:
@@ -217,7 +265,7 @@ def fetch_yahoo(symbol,key,source):
             if chart.get("error"):
                 raise ValueError(str(chart["error"]))
             item=chart["result"][0]
-            if key in ADDITIONAL_INDICES:
+            if key in US_KEYS:
                 meta=item.get("meta",{})
                 if (meta.get("symbol"),meta.get("instrumentType"),meta.get("exchangeTimezoneName")) != (symbol,"INDEX","America/New_York"):
                     raise ValueError(f"Unexpected Yahoo index identity for {symbol}")
@@ -235,13 +283,13 @@ def fetch_yahoo(symbol,key,source):
             best_count=max(best_count,count)
             if count>=2:
                 FETCHED[source]=best_count
-                gaps=recent_sp500_weekday_gaps() if key=="sp500" else []
+                gaps=recent_us_gaps(key) if key in US_KEYS else []
                 print("YAHOO",symbol,count,"valid",host,request_query,
                       "last",max(ARCHIVE[key],default="none"),
-                      "weekday candidates",gaps,flush=True)
+                      "missing sessions",gaps,flush=True)
                 if not gaps:
                     return best_count
-                last_error=ValueError(f"Yahoo {symbol} still has recent weekday candidates (may include holidays): {gaps}")
+                last_error=ValueError(f"Yahoo {symbol} still has missing completed sessions: {gaps}")
             else:
                 last_error=ValueError(f"Yahoo {symbol} only {count} valid OHLC")
         except Exception as exc:
@@ -286,7 +334,7 @@ def fetch_nasdaq(key):
 
 def fetch_stooq_spx():
     """Best-effort backup for true cash S&P 500, never ETFs."""
-    d1=(CUTOFF-dt.timedelta(days=900)).strftime("%Y%m%d")
+    d1=(CUTOFF-dt.timedelta(days=900 if len(ARCHIVE["sp500"])<1000 else US_WINDOW_DAYS)).strftime("%Y%m%d")
     d2=CUTOFF.strftime("%Y%m%d")
     url="https://stooq.com/q/d/l/?s=%5Espx&i=d&d1="+d1+"&d2="+d2
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"text/csv,text/plain"})
@@ -392,6 +440,11 @@ def finish():
                 continue
             raise ValueError(f"{key} only {len(rows)} verified complete OHLC trading days; need {MIN_DAYS}; archive NOT overwritten")
         obj["series"][key]={**meta,"count":len(rows),"first":rows[0]["date"],"last":rows[-1]["date"],"rows":rows}
+    if DEST.exists():
+        previous=json.loads(DEST.read_text(encoding="utf-8"))
+        if previous.get("series")==obj["series"] and previous.get("sourceRegistry")==obj["sourceRegistry"]:
+            print("OHLC_NO_MATERIAL_CHANGE",flush=True)
+            return
     tmp=DEST.with_suffix(".tmp")
     tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     os.replace(tmp,DEST)
@@ -409,7 +462,8 @@ def main():
     # Unavailable Cboe observations can be augmented from Yahoo; official bars win.
     fetch_yahoo("^GSPC","sp500","YAHOO_GSPC")
     for key,source in ADDITIONAL_INDICES.items():
-        if not fetch_nasdaq(key) or len(ARCHIVE[key])<MIN_DAYS:
+        count=fetch_nasdaq(key)
+        if not count or len(ARCHIVE[key])<MIN_DAYS or recent_us_gaps(key):
             fetch_yahoo(SERIES[key]["symbol"],key,source)
     if len(ARCHIVE["sp500"])<1000 or recent_sp500_weekday_gaps():
         fetch_stooq_spx()
@@ -440,9 +494,36 @@ def main():
             print("SP500 cross-checked historical backfill", date, op, hi, lo, cl, flush=True)
     gaps=recent_sp500_weekday_gaps()
     if gaps:
-        print("WARN SP500 weekday refresh candidates (may include exchange holidays; never inferred):",
+        print("WARN SP500 missing completed sessions (never inferred):",
               json.dumps(gaps),flush=True)
     finish()
 
+def repair_us_gaps():
+    # Existing hourly workflow: only fetch affected US series. No Taiwan or
+    # full-history recollection. Partial verified increments may be retained;
+    # report remaining dates explicitly, never claim complete on a gap.
+    load_previous()
+    if recent_us_gaps("sp500"):
+        fetch_cboe_spx()
+        if recent_us_gaps("sp500"):
+            fetch_yahoo("^GSPC","sp500","YAHOO_GSPC")
+        if recent_us_gaps("sp500"):
+            fetch_stooq_spx()
+    for key, source in ADDITIONAL_INDICES.items():
+        if recent_us_gaps(key):
+            fetch_nasdaq(key)
+            if recent_us_gaps(key):
+                fetch_yahoo(SERIES[key]["symbol"],key,source)
+    finish()
+    return check_us_archive()
+
 if __name__=="__main__":
-    main()
+    if sys.argv[1:]==["--check-us-sessions"]:
+        sys.exit(0 if check_us_archive() else 2)
+    elif sys.argv[1:]==["--repair-us-gaps"]:
+        sys.exit(0 if repair_us_gaps() else 2)
+    elif not sys.argv[1:]:
+        main()
+    else:
+        raise SystemExit("Unknown OHLC mode")
+
