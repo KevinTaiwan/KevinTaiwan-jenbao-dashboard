@@ -4,16 +4,16 @@
     "fedwatch-history.json": "751af2131a196f62abdf323a94e85803a9d930a6adbdf85cbc331447f54272c2",
     "index-ohlc-history.json": "09464a3fe37fde46d76af71936231c12efb039c031c38c8aa36ad40baf2264b6",
     "index.html": "56cdf778dbcffd6d74434a61b7f5451cac4885f72c286873399073c8dc54ccdd",
-    "intraday-market.json": "c3c575f59ca2cb2c6ef4a9a0bdf37cabfee059ca48b5d489067a9336c4cf23e7",
+    "intraday-market.json": "c2476239221e2528c6210b3d627d71dcac32ce18f73081780fcc3d12eccab524",
     "margin-maintenance-candidate.json": "196fdc6368b76714a87310fabf16cec4de26e3e6ffd7e1a667483e497a22552e",
     "market-center-history.json": "5f41b58b07356ac4b8189851cd651d8ffb96f6b3ec40bae27a13a3723cc7d446",
     "market-data.json": "f4b5b85c0d2ce407dcd02fdb72f5f6f84e33edb21bd58a8830927cb3c3921242",
     "market-history.json": "ae82380e934d9ccd3f2d72a623508e1cb41e83534f78300347ea3574ad563c81",
     "public-news-events.json": "26a2e03f56cc40d4e7fd4064656fe7f04fceed03bd3e9e5f6b72efd1542846e7"
   },
-  "publicFingerprint": "6cca6520f6fecbaa2ae555c84e3a52069cc0adf2fa6a949a885d02388d462870",
+  "publicFingerprint": "72a39ed1a3290a31815c3a2ce62abf33624109039725f1f4d3f09a92f6560f45",
   "schemaVersion": 1,
-  "workflowRunId": 48136427482,
-  "sourceCommit": "7eeca877a14c1743c6b9688edf1534683e1f65e5",
-  "deployedAt": "2026-12-08T18:59:29.048980+00:00"
+  "workflowRunId": 48150056613,
+  "sourceCommit": "0fcba4433f57dda3a8e6cef4c3fde9f9baebfe3d",
+  "deployedAt": "2026-12-08T20:08:50.206721+00:00"
 }
