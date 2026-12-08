@@ -796,13 +796,16 @@ async function fetchMarginCandidates(){
  const seen=new Set();const checked=[];for(const v of p.rows){if(!/^\d{4}-\d{2}-\d{2}$/.test(v.date)||seen.has(v.date)||!Number.isFinite(v.value)||v.value<80||v.value>500||!Number.isFinite(v.taiex))throw Error("candidate row");seen.add(v.date);checked.push({date:v.date,value:v.value,taiex:v.taiex})}marginCandidateRows=checked.sort((a,b)=>a.date.localeCompare(b.date));
  }catch(e){marginCandidateRows=[];}showHistory();
 }
-let indexOhlcHistory=null,indexOhlcError="",techOhlcCache={taiex:[],sp500:[]};
+const INDEX_MARKET_CONFIG={taiex:{symbol:"^TWII",zone:"Asia/Taipei",open:540,close:810,label:"台股加權"},sp500:{symbol:"^GSPC",zone:"America/New_York",open:570,close:960,label:"S&P 500"},nasdaq:{symbol:"^IXIC",zone:"America/New_York",open:570,close:960,label:"Nasdaq 綜合指數"},sox:{symbol:"^SOX",zone:"America/New_York",open:570,close:960,label:"費城半導體"}};
+const INDEX_MARKET_KEYS=Object.keys(INDEX_MARKET_CONFIG),US_INDEX_KEYS=INDEX_MARKET_KEYS.filter(k=>k!=="taiex");
+const isUSIndex=k=>US_INDEX_KEYS.includes(k);
+let indexOhlcHistory=null,indexOhlcError="",techOhlcCache=Object.fromEntries(INDEX_MARKET_KEYS.map(k=>[k,[]]));
 let intradayMarketData=null,intradayMarketError="";
 let officialTodayMarket={date:null,turnoverYiTwd:null,dayTradeSharePct:null,asOf:null};
 let directQuoteStatus="尚未嘗試直接讀取",directQuoteCheckedAt="",liveFetching=false;
 const LIVE_FETCH_POLL_MS=60000,OFFICIAL_TWSE_CHECK_MS=300000;
 let lastTwseCheckAt=0;
-async function fetchPublicMarketUrl(url,timeout=6500){
+async function fetchPublicMarketUrl(url,timeout=6500,strictAccess=false){
  // Only fixed official/public finance URLs. The public-only CORS relay is a fallback
  // because GitHub Pages cannot fetch Yahoo / TWSE responses lacking CORS headers.
  if(!/^https:\/\/(query[12]\.finance\.yahoo\.com|www\.twse\.com\.tw)\//.test(url))throw Error("Untrusted market URL");
@@ -814,16 +817,16 @@ async function fetchPublicMarketUrl(url,timeout=6500){
    let response;
    try{response=await fetch(route,{cache:"no-store",signal:controller.signal,headers:{Accept:"application/json"}})}
    finally{clearTimeout(timer)}
-   if(!response.ok)throw Error("HTTP "+response.status);
+   if(!response.ok){const err=Error("HTTP "+response.status);if(strictAccess&&[401,403,429].includes(response.status))err.accessBlocked=true;throw err;}
    const json=await response.json();
    if(!json||typeof json!=="object")throw Error("Invalid JSON");
    return {json,source:route===url?"官方／供應商直連":"公開資料跨網域轉接"};
-  }catch(e){error=String(e?.message||e)}
+  }catch(e){if(e.accessBlocked)throw e;error=String(e?.message||e)}
  }
  throw Error("行情來源不可由瀏覽器讀取："+error.slice(0,120));
 }
 function localMarketDateAt(ms,source){
- const zone=source==="sp500"?"America/New_York":"Asia/Taipei";
+ const zone=INDEX_MARKET_CONFIG[source]?.zone||"Asia/Taipei";
  const parts=new Intl.DateTimeFormat("en-US",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(ms));
  const v=k=>parts.find(p=>p.type===k)?.value;
  return v("year")+"-"+v("month")+"-"+v("day");
@@ -831,15 +834,16 @@ function localMarketDateAt(ms,source){
 function parseYahooDayQuote(doc,source,interval=1){
  const row=doc?.chart?.result?.[0],quote=row?.indicators?.quote?.[0];
  if(!row||!quote||!Array.isArray(row.timestamp))return null;
- if(source==="sp500"&&row.meta?.symbol!=="^GSPC")return null;
+ if(isUSIndex(source)&&row.meta?.symbol!==INDEX_MARKET_CONFIG[source].symbol)return null;
+ if(["nasdaq","sox"].includes(source)&&(row.meta?.instrumentType!=="INDEX"||row.meta?.exchangeTimezoneName!=="America/New_York"))return null;
  const currentDay=marketLocalDay(source),points=[];
  const valid=n=>typeof n==="number"&&Number.isFinite(n)&&n>0;
- const times=row.timestamp,limits=source==="sp500"?[570,960]:[540,810];
- const zone=source==="sp500"?"America/New_York":"Asia/Taipei";
+ const times=row.timestamp,cfg=INDEX_MARKET_CONFIG[source],limits=[cfg.open,cfg.close];
+ const zone=INDEX_MARKET_CONFIG[source]?.zone||"Asia/Taipei";
  const minuteFormatter=new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
  for(let i=0;i<times.length;i++){
   const epoch=times[i]*1000;
-  if(!Number.isFinite(epoch)||localMarketDateAt(epoch,source)!==currentDay)continue;
+  if(!Number.isFinite(epoch)||localMarketDateAt(epoch,source)!==currentDay||(["nasdaq","sox"].includes(source)&&epoch>Date.now()))continue;
   const timeParts=minuteFormatter.formatToParts(new Date(epoch));
   const hh=Number(timeParts.find(p=>p.type==="hour")?.value),mm=Number(timeParts.find(p=>p.type==="minute")?.value);
   const minute=hh*60+mm;
@@ -852,7 +856,7 @@ function parseYahooDayQuote(doc,source,interval=1){
  if(!points.length)return null;
  points.sort((a,b)=>a.time-b.time);
  const first=points[0],last=points.at(-1),meta=row.meta||{};
- if(source==="sp500"&&(minuteFormatter.format(new Date(first.time))!=="09:30"||points.some((p,i)=>i&&(p.time<=points[i-1].time||p.time-points[i-1].time>interval*60000))))return null;
+ if(isUSIndex(source)&&(minuteFormatter.format(new Date(first.time))!=="09:30"||points.some((p,i)=>i&&(p.time<=points[i-1].time||p.time-points[i-1].time>interval*60000))))return null;
  let hi=Math.max(...points.map(p=>p.high)),lo=Math.min(...points.map(p=>p.low)),close=last.close,latestTime=last.time;
  const mt=Number(meta.regularMarketTime)*1000,mp=Number(meta.regularMarketPrice);
  if(valid(mt)&&valid(mp)&&mt>=last.time&&mt<Date.now()+60000&&localMarketDateAt(mt,source)===currentDay){
@@ -904,7 +908,7 @@ async function directCnyesTaiwanQuote(){
  if(!quote)throw Error("鉅亨尚無本交易日有效報價");
  return quote;
 }
-const liveSourceErrors={taiex:"",sp500:""};
+const liveSourceErrors=Object.fromEntries(INDEX_MARKET_KEYS.map(k=>[k,""]));
 async function directIndexQuote(source){
  const failures=[],candidates=[];
  const accept=q=>{if(!q)throw Error("無當日有效行情");candidates.push(q);return q.quoteAgeMinutes<=10||marketSessionState(source)!=="trading"};
@@ -912,15 +916,15 @@ async function directIndexQuote(source){
  if(source==="taiex"){
   try{const q=await directCnyesTaiwanQuote();if(accept(q))return q}catch(e){failures.push("鉅亨："+String(e.message||e).slice(0,90))}
  }
- const code=source==="taiex"?"%5ETWII":"%5EGSPC";
- for(const interval of (source==="sp500"?[1,5]:[1]))for(const host of ["query1.finance.yahoo.com","query2.finance.yahoo.com"]){
+ const code=encodeURIComponent(INDEX_MARKET_CONFIG[source].symbol);
+ for(const interval of (isUSIndex(source)?[1,5]:[1]))for(const host of ["query1.finance.yahoo.com","query2.finance.yahoo.com"]){
   try{
-   const result=await fetchPublicMarketUrl("https://"+host+"/v8/finance/chart/"+code+"?interval="+interval+"m&range=1d&includePrePost=false");
+   const result=await fetchPublicMarketUrl("https://"+host+"/v8/finance/chart/"+code+"?interval="+interval+"m&range=1d&includePrePost=false",6500,["nasdaq","sox"].includes(source));
    const market=parseYahooDayQuote(result.json,source,interval);
    if(!market)throw Error("未提供本交易日有效資料");
    market.source+="（"+interval+"m；"+host+"；"+result.source+"）";
    if(accept(market))return market;
-  }catch(e){failures.push(host+"："+String(e.message||e).slice(0,90))}
+  }catch(e){failures.push(host+"："+String(e.message||e).slice(0,90));if(e.accessBlocked)throw e}
  }
  if(candidates.length)return candidates.sort((a,b)=>Date.parse(b.latest.lastCandleTime)-Date.parse(a.latest.lastCandleTime))[0];
  throw Error(failures.join("｜")||"尚無當日行情");
@@ -974,7 +978,7 @@ async function refreshDirectMarket(){
  if(liveFetching)return;
  liveFetching=true;
  try{
-  const keys=["taiex","sp500"];
+  const keys=INDEX_MARKET_KEYS;
   const results=await Promise.allSettled(keys.map(async key=>{const incoming=await directIndexQuote(key);if(!intradayMarketData||typeof intradayMarketData.markets!=="object")intradayMarketData={markets:{}};const prior=intradayMarketData.markets[key];if(!prior||!Number.isFinite(Date.parse(prior.latest?.lastCandleTime))||Date.parse(incoming.latest.lastCandleTime)>=Date.parse(prior.latest.lastCandleTime)){intradayMarketData.markets[key]=incoming;showHistory()}return incoming}));
   if(!intradayMarketData||typeof intradayMarketData.markets!=="object")intradayMarketData={markets:{}};
   let got=0,summary=[];
@@ -1007,7 +1011,7 @@ async function refreshDirectMarket(){
 
 // Separate trading-session status from the wall-clock age of a last trade.
 function marketSessionState(key,instant=Date.now()){
- const zone=key==="sp500"?"America/New_York":"Asia/Taipei";
+ const zone=INDEX_MARKET_CONFIG[key]?.zone||"Asia/Taipei";
  const parts=new Intl.DateTimeFormat("en-US",{timeZone:zone,
   weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23",hour12:false})
   .formatToParts(new Date(instant));
@@ -1015,7 +1019,7 @@ function marketSessionState(key,instant=Date.now()){
  if(["Sat","Sun"].includes(value("weekday")))return "weekend";
  const minute=Number(value("hour"))*60+Number(value("minute"));
  if(!Number.isFinite(minute))return "unknown";
- const opening=key==="sp500"?570:540,closing=key==="sp500"?960:810;
+ const cfg=INDEX_MARKET_CONFIG[key]||INDEX_MARKET_CONFIG.taiex,opening=cfg.open,closing=cfg.close;
  return minute<opening?"preopen":minute>=closing?"closed":"trading";
 }
 function marketQuoteFreshness(key,quote,now=Date.now()){
@@ -1029,26 +1033,26 @@ function marketQuoteFreshness(key,quote,now=Date.now()){
 }
 function marketFreshText(f){return ({"PASS":"正常更新","WARN_5_10":"輕微延遲","WARN_10_15":"WARN｜延遲","FAIL_STALE":"FAIL｜過期行情","FAIL_NO_CURRENT_SESSION":"FAIL｜當日行情缺漏","FAIL_FUTURE":"FAIL｜時間戳異常","NO_CURRENT_SESSION":"尚無本交易日行情","OUTSIDE_SESSION":"非例行盤中時段"})[f.status]||f.status}
 function marketQuoteStateLabel(key,quote){
- const label=key==="taiex"?"台股":"美股",session=marketSessionState(key);
+ const label=key==="taiex"?"台股":key==="sp500"?"美股":INDEX_MARKET_CONFIG[key].label,session=marketSessionState(key);
  const t=Date.parse(quote?.latest?.lastCandleTime||"");
  const quoteDate=Number.isFinite(t)?localMarketDateAt(t,key):null;
  if(session==="weekend")return label+"週末休市";
  if(session==="preopen")return label+"尚未開盤";
  if(!Number.isFinite(t)||quoteDate!==marketLocalDay(key))
   return label+(session==="closed"?"已收盤，收盤資料待核實":"當日行情尚未核實");
- const zone=key==="sp500"?"America/New_York":"Asia/Taipei";
+ const zone=INDEX_MARKET_CONFIG[key]?.zone||"Asia/Taipei";
  const clock=new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",
   minute:"2-digit",hourCycle:"h23"}).format(new Date(t));
  const minute=Number(clock.slice(0,2))*60+Number(clock.slice(3,5));
  if(session==="closed")
-  return label+(minute>=(key==="sp500"?960:810)?
+  return label+(minute>=(INDEX_MARKET_CONFIG[key]?.close??810)?
    "已收盤，最後報價 "+clock+"（非延遲）":
    "已收盤，最後行情 "+clock+"（收盤末段待核實）");
  const f=marketQuoteFreshness(key,quote);
  return label+"行情 "+clock+"｜"+marketFreshText(f)+(f.age===null?"":" "+Math.round(f.age)+" 分鐘");
 }
 function marketLocalDay(key){
- const zone=key==="sp500"?"America/New_York":"Asia/Taipei";
+ const zone=INDEX_MARKET_CONFIG[key]?.zone||"Asia/Taipei";
  const parts=new Intl.DateTimeFormat("en-US",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
  const get=k=>parts.find(p=>p.type===k)?.value;
  return get("year")+"-"+get("month")+"-"+get("day");
@@ -1154,7 +1158,7 @@ function transformedValue(s,value){
 }
 
 /* Three-panel public-source technical workbench. All calculations use archived values. */
-const TECH_PRICE_KEYS=["taiex","taiexK","sp500K","goldSpot","goldSpotK","voo","qqq","dxy","usdtwd","vix","hyOas","us10yYield","us10y2ySpread","fedFundsEffective"];
+const TECH_PRICE_KEYS=["taiex","taiexK","sp500K","nasdaqK","soxK","goldSpot","goldSpotK","voo","qqq","dxy","usdtwd","vix","hyOas","us10yYield","us10y2ySpread","fedFundsEffective"];
 const TECH_CREDIT_SERIES={
  creditBelow130Accounts:{label:"追繳戶數（整戶維持率低於 130%）",unit:"戶",divisor:1},
  creditCallAmountTwd:{label:"追繳金額（億元）",unit:"億元",divisor:1e8},
@@ -1273,7 +1277,7 @@ const TECH_GROUPS={
  "台灣｜追繳與處分": "creditBelow130Accounts creditCallAmountTwd creditDisposalAccounts creditDisposalAmountTwd",
  "台灣｜成交與當沖": "marketTurnoverYiTwd dayTradeTurnoverYiTwd dayTradeTurnoverSharePct turnoverWithDayTrade",
  "台灣｜估值、獲利與外銷": "twPe twPb twNet orders",
- "美國｜股票、ETF 與估值": "sp500K IXIC SOX voo qqq forwardPe",
+ "美國｜股票、ETF 與估值": "sp500K nasdaqK soxK IXIC SOX voo qqq forwardPe",
  "美國｜市場情緒與波動": "vix move cnnFearGreed",
  "美國｜公司債信用利差（OAS）": "igOas aaaOas aaOas aOas bbbOas hyOas bbOas singleBOas cccOas",
  "美國｜企業信用殖利率": "cccYield",
@@ -1559,7 +1563,7 @@ function fetchCenterHistory(){
 }
 const FED_REPORTS=[["2026-11-20","https://www.spf.com.tw/upload/sinopac/researchContent/1a1f68051f800000056d.pdf"],["2026-11-19","https://www.spf.com.tw/upload/sinopac/researchContent/1a1f1fd3fa6000004b1a.pdf"],["2026-11-18","https://www.spf.com.tw/upload/sinopac/researchContent/1a1ec32880d000008624.pdf"],["2026-11-17","https://www.spf.com.tw/upload/sinopac/researchContent/1a1e70ebfb20000002b2.pdf"],["2026-11-16","https://www.spf.com.tw/upload/sinopac/researchContent/1a1e1e82d6e000002d3c.pdf"],["2026-11-13","https://www.spf.com.tw/upload/sinopac/researchContent/1a1d28b2a370000048c2.pdf"],["2026-11-12","https://www.spf.com.tw/upload/sinopac/researchContent/1a1cd404ab300000579e.pdf"],["2026-11-11","https://www.spf.com.tw/upload/sinopac/researchContent/1a1c8304bdf000008251.pdf"],["2026-11-10","https://www.spf.com.tw/upload/sinopac/researchContent/1a1c2ee4b95000009c3e.pdf"],["2026-11-09","https://www.spf.com.tw/upload/sinopac/researchContent/1a1bddf6850000008e0a.pdf"],["2026-11-06","https://www.spf.com.tw/upload/sinopac/researchContent/1a1ae597a8e00000870b.pdf"],["2026-11-05","https://www.spf.com.tw/upload/sinopac/researchContent/1a1a92fe0cb00000b358.pdf"],["2026-11-04","https://www.spf.com.tw/upload/sinopac/researchContent/1a1a40df64f000001e3c.pdf"],["2026-11-03","https://www.spf.com.tw/upload/sinopac/researchContent/1a19eef4ab400000a853.pdf"],["2026-11-02","https://www.spf.com.tw/upload/sinopac/researchContent/1a199c1aaa2000008bfc.pdf"],["2026-10-30","https://www.spf.com.tw/upload/sinopac/researchContent/1a18a81fc02000002f20.pdf"],["2026-10-29","https://www.spf.com.tw/upload/sinopac/researchContent/1a1852fc3700000062db.pdf"],["2026-10-28","https://www.spf.com.tw/upload/sinopac/researchContent/1a18004c7960000095e7.pdf"],["2026-10-27","https://www.spf.com.tw/upload/sinopac/researchContent/1a17b03fc9c000006ea3.pdf"],["2026-10-22","https://www.spf.com.tw/upload/sinopac/researchContent/1a1613bfef400000658c.pdf"],["2026-10-21","https://www.spf.com.tw/upload/sinopac/researchContent/1a15c17cd7a000004a7a.pdf"],["2026-10-20","https://www.spf.com.tw/upload/sinopac/researchContent/1a156c7ce770000044ac.pdf"],["2026-10-19","https://www.spf.com.tw/upload/sinopac/researchContent/1a151b2b31b0000050f5.pdf"],["2026-10-16","https://www.spf.com.tw/upload/sinopac/researchContent/1a14231bf3100000895b.pdf"],["2026-10-15","https://www.spf.com.tw/upload/sinopac/researchContent/1a13d2e93fe00000221c.pdf"],["2026-10-14","https://www.spf.com.tw/upload/sinopac/researchContent/1a138152e56000002b7a.pdf"],["2026-10-13","https://www.spf.com.tw/upload/sinopac/researchContent/1a132ce033c000002985.pdf"],["2026-10-12","https://www.spf.com.tw/upload/sinopac/researchContent/1a12dd046650000002a2.pdf"],["2026-10-08","https://www.spf.com.tw/upload/sinopac/researchContent/1a118fe58480000005e7.pdf"],["2026-10-07","https://www.spf.com.tw/upload/sinopac/researchContent/1a114895e840000090a4.pdf"],["2026-10-06","https://www.spf.com.tw/upload/sinopac/researchContent/1a10ecc3c1c00000c100.pdf"],["2026-10-05","https://www.spf.com.tw/upload/sinopac/researchContent/1a109a74f55000004803.pdf"],["2026-10-02","https://www.spf.com.tw/upload/sinopac/researchContent/1a0fa18eda8000002503.pdf"],["2026-10-01","https://www.spf.com.tw/upload/sinopac/researchContent/1a0f535b129000000cd5.pdf"],["2026-09-30","https://www.spf.com.tw/upload/sinopac/researchContent/1a0efce81d8000009097.pdf"],["2026-09-29","https://www.spf.com.tw/upload/sinopac/researchContent/1a0eaf10d7a00000bf00.pdf"],["2026-09-24","https://www.spf.com.tw/upload/sinopac/researchContent/1a0d10701bf000000587.pdf"],["2026-09-23","https://www.spf.com.tw/upload/sinopac/researchContent/1a0cbf47f9700000681c.pdf"],["2026-09-22","https://www.spf.com.tw/upload/sinopac/researchContent/1a0c6b1aa6c00000ade9.pdf"],["2026-09-21","https://www.spf.com.tw/upload/sinopac/researchContent/1a0c1723054000009986.pdf"],["2026-09-18","https://www.spf.com.tw/upload/sinopac/researchContent/1a0b1fc79d900000bc02.pdf"],["2026-09-17","https://www.spf.com.tw/upload/sinopac/researchContent/1a0acdd3609000001db1.pdf"],["2026-09-16","https://www.spf.com.tw/upload/sinopac/researchContent/1a0a7eaacff00000b14f.pdf"],["2026-09-15","https://www.spf.com.tw/upload/sinopac/researchContent/1a0a28d4b3800000454b.pdf"],["2026-09-14","https://www.spf.com.tw/upload/sinopac/researchContent/1a09d63c130000003040.pdf"],["2026-09-11","https://www.spf.com.tw/upload/sinopac/researchContent/1a08df1609700000acc7.pdf"],["2026-09-10","https://www.spf.com.tw/upload/sinopac/researchContent/1a088cd95cc000006fe9.pdf"],["2026-09-09","https://www.spf.com.tw/upload/sinopac/researchContent/1a083ee32810000030df.pdf"],["2026-09-08","https://www.spf.com.tw/upload/sinopac/researchContent/1a07e811179000001335.pdf"],["2026-09-07","https://www.spf.com.tw/upload/sinopac/researchContent/1a0794d54ca000002233.pdf"],["2026-09-04","https://www.spf.com.tw/upload/sinopac/researchContent/1a069ed6d7b000007005.pdf"],["2026-09-03","https://www.spf.com.tw/upload/sinopac/researchContent/1a064bbe711000003e3e.pdf"],["2026-09-02","https://www.spf.com.tw/upload/sinopac/researchContent/1a05fb13d42000009921.pdf"],["2026-09-01","https://www.spf.com.tw/upload/sinopac/researchContent/1a05a70fb090000037f1.pdf"],["2026-08-31","https://www.spf.com.tw/upload/sinopac/researchContent/1a05541f493000008de1.pdf"],["2026-08-28","https://www.spf.com.tw/upload/sinopac/researchContent/1a045e6b51f00000bb43.pdf"],["2026-08-27","https://www.spf.com.tw/upload/sinopac/researchContent/1a040c1d78e000005ae8.pdf"],["2026-08-26","https://www.spf.com.tw/upload/sinopac/researchContent/1a03b9121250000078e9.pdf"],["2026-08-25","https://www.spf.com.tw/upload/sinopac/researchContent/1a0366e0b15000001956.pdf"],["2026-08-24","https://www.spf.com.tw/upload/sinopac/researchContent/1a03144d02d000004507.pdf"],["2026-08-21","https://www.spf.com.tw/upload/sinopac/researchContent/1a0220b72be00000212b.pdf"],["2026-08-20","https://www.spf.com.tw/upload/sinopac/researchContent/1a01cc7b7a9000005354.pdf"],["2026-08-19","https://www.spf.com.tw/upload/sinopac/researchContent/1a017bff9db00000c32e.pdf"],["2026-08-14","https://www.spf.com.tw/upload/sinopac/researchContent/19ffdd0f79800000237f.pdf"],["2026-08-13","https://www.spf.com.tw/upload/sinopac/researchContent/19ff8ae32fc0000084a9.pdf"],["2026-08-12","https://www.spf.com.tw/upload/sinopac/researchContent/19ff393cd1c000000e49.pdf"],["2026-08-11","https://www.spf.com.tw/upload/sinopac/researchContent/19fee4e4987000001222.pdf"],["2026-08-10","https://www.spf.com.tw/upload/sinopac/researchContent/19fe924091a000004a89.pdf"],["2026-08-07","https://www.spf.com.tw/upload/sinopac/researchContent/19fd9da94bb000000d71.pdf"],["2026-08-06","https://www.spf.com.tw/upload/sinopac/researchContent/19fd48f5617000004ede.pdf"],["2026-08-05","https://www.spf.com.tw/upload/sinopac/researchContent/19fcf8ce9e60000047e3.pdf"],["2026-08-04","https://www.spf.com.tw/upload/sinopac/researchContent/19fca3e5a7f000009e94.pdf"],["2026-08-03","https://www.spf.com.tw/upload/sinopac/researchContent/19fc521bf46000000c07.pdf"],["2026-07-31","https://www.spf.com.tw/upload/sinopac/researchContent/19fb59ab062000002297.pdf"],["2026-07-30","https://www.spf.com.tw/upload/sinopac/researchContent/19fb080d420000009467.pdf"],["2026-07-29","https://www.spf.com.tw/upload/sinopac/researchContent/19fab65ecba0000060a4.pdf"],["2026-07-28","https://www.spf.com.tw/upload/sinopac/researchContent/19fa635595b000004015.pdf"],["2026-07-27","https://www.spf.com.tw/upload/sinopac/researchContent/19fa10fd129000005829.pdf"],["2026-07-24","https://www.spf.com.tw/upload/sinopac/researchContent/19f91a8767900000718d.pdf"],["2026-07-23","https://www.spf.com.tw/upload/sinopac/researchContent/19f8c6a1de700000ac52.pdf"],["2026-07-22","https://www.spf.com.tw/upload/sinopac/researchContent/19f8771c3d4000004633.pdf"],["2026-07-21","https://www.spf.com.tw/upload/sinopac/researchContent/19f821b45c500000b4d8.pdf"],["2026-07-20","https://www.spf.com.tw/upload/sinopac/researchContent/19f7d05d4760000019e9.pdf"],["2026-07-17","https://www.spf.com.tw/upload/sinopac/researchContent/19f6d8d22a50000047b4.pdf"],["2026-07-16","https://www.spf.com.tw/upload/sinopac/researchContent/19f6866078f000000b6b.pdf"],["2026-07-15","https://www.spf.com.tw/upload/sinopac/researchContent/19f634377a3000007d2f.pdf"],["2026-07-14","https://www.spf.com.tw/upload/sinopac/researchContent/19f5e12df670000087a9.pdf"],["2026-07-13","https://www.spf.com.tw/upload/sinopac/researchContent/19f58ec182600000abd7.pdf"],["2026-07-09","https://www.spf.com.tw/upload/sinopac/researchContent/19f44824eff000005a9a.pdf"],["2026-07-08","https://www.spf.com.tw/upload/sinopac/researchContent/19f3f3c85e5000002812.pdf"],["2026-07-07","https://www.spf.com.tw/upload/sinopac/researchContent/19f3a1545a70000032bf.pdf"],["2026-07-06","https://www.spf.com.tw/upload/sinopac/researchContent/19f35046973000002ef7.pdf"],["2026-07-03","https://www.spf.com.tw/upload/sinopac/researchContent/19f25f025ee0000074e0.pdf"],["2026-07-03","https://www.spf.com.tw/upload/sinopac/researchContent/19f25892e74000000642.pdf"],["2026-07-02","https://www.spf.com.tw/upload/sinopac/researchContent/19f203d741b0000063cf.pdf"],["2026-07-01","https://www.spf.com.tw/upload/sinopac/researchContent/19f1b1f649c000008a04.pdf"],["2026-06-30","https://www.spf.com.tw/upload/sinopac/researchContent/19f160091dd00000513d.pdf"],["2026-06-29","https://www.spf.com.tw/upload/sinopac/researchContent/19f10da962100000355f.pdf"],["2026-06-26","https://www.spf.com.tw/upload/sinopac/researchContent/19f021632a9000001688.pdf"],["2026-06-25","https://www.spf.com.tw/upload/sinopac/researchContent/19efcfb9fc700000619d.pdf"],["2026-06-24","https://www.spf.com.tw/upload/sinopac/researchContent/19ef726c55f00000318e.pdf"],["2026-06-23","https://www.spf.com.tw/upload/sinopac/researchContent/19ef2067cfb0000075d4.pdf"],["2026-06-22","https://www.spf.com.tw/upload/sinopac/researchContent/19eecf2bf9200000ad6d.pdf"],["2026-06-18","https://www.spf.com.tw/upload/sinopac/researchContent/19ed85b108b00000b9c0.pdf"],["2026-06-17","https://www.spf.com.tw/upload/sinopac/researchContent/19ed31acd8f000009de5.pdf"],["2026-06-16","https://www.spf.com.tw/upload/sinopac/researchContent/19ecdf8a9a900000a42e.pdf"],["2026-06-15","https://www.spf.com.tw/upload/sinopac/researchContent/19ec8c7ce0f000000aa5.pdf"],["2026-06-12","https://www.spf.com.tw/upload/sinopac/researchContent/19eb9611b55000003c61.pdf"],["2026-06-11","https://www.spf.com.tw/upload/sinopac/researchContent/19eb431936d00000a851.pdf"],["2026-06-10","https://www.spf.com.tw/upload/sinopac/researchContent/19eaf1db236000005810.pdf"],["2026-06-09","https://www.spf.com.tw/upload/sinopac/researchContent/19ea9e6cd20000004800.pdf"],["2026-06-08","https://www.spf.com.tw/upload/sinopac/researchContent/19ea529441f000001a2d.pdf"],["2026-06-05","https://www.spf.com.tw/upload/sinopac/researchContent/19e9550227e00000c1ec.pdf"],["2026-06-04","https://www.spf.com.tw/upload/sinopac/researchContent/19e903a76be0000071f3.pdf"],["2026-06-03","https://www.spf.com.tw/upload/sinopac/researchContent/19e8af3e4a7000009196.pdf"],["2026-06-02","https://www.spf.com.tw/upload/sinopac/researchContent/19e85d6be9a000009cc6.pdf"],["2026-06-01","https://www.spf.com.tw/upload/sinopac/researchContent/19e80aa5fce000008909.pdf"],["2026-05-29","https://www.spf.com.tw/upload/sinopac/researchContent/19e71397c10000006566.pdf"],["2026-05-28","https://www.spf.com.tw/upload/sinopac/researchContent/19e6c34eedf00000b9f5.pdf"],["2026-05-27","https://www.spf.com.tw/upload/sinopac/researchContent/19e66fff686000004039.pdf"],["2026-05-26","https://www.spf.com.tw/upload/sinopac/researchContent/19e61b817e500000c253.pdf"],["2026-05-25","https://www.spf.com.tw/upload/sinopac/researchContent/19e5c9f40b800000036f.pdf"],["2026-05-22","https://www.spf.com.tw/upload/sinopac/researchContent/19e4d51e74800000558c.pdf"],["2026-05-21","https://www.spf.com.tw/upload/sinopac/researchContent/19e481f93f9000008d25.pdf"],["2026-05-20","https://www.spf.com.tw/upload/sinopac/researchContent/19e431becb5000002e9c.pdf"],["2026-05-19","https://www.spf.com.tw/upload/sinopac/researchContent/19e3df7c04200000aa1d.pdf"],["2026-05-18","https://www.spf.com.tw/upload/sinopac/researchContent/19e389bf969000001e22.pdf"],["2026-05-15","https://www.spf.com.tw/upload/sinopac/researchContent/19e292248e80000011c5.pdf"],["2026-05-14","https://www.spf.com.tw/upload/sinopac/researchContent/19e24068e30000007ba8.pdf"],["2026-05-13","https://www.spf.com.tw/upload/sinopac/researchContent/19e1edfb41400000658d.pdf"],["2026-05-12","https://www.spf.com.tw/upload/sinopac/researchContent/19e19bb6d69000008bc4.pdf"],["2026-05-11","https://www.spf.com.tw/upload/sinopac/researchContent/19e148860fc000005825.pdf"],["2026-05-08","https://www.spf.com.tw/upload/sinopac/researchContent/19e051f950f000007972.pdf"],["2026-05-07","https://www.spf.com.tw/upload/sinopac/researchContent/19e0011352c00000259b.pdf"],["2026-05-06","https://www.spf.com.tw/upload/sinopac/researchContent/19dfaf8649200000a424.pdf"],["2026-05-05","https://www.spf.com.tw/upload/sinopac/researchContent/19df5ae0e35000001b79.pdf"],["2026-05-04","https://www.spf.com.tw/upload/sinopac/researchContent/19df1323557000007dbd.pdf"],["2026-04-30","https://www.spf.com.tw/upload/sinopac/researchContent/19ddbe59851000007d03.pdf"],["2026-04-29","https://www.spf.com.tw/upload/sinopac/researchContent/19dd6c12fbc000005b84.pdf"],["2026-04-28","https://www.spf.com.tw/upload/sinopac/researchContent/19dd18e7aef000002595.pdf"],["2026-04-27","https://www.spf.com.tw/upload/sinopac/researchContent/19dcd08e30d0000077fc.pdf"],["2026-04-24","https://www.spf.com.tw/upload/sinopac/researchContent/19dbd04223e000004911.pdf"],["2026-04-23","https://www.spf.com.tw/upload/sinopac/researchContent/19db7d485dc00000709a.pdf"],["2026-04-22","https://www.spf.com.tw/upload/sinopac/researchContent/19db2b0ce4a000009674.pdf"],["2026-04-21","https://www.spf.com.tw/upload/sinopac/researchContent/19dad870eb1000005547.pdf"],["2026-04-20","https://www.spf.com.tw/upload/sinopac/researchContent/19da862f709000000679.pdf"],["2026-04-17","https://www.spf.com.tw/upload/sinopac/researchContent/19d99047352000000fac.pdf"],["2026-04-16","https://www.spf.com.tw/upload/sinopac/researchContent/19d93c534730000054bb.pdf"],["2026-04-15","https://www.spf.com.tw/upload/sinopac/researchContent/19d8ea6d400000004aec.pdf"],["2026-04-14","https://www.spf.com.tw/upload/sinopac/researchContent/19d897f99320000002d4.pdf"],["2026-04-13","https://www.spf.com.tw/upload/sinopac/researchContent/19d8456bb5b000002b1f.pdf"],["2026-04-10","https://www.spf.com.tw/upload/sinopac/researchContent/19d74d4eb3b0000063ec.pdf"],["2026-04-09","https://www.spf.com.tw/upload/sinopac/researchContent/19d6fb55c7e0000058ae.pdf"],["2026-04-08","https://www.spf.com.tw/upload/sinopac/researchContent/19d6a974ff50000053fa.pdf"],["2026-04-07","https://www.spf.com.tw/upload/sinopac/researchContent/19d65778729000006a32.pdf"],["2026-04-02","https://www.spf.com.tw/upload/sinopac/researchContent/19d4bb09ccb000000655.pdf"],["2026-04-01","https://www.spf.com.tw/upload/sinopac/researchContent/19d468d6bc50000088eb.pdf"],["2026-03-31","https://www.spf.com.tw/upload/sinopac/researchContent/19d416c0552000002107.pdf"],["2026-03-30","https://www.spf.com.tw/upload/sinopac/researchContent/19d3c2ef8d8000001ba1.pdf"],["2026-03-27","https://www.spf.com.tw/upload/sinopac/researchContent/19d2cd1c9be000007622.pdf"],["2026-03-26","https://www.spf.com.tw/upload/sinopac/researchContent/19d279ebebe000001970.pdf"],["2026-03-25","https://www.spf.com.tw/upload/sinopac/researchContent/19d2274bb25000008a0b.pdf"],["2026-03-24","https://www.spf.com.tw/upload/sinopac/researchContent/19d1d5667b6000009c2a.pdf"],["2026-03-23","https://www.spf.com.tw/upload/sinopac/researchContent/19d184c98ea000004e38.pdf"],["2026-03-20","https://www.spf.com.tw/upload/sinopac/researchContent/19d08bbe03500000ae85.pdf"],["2026-03-19","https://www.spf.com.tw/upload/sinopac/researchContent/19d039ce6df000008916.pdf"],["2026-03-18","https://www.spf.com.tw/upload/sinopac/researchContent/19cfe7fa904000008e0a.pdf"],["2026-03-17","https://www.spf.com.tw/upload/sinopac/researchContent/19cf94a0fe000000a589.pdf"],["2026-03-16","https://www.spf.com.tw/upload/sinopac/researchContent/19cf41a02ec000001354.pdf"],["2026-03-13","https://www.spf.com.tw/upload/sinopac/researchContent/19ce4d36b83000001b52.pdf"],["2026-03-12","https://www.spf.com.tw/upload/sinopac/researchContent/19cdf8049f700000be78.pdf"],["2026-03-11","https://www.spf.com.tw/upload/sinopac/researchContent/19cda74ef18000005612.pdf"],["2026-03-10","https://www.spf.com.tw/upload/sinopac/researchContent/19cd53c1ab5000005935.pdf"],["2026-03-09","https://www.spf.com.tw/upload/sinopac/researchContent/19cd01df638000000f60.pdf"],["2026-03-06","https://www.spf.com.tw/upload/sinopac/researchContent/19cc096c58b000000ec6.pdf"],["2026-03-05","https://www.spf.com.tw/upload/sinopac/researchContent/19cbb7907cd000005294.pdf"],["2026-03-04","https://www.spf.com.tw/upload/sinopac/researchContent/19cb660a4fb000008135.pdf"],["2026-03-03","https://www.spf.com.tw/upload/sinopac/researchContent/19cb11fba2c000002b68.pdf"],["2026-03-02","https://www.spf.com.tw/upload/sinopac/researchContent/19cac42be3b000005b52.pdf"],["2026-02-26","https://www.spf.com.tw/upload/sinopac/researchContent/19c977d0ccb00000bb77.pdf"],["2026-02-25","https://www.spf.com.tw/upload/sinopac/researchContent/19c926e8727000008eec.pdf"],["2026-02-24","https://www.spf.com.tw/upload/sinopac/researchContent/19c8d3a861100000b257.pdf"],["2026-02-23","https://www.spf.com.tw/upload/sinopac/researchContent/19c87f252a60000067e4.pdf"],["2026-02-12","https://www.spf.com.tw/upload/sinopac/researchContent/19c4f82895e000001842.pdf"],["2026-02-11","https://www.spf.com.tw/upload/sinopac/researchContent/19c4a9cc8c30000023e1.pdf"],["2026-02-10","https://www.spf.com.tw/upload/sinopac/researchContent/19c44ffd4f500000072d.pdf"],["2026-02-09","https://www.spf.com.tw/upload/sinopac/researchContent/19c3fdc056200000684f.pdf"],["2026-02-06","https://www.spf.com.tw/upload/sinopac/researchContent/19c306bd252000004314.pdf"],["2026-02-05","https://www.spf.com.tw/upload/sinopac/researchContent/19c2b4a2b93000003800.pdf"],["2026-02-04","https://www.spf.com.tw/upload/sinopac/researchContent/19c2620adde00000b401.pdf"],["2026-02-03","https://www.spf.com.tw/upload/sinopac/researchContent/19c210780f70000003cc.pdf"],["2026-02-02","https://www.spf.com.tw/upload/sinopac/researchContent/19c1bc748a200000a75d.pdf"],["2026-01-30","https://www.spf.com.tw/upload/sinopac/researchContent/19c0c63dec7000009215.pdf"],["2026-01-29","https://www.spf.com.tw/upload/sinopac/researchContent/19c073e274d000001834.pdf"],["2026-01-28","https://www.spf.com.tw/upload/sinopac/researchContent/19c022a56e1000001ad8.pdf"],["2026-01-27","https://www.spf.com.tw/upload/sinopac/researchContent/19bfcfcfa4f000009f0d.pdf"],["2026-01-26","https://www.spf.com.tw/upload/sinopac/researchContent/19bf7c0bd560000044de.pdf"],["2026-01-23","https://www.spf.com.tw/upload/sinopac/researchContent/19be84c9493000001cc9.pdf"],["2026-01-22","https://www.spf.com.tw/upload/sinopac/researchContent/19be3365a950000038d9.pdf"],["2026-01-21","https://www.spf.com.tw/upload/sinopac/researchContent/19bde0789be000000856.pdf"],["2026-01-20","https://www.spf.com.tw/upload/sinopac/researchContent/19bd8dc795f000009b24.pdf"],["2026-01-19","https://www.spf.com.tw/upload/sinopac/researchContent/19bd3aa4d61000008cb9.pdf"],["2026-01-16","https://www.spf.com.tw/upload/sinopac/researchContent/19bc44f84e3000003618.pdf"],["2026-01-15","https://www.spf.com.tw/upload/sinopac/researchContent/19bbf2e2a46000004194.pdf"],["2026-01-14","https://www.spf.com.tw/upload/sinopac/researchContent/19bba15c955000001ad7.pdf"],["2026-01-13","https://www.spf.com.tw/upload/sinopac/researchContent/19bb4dbcf2400000c329.pdf"],["2026-01-12","https://www.spf.com.tw/upload/sinopac/researchContent/19bafab57c8000007c89.pdf"],["2026-01-09","https://www.spf.com.tw/upload/sinopac/researchContent/19ba06a8a24000005010.pdf"],["2026-01-08","https://www.spf.com.tw/upload/sinopac/researchContent/19b9b2973df000003b02.pdf"],["2026-01-07","https://www.spf.com.tw/upload/sinopac/researchContent/19b95f427ae00000be61.pdf"],["2026-01-06","https://www.spf.com.tw/upload/sinopac/researchContent/19b90c6eaa50000062e9.pdf"],["2026-01-05","https://www.spf.com.tw/upload/sinopac/researchContent/19b8bca783f000004166.pdf"],["2026-01-02","https://www.spf.com.tw/upload/sinopac/researchContent/19b7c56897100000afae.pdf"]];
 let selectedReport=0;
-function techIsCandle(key){return ["taiexK","sp500K","goldSpotK"].includes(key)}
+function techIsCandle(key){return ["taiexK","sp500K","nasdaqK","soxK","goldSpotK"].includes(key)}
 function techReadout(key,value){
  if(OAS_META[key])return historyFormat(value,2)+"%";
  if(Object.hasOwn(UST_SERIES,key))return ustFmt(value,UST_SERIES[key].unit);
@@ -1694,6 +1698,8 @@ function techSeriesName(key){
  if(TECH_CREDIT_SERIES[key])return TECH_CREDIT_SERIES[key].label;
  if(key==="taiexK")return "台灣加權指數｜K 線（OHLC）";
  if(key==="sp500K")return "S&P 500 指數｜K 線（OHLC）";
+ if(key==="nasdaqK")return "Nasdaq 綜合指數｜K 線（OHLC）";
+ if(key==="soxK")return "費城半導體指數｜K 線（OHLC）";
  if(key==="goldSpotK")return "黃金現貨 XAU/USD｜K 線（本機 OHLC）";
  if(key==="dayTradeTurnoverYiTwd")return "當沖成交金額（億元）";
  if(key==="marketTurnoverYiTwd")return "大盤成交金額（億元）";
@@ -1704,6 +1710,8 @@ function techSeriesName(key){
 function techOhlcSource(key){
  if(key==="taiex"||key==="taiexK")return "taiex";
  if(key==="sp500K")return "sp500";
+ if(key==="nasdaqK")return "nasdaq";
+ if(key==="soxK")return "sox";
  if(key==="goldSpotK"||key==="goldSpot")return "goldSpot";
  return null;
 }
@@ -2557,7 +2565,7 @@ function installRangeEvents(host){
 function longWindowStart(key,cutoff,raw){
  if(key==="max"){
   let earliest=cutoff;
-  for(const rows of [raw,techOhlcCache.taiex,techOhlcCache.sp500]){
+  for(const rows of [raw,...INDEX_MARKET_KEYS.map(k=>techOhlcCache[k]||[])]){
    for(const row of rows){
     const time=marketChartDate(row.date);
     if(time<earliest)earliest=time;
@@ -2595,8 +2603,8 @@ function updateTechnicalFreshness(){
  if(indexOhlcError)warnings.push(indexOhlcError);
  const margin=marginMaintenanceFreshness();
  if(margin?.stale)warnings.push(margin.text);
- for(const key of ["taiex","sp500"]){
-  const label=key==="taiex"?"台股加權":"S&P 500";
+ for(const key of INDEX_MARKET_KEYS){
+  const label=INDEX_MARKET_CONFIG[key].label;
   const archived=(techOhlcCache[key]||[]).at(-1)?.date;
   if(!archived)continue;
   const pending=provisionalDailyCandle(key);
@@ -2669,7 +2677,7 @@ function showHistory(){
        unifiedTaiex=mergedTaiexSeries(raw),
        reference=data&&data.asOf?marketChartDate(data.asOf):Date.now(),
        lastPublished=raw.length?Math.max(...raw.map(r=>marketChartDate(r.date))):reference,
-       currentSessions=["taiex","sp500"].map(k=>provisionalDailyCandle(k)).filter(Boolean).map(r=>marketChartDate(r.date)),
+       currentSessions=INDEX_MARKET_KEYS.map(k=>provisionalDailyCandle(k)).filter(Boolean).map(r=>marketChartDate(r.date)),
        latestIndexDate=unifiedTaiex.length?marketChartDate(unifiedTaiex.at(-1).date):reference,
        cutoff=Math.min(Date.now(),Math.max(reference,lastPublished,latestIndexDate,...currentSessions)),
        archivedSessions=[...new Set(unifiedTaiex.map(r=>r.date))]
@@ -2716,7 +2724,7 @@ function showHistory(){
  const uniqueDays=[...new Set([
   ...series.filter(s=>s.key!=="foreignCumulativeYi").flatMap(s=>s.rows.map(r=>r.date)),
   ...techOhlcRecords("taiexK").filter(r=>marketIsWeekday(r.date)&&marketChartDate(r.date)>=start&&marketChartDate(r.date)<=end).map(r=>r.date),
-  ...techOhlcRecords("sp500K").filter(r=>marketIsWeekday(r.date)&&marketChartDate(r.date)>=start&&marketChartDate(r.date)<=end).map(r=>r.date)
+  ...US_INDEX_KEYS.flatMap(k=>techOhlcRecords(k+"K").filter(r=>marketIsWeekday(r.date)&&marketChartDate(r.date)>=start&&marketChartDate(r.date)<=end).map(r=>r.date))
  ])].filter(marketIsWeekday).sort();
  let commonLo=Infinity,commonHi=-Infinity;
  if(chartMode==="indexed"){
@@ -2901,7 +2909,7 @@ function showHistory(){
    else if(c.oscillator==="DMI")oscLines=oscRef([20,25])+line(oscDisplay,"plusDI",ys[2],"#d94a4a",2)+line(oscDisplay,"minusDI",ys[2],"#2f9c4d",2)+line(oscDisplay,"adx",ys[2],"#0879ad",2.4);
    else if(c.oscillator==="MTM")oscLines=oscRef([0])+line(oscDisplay,"value",ys[2],"#0879ad",2.5);
    else oscLines=oscRef(oscSetting.levels)+line(oscDisplay,"value",ys[2],"#7943c2",2.5);
-   if(!oscDisplay.length)oscLines+='<text x="42" y="'+((panel[2].start+panel[2].end)/2)+'" fill="#80502c" font-size="12">'+esc(["KD","DMI"].includes(c.oscillator)&&!kdCandles.length?"需要真實完整 OHLC（加權、S&P 500 或本機黃金現貨）":"暖機不足／所選期間無資料")+'</text>';
+   if(!oscDisplay.length)oscLines+='<text x="42" y="'+((panel[2].start+panel[2].end)/2)+'" fill="#80502c" font-size="12">'+esc(["KD","DMI"].includes(c.oscillator)&&!kdCandles.length?"需要真實完整 OHLC（加權、三大美股指數或本機黃金現貨）":"暖機不足／所選期間無資料")+'</text>';
   const cross=panel.map((a,i)=>'<line data-tech-hline="'+i+'" x1="38" x2="758" y1="0" y2="0" visibility="hidden" stroke="'+["#007e9b","#bc7415","#7952bc"][i]+'" stroke-width=".7" vector-effect="non-scaling-stroke"/><circle data-tech-point="'+i+'" cx="38" cy="0" r="4" visibility="hidden" fill="#ffffff" stroke="'+["#007e9b","#bc7415","#7952bc"][i]+'"/>').join("");
   const label=(name,code,selected,opts)=>'<label>'+name+'<select data-tech-field="'+code+'" aria-label="'+name+'">'+opts+'</select></label>';
   const controls='<div class="technical-stack-selectors">'+
@@ -2954,9 +2962,10 @@ function showHistory(){
   const latestDaily=topCandles.at(-1);
    const goldSelected=[c.top,c.right,c.middle,bottomKey].some(k=>k==="goldSpot"||k==="goldSpotK");
    const goldNote=goldSelected?'<div class="technical-current-day" role="status">黃金現貨｜<a href="https://metalcharts.org/xauusd-historical-data" target="_blank" rel="noopener noreferrer">MetalCharts 來源</a>｜'+(localGoldOhlc.length?esc("本機 OHLC "+localGoldOhlc.length+" 筆 "+localGoldOhlc[0].date+" 至 "+localGoldOhlc.at(-1).date+"；未上傳"):"K 線待匯入已獲授權日線 CSV；不以收盤價偽造 OHLC")+'</div>':"";
-   const spSelected=[c.top,c.middle,c.right,bottomKey].includes("sp500K");
-   const spQuote=intradayMarketData?.markets?.sp500,spFresh=marketQuoteFreshness("sp500",spQuote);
-   const spNote=spSelected?'<div class="technical-current-day" role="status" data-live-freshness="'+esc(spFresh.status)+'">S&amp;P 500｜'+esc(marketFreshText(spFresh))+(spFresh.age===null?"":"｜延遲 "+Math.round(spFresh.age)+" 分鐘")+'｜觀測日 '+esc(spQuote?.date||"無")+'｜最後行情 '+esc(formatTaipeiMarketTime(spQuote?.latest?.lastCandleTime))+'｜來源 '+esc(spQuote?.source||"待取得")+'</div>':"";
+   const spNote=US_INDEX_KEYS.filter(k=>[c.top,c.middle,c.right,bottomKey].includes(k+"K")).map(k=>{
+    const q=intradayMarketData?.markets?.[k],f=marketQuoteFreshness(k,q);
+    return '<div class="technical-current-day" role="status" data-live-freshness="'+esc(f.status)+'">'+esc(INDEX_MARKET_CONFIG[k].label)+'｜'+esc(marketFreshText(f))+(f.age===null?"":"｜延遲 "+Math.round(f.age)+" 分鐘")+'｜觀測日 '+esc(q?.date||"無")+'｜最後行情 '+esc(formatTaipeiMarketTime(q?.latest?.lastCandleTime))+'｜來源 '+esc(q?.source||"待取得")+'</div>';
+   }).join("");
    const directNote=goldNote+spNote+'<div class="technical-current-day" role="status">'+esc(directQuoteStatus)+
       '｜資料查核 '+esc(formatTaipeiMarketTime(directQuoteCheckedAt))+
       '｜查詢間隔 60 秒（不保證供應商即時更新）'+
@@ -2967,7 +2976,7 @@ function showHistory(){
    const currentDayNote=latestDaily?.provisional?
     '<div class="technical-current-day" role="status">'+
       (latestDaily.pendingArchive?'前一交易日待核實K線｜':
-       marketSessionState(c.top==="sp500K"?"sp500":"taiex")==="closed"?
+       marketSessionState(techOhlcSource(c.top)||"taiex")==="closed"?
        '今日收盤待核實日K｜':'今日一根暫定日K｜')+esc(latestDaily.date)+
       '　最後行情時間 '+esc(formatTaipeiMarketTime(latestDaily.quoteTime))+
       '　開 '+historyFormat(latestDaily.open,2)+'　高 '+historyFormat(latestDaily.high,2)+
@@ -2976,7 +2985,7 @@ function showHistory(){
        historyFormat(latestDaily.turnoverYiTwd,2)+' 億元':'暫無可信盤中金額來源'):"")+
       '（非正式收盤；報價可能延遲）</div>':"";
    const readouts='<div class="technical-stack-readouts"><div><strong>'+esc(topLeftName+(topRightName?" ／ "+topRightName:""))+'</strong><span data-tech-readout="top">—</span><small data-tech-change="top">—</small>'+(paired?'<small data-tech-change="right">—</small>':'')+'<small data-tech-extra="top">—</small></div><div><strong>'+esc(middleLeftName+(middleRightName?" ／ "+middleRightName:""))+'</strong><span data-tech-readout="middle">—</span><small data-tech-change="middle">—</small></div><div><strong>'+esc(bottomName)+'</strong><span data-tech-readout="bottom">—</span><small data-tech-change="bottom">—</small><small data-tech-extra="bottom">—</small></div></div>';
-  const details='<div class="technical-stack-txt">加權與 S&amp;P 500 指數 K 線使用永久 OHLC 歷史檔；K 線與折線橫軸依市場真正交易日連續排列；週末、國定假日、颱風休市不留空格；紅漲與綠跌均為實心。上層可個別開關 MA5／10／20／60／120／240 與 BBands（預設關閉）。指數日K最右側會顯示交易當日暫定K；前一交易日尚未正式歸檔時，可暫留待核實K線（最多八日）及 WARN，不覆蓋正式歷史母檔。上層與中層可獨立切換全部資料，包括成交金額（億元）、當沖成交金額占比（%）或雙軸合併圖；雙軸左側為成交億元，右側為當沖占比，不使用成交股數。其他籌碼指標維持原定義。KD 與 DMI/ADX 僅適用真實 OHLC；五種指標均從完整可用歷史暖機，參數以有效觀測筆數計算（月／季頻非日數）。MTM 為當期值減 N 期前值；DMI/ADX 採 Wilder 平滑。暫定行情可參與運算，游標標示暫定。</div>';
+  const details='<div class="technical-stack-txt">加權與三大美股指數 K 線使用永久 OHLC 歷史檔；K 線與折線橫軸依市場真正交易日連續排列；週末、國定假日、颱風休市不留空格；紅漲與綠跌均為實心。上層可個別開關 MA5／10／20／60／120／240 與 BBands（預設關閉）。指數日K最右側會顯示交易當日暫定K；前一交易日尚未正式歸檔時，可暫留待核實K線（最多八日）及 WARN，不覆蓋正式歷史母檔。上層與中層可獨立切換全部資料，包括成交金額（億元）、當沖成交金額占比（%）或雙軸合併圖；雙軸左側為成交億元，右側為當沖占比，不使用成交股數。其他籌碼指標維持原定義。KD 與 DMI/ADX 僅適用真實 OHLC；五種指標均從完整可用歷史暖機，參數以有效觀測筆數計算（月／季頻非日數）。MTM 為當期值減 N 期前值；DMI/ADX 採 Wilder 平滑。暫定行情可參與運算，游標標示暫定。</div>';
   const reportMenu='<details><summary>美國｜貨幣政策報告</summary><label>FedWatch 報告日期<select data-fed-report>'+FED_REPORTS.map(([day],i)=>'<option value="'+i+'"'+(i===selectedReport?' selected':'')+'>'+esc(day)+'</option>').join("")+'</select></label> <a data-fed-link href="'+esc(FED_REPORTS[selectedReport][1])+'" target="_blank" rel="noopener">開啟報告 PDF</a></details>';
   const centerNote=[...new Set([c.top,c.middle,paired?c.right:"off"])].filter(key=>OAS_META[key]||CENTER_META[key]||Object.hasOwn(UST_SERIES,key)).map(key=>{
  if(OAS_META[key]){const rows=techObservations(raw,key);return "<small>"+esc(OAS_META[key][0]+"｜FRED "+OAS_META[key][1]+"｜"+(privateOasRows[key]?"本機匯入｜":"")+(rows.length?rows.length+" 筆 · "+rows[0].date+" 至 "+rows.at(-1).date:"尚無本機資料，請匯入公司債 CSV"))+"</small>"}
@@ -3017,15 +3026,16 @@ async function fetchIndexOhlc(){
    throw Error("OHLC 檔案結構錯誤");
   }
   const clean={};
-  for(const k of ["taiex","sp500"]){
+  for(const k of INDEX_MARKET_KEYS){
+   if(!Array.isArray(d.series[k]?.rows)||(k!=="taiex"&&d.series[k].symbol!==INDEX_MARKET_CONFIG[k].symbol)){if(["nasdaq","sox"].includes(k)){clean[k]=techOhlcCache[k]||[];continue}throw Error(k+" OHLC identity mismatch");}
    clean[k]=d.series[k].rows.filter(row=>{
     if(!row||typeof row.date!=="string"||!(/^\d{4}-\d{2}-\d{2}$/.test(row.date)))return false;
     const {open,high,low,close}=row;
     return [open,high,low,close].every(Number.isFinite)&&high>=Math.max(open,close,low)&&low<=Math.min(open,close,high);
    }).map(row=>({date:row.date,open:row.open,high:row.high,low:row.low,close:row.close,source:row.source}));
-   if(clean[k].length<240)throw Error(k+" 的有效 OHLC 少於 240 筆");
+   if(clean[k].length<240){if(["nasdaq","sox"].includes(k)){clean[k]=techOhlcCache[k]||[];continue}throw Error(k+" 的有效 OHLC 少於 240 筆");}
   }
-  indexOhlcHistory={asOf:d.cutoff,stats:Object.fromEntries(["taiex","sp500"].map(k=>[k,{count:clean[k].length,last:clean[k].at(-1)?.date}]))};
+  indexOhlcHistory={asOf:d.cutoff,stats:Object.fromEntries(INDEX_MARKET_KEYS.map(k=>[k,{count:clean[k].length,last:clean[k].at(-1)?.date}]))};
   techOhlcCache=clean;
   indexOhlcError="";
  }catch(e){indexOhlcError="K 線資料未取得："+e.message;/* retain last validated OHLC on transient fetch failure */}
@@ -3823,7 +3833,7 @@ function validIntradaySnapshot(d){
  if(d?.schemaVersion!==1||d?.audience!=="public-market-intraday"||
     !d.markets||typeof d.markets!=="object")return false;
  for(const [key,m] of Object.entries(d.markets)){
-  if(!["taiex","sp500"].includes(key)||!Array.isArray(m?.candles)||!m.candles.length||
+  if(!INDEX_MARKET_KEYS.includes(key)||!Array.isArray(m?.candles)||!m.candles.length||
      m.market!==key||m.status!=="provisional")return false;
   let last=-Infinity;
   for(const bar of m.candles){
@@ -3859,7 +3869,7 @@ async function fetchIntradayMarket(){
     // Never regress to older Github CDN or older deployed data; nor override
     // a newer browser-confirmed quote with an older archived snapshot.
     const existing=intradayMarketData?.markets||{},markets={...d.markets};
-    for(const key of ["taiex","sp500"]){
+    for(const key of INDEX_MARKET_KEYS){
      const prior=existing[key],incoming=markets[key];
      const prevTs=Date.parse(prior?.latest?.lastCandleTime||"");
      const newTs=Date.parse(incoming?.latest?.lastCandleTime||"");
@@ -3885,7 +3895,7 @@ setInterval(()=>{if(!document.hidden)fetchIntradayMarket()},90000);
 setInterval(()=>{if(!document.hidden)sync(true)},300000);
 
 // Live public chart build check. No Library records or private data are fetched here.
-const TECH_LIVE_VERSION="V19.2.10";
+const TECH_LIVE_VERSION="V19.2.11";
 const TECH_LIVE_URL="https://kevintaiwan.github.io/KevinTaiwan-jenbao-dashboard/";
 const TECH_LIVE_STATE="jb-tech-live-reload-v1";
 function newerVersion(a,b){const parse=v=>/^V\d+\.\d+\.\d+$/.test(v)?v.slice(1).split(".").map(Number):null;const x=parse(a),y=parse(b);if(!x||!y)return false;for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i]}return false}
