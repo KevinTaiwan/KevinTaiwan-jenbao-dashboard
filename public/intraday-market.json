@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-intraday",
-  "generatedAt": "2026-12-08T01:06:07+00:00",
-  "asOfTaipei": "2026-12-08T09:06:07+08:00",
+  "generatedAt": "2026-12-08T02:21:37+00:00",
+  "asOfTaipei": "2026-12-08T10:21:37+08:00",
   "refreshIntentMinutes": 5,
   "actualQuoteDelayVaries": true,
   "tradingSessions": "TAIEX 09:00-13:30 Asia/Taipei; SP500 09:30-16:00 America/New_York",
@@ -15,10 +15,10 @@
       "sourceDelayMinutes": null,
       "latest": {
         "open": 38886.28,
-        "high": 38886.28,
+        "high": 39103.92,
         "low": 38243.98,
-        "close": 38379.15,
-        "lastCandleTime": "2026-12-08T09:00:00+08:00"
+        "close": 39007.62,
+        "lastCandleTime": "2026-12-08T10:15:00+08:00"
       },
       "candles": [
         {
@@ -27,6 +27,111 @@
           "high": 38886.28,
           "low": 38243.98,
           "close": 38379.15
+        },
+        {
+          "time": "2026-12-08T09:05:00+08:00",
+          "open": 38424.56,
+          "high": 38515.92,
+          "low": 38352.28,
+          "close": 38508.35
+        },
+        {
+          "time": "2026-12-08T09:10:00+08:00",
+          "open": 38491.53,
+          "high": 38896.3,
+          "low": 38457.83,
+          "close": 38860.13
+        },
+        {
+          "time": "2026-12-08T09:15:00+08:00",
+          "open": 38838.91,
+          "high": 38857.5,
+          "low": 38665.61,
+          "close": 38819.39
+        },
+        {
+          "time": "2026-12-08T09:20:00+08:00",
+          "open": 38821.41,
+          "high": 38821.41,
+          "low": 38553.14,
+          "close": 38639.58
+        },
+        {
+          "time": "2026-12-08T09:25:00+08:00",
+          "open": 38639.58,
+          "high": 38874.32,
+          "low": 38588.75,
+          "close": 38833.94
+        },
+        {
+          "time": "2026-12-08T09:30:00+08:00",
+          "open": 38833.94,
+          "high": 38861.31,
+          "low": 38679.8,
+          "close": 38692.33
+        },
+        {
+          "time": "2026-12-08T09:35:00+08:00",
+          "open": 38692.33,
+          "high": 38984.53,
+          "low": 38615.01,
+          "close": 38984.53
+        },
+        {
+          "time": "2026-12-08T09:40:00+08:00",
+          "open": 38984.53,
+          "high": 39103.29,
+          "low": 38942.04,
+          "close": 38994.07
+        },
+        {
+          "time": "2026-12-08T09:45:00+08:00",
+          "open": 38994.07,
+          "high": 39054.29,
+          "low": 38754.17,
+          "close": 38808.71
+        },
+        {
+          "time": "2026-12-08T09:50:00+08:00",
+          "open": 38808.71,
+          "high": 38986.12,
+          "low": 38794.24,
+          "close": 38894.24
+        },
+        {
+          "time": "2026-12-08T09:55:00+08:00",
+          "open": 38894.24,
+          "high": 38948.14,
+          "low": 38843.93,
+          "close": 38893.52
+        },
+        {
+          "time": "2026-12-08T10:00:00+08:00",
+          "open": 38893.52,
+          "high": 39062.69,
+          "low": 38893.52,
+          "close": 38954.69
+        },
+        {
+          "time": "2026-12-08T10:05:00+08:00",
+          "open": 38955.01,
+          "high": 39089.01,
+          "low": 38842.22,
+          "close": 39080.28
+        },
+        {
+          "time": "2026-12-08T10:10:00+08:00",
+          "open": 39077.78,
+          "high": 39103.92,
+          "low": 38932.19,
+          "close": 38980.08
+        },
+        {
+          "time": "2026-12-08T10:15:00+08:00",
+          "open": 38979.35,
+          "high": 39055.11,
+          "low": 38955.07,
+          "close": 39007.62
         }
       ],
       "turnoverYiTwd": null,
@@ -35,7 +140,7 @@
       "projectionIsEstimate": false,
       "turnoverStatus": "unavailable_not_inferred_from_shares",
       "note": "OHLC are 5-minute provisional candles, not official closing values. Volume is monetary turnover (億元), never index share count.",
-      "quoteAgeMinutes": 6.1
+      "quoteAgeMinutes": 6.6
     },
     "sp500": {
       "market": "sp500",
