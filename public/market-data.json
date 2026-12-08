@@ -3,7 +3,7 @@
   "audience": "public-market",
   "asOf": "2026-12-08",
   "dataStatus": "partial",
-  "updatedAt": "2026-12-08T18:58:47+00:00",
+  "updatedAt": "2026-12-08T21:56:12+00:00",
   "headline": "台股最新正式收盤 2026-12-08：38,976.81 點；其他市場指標各按自身觀測日",
   "summary": "taiex 38,976.810（觀測日 2026-12-08）｜vix 23.260（觀測日 2026-12-07）｜usdtwd 32.951（觀測日 2026-12-08）｜hyOas 3.630（觀測日 2026-12-07）｜foreignNetYi -249.460（觀測日 2026-12-08）",
   "market": {
@@ -204,8 +204,8 @@
       "url": "https://metalcharts.org/xauusd-historical-data"
     },
     {
-      "label": "us10y 觀測日 2026-12-07（美國財政部 CMT，FRED 待發布）",
-      "date": "2026-12-07",
+      "label": "us10y 觀測日 2026-12-08（美國財政部 CMT，FRED 待發布）",
+      "date": "2026-12-08",
       "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json"
     }
   ],
@@ -341,7 +341,7 @@
     "marginDailyYi 實際觀測日 2026-12-08；不保證等於首頁加權指數收盤日",
     "foreignNetYi 實際觀測日 2026-12-08；不保證等於首頁加權指數收盤日",
     "marginMaintenance 實際觀測日 2026-11-26；不保證等於首頁加權指數收盤日",
-    "us10y 實際觀測日 2026-12-07；不保證等於首頁加權指數收盤日",
+    "us10y 實際觀測日 2026-12-08；不保證等於首頁加權指數收盤日",
     "singleBOas 實際觀測日 2026-12-07；不保證等於首頁加權指數收盤日",
     "sofrMinusIorb 實際觀測日 2026-12-07；不保證等於首頁加權指數收盤日",
     "t10yie 實際觀測日 2026-12-07；不保證等於首頁加權指數收盤日",

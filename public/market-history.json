@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-08T18:58:27+00:00",
+  "generatedAt": "2026-12-08T21:55:46+00:00",
   "cutoff": "2026-12-08",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -133,9 +133,9 @@
       "note": "The audit tracks the latest 240 Taiwan sessions. Cursor backfill on 2026-11-21 extended verified history to 2024-11-13. See sourceSnapshots for prior collections."
     },
     "us10yYield": {
-      "count": 1231,
+      "count": 1232,
       "first": "2022-01-03",
-      "last": "2026-12-07",
+      "last": "2026-12-08",
       "lastValue": 5.01,
       "status": "ready",
       "source": {
@@ -145,10 +145,10 @@
       "latestObservationSource": {
         "name": "US Treasury Daily Treasury Par Yield Curve CMT",
         "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "value": 5.01,
         "fredStatus": "pending",
-        "publishedAt": "2026-12-07T21:50:24.738Z"
+        "publishedAt": "2026-12-08T20:48:16.814Z"
       }
     },
     "us10y2ySpread": {
@@ -185,9 +185,9 @@
       }
     },
     "fedFundsEffective": {
-      "count": 1799,
+      "count": 1802,
       "first": "2022-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "lastValue": 3.89,
       "status": "ready",
       "source": {
@@ -58164,6 +58164,14 @@
       "fedFundsEffective": 3.89
     },
     {
+      "date": "2026-12-05",
+      "fedFundsEffective": 3.89
+    },
+    {
+      "date": "2026-12-06",
+      "fedFundsEffective": 3.89
+    },
+    {
       "date": "2026-12-07",
       "taiex": 38886.28,
       "foreignNetYi": -107.0713,
@@ -58183,7 +58191,8 @@
       "us10yYield": 5.01,
       "us10y2ySpread": 0.22,
       "vix": 23.26,
-      "hyOas": 3.63
+      "hyOas": 3.63,
+      "fedFundsEffective": 3.89
     },
     {
       "date": "2026-12-08",
@@ -58201,7 +58210,8 @@
       "dxy": 104.788,
       "usdtwd": 32.951,
       "voo": 661.765,
-      "qqq": 644.78
+      "qqq": 644.78,
+      "us10yYield": 5.01
     }
   ],
   "twseTurnoverAudit": {
