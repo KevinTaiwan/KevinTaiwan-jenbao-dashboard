@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-08T16:00:21+00:00",
+  "generatedAt": "2026-12-08T18:58:27+00:00",
   "cutoff": "2026-12-08",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -73,10 +73,10 @@
       }
     },
     "hyOas": {
-      "count": 797,
+      "count": 798,
       "first": "2023-11-21",
-      "last": "2026-12-04",
-      "lastValue": 3.55,
+      "last": "2026-12-07",
+      "lastValue": 3.63,
       "status": "ready",
       "source": {
         "name": "FRED BAMLH0A0HYM2 daily observations (ICE BofA HY OAS, percent)",
@@ -58182,7 +58182,8 @@
       "qqq": 643.9715,
       "us10yYield": 5.01,
       "us10y2ySpread": 0.22,
-      "vix": 23.26
+      "vix": 23.26,
+      "hyOas": 3.63
     },
     {
       "date": "2026-12-08",

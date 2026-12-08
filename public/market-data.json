@@ -3,9 +3,9 @@
   "audience": "public-market",
   "asOf": "2026-12-08",
   "dataStatus": "partial",
-  "updatedAt": "2026-12-08T16:00:41+00:00",
+  "updatedAt": "2026-12-08T18:58:47+00:00",
   "headline": "台股最新正式收盤 2026-12-08：38,976.81 點；其他市場指標各按自身觀測日",
-  "summary": "taiex 38,976.810（觀測日 2026-12-08）｜vix 23.260（觀測日 2026-12-07）｜usdtwd 32.951（觀測日 2026-12-08）｜hyOas 3.550（觀測日 2026-12-04）｜foreignNetYi -249.460（觀測日 2026-12-08）",
+  "summary": "taiex 38,976.810（觀測日 2026-12-08）｜vix 23.260（觀測日 2026-12-07）｜usdtwd 32.951（觀測日 2026-12-08）｜hyOas 3.630（觀測日 2026-12-07）｜foreignNetYi -249.460（觀測日 2026-12-08）",
   "market": {
     "taiex": 38976.81,
     "taiexChange": 0.2328,
@@ -25,8 +25,8 @@
     "marginMaintenance": 139.67,
     "foreignNetYi": -249.4597,
     "futuresNetContracts": -97085,
-    "hyOas": 3.55,
-    "singleBOas": 3.88,
+    "hyOas": 3.63,
+    "singleBOas": 3.99,
     "sofrMinusIorb": 1.0,
     "t10yie": 2.12,
     "t5yie": 2.11,
@@ -134,8 +134,8 @@
       "url": "https://fred.stlouisfed.org/series/VIXCLS"
     },
     {
-      "label": "hyOas 觀測日 2026-12-04",
-      "date": "2026-12-04",
+      "label": "hyOas 觀測日 2026-12-07",
+      "date": "2026-12-07",
       "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
     },
     {
@@ -154,8 +154,8 @@
       "url": "https://www.wantgoo.com/stock/margin-trading/exclude-etf/taiex"
     },
     {
-      "label": "singleBOas 觀測日 2026-12-04",
-      "date": "2026-12-04",
+      "label": "singleBOas 觀測日 2026-12-07",
+      "date": "2026-12-07",
       "url": "https://fred.stlouisfed.org/series/BAMLH0A2HYB"
     },
     {
@@ -337,12 +337,12 @@
     "dxy 實際觀測日 2026-12-08；不保證等於首頁加權指數收盤日",
     "usdtwd 實際觀測日 2026-12-08；不保證等於首頁加權指數收盤日",
     "vix 實際觀測日 2026-12-07；不保證等於首頁加權指數收盤日",
-    "hyOas 實際觀測日 2026-12-04；不保證等於首頁加權指數收盤日",
+    "hyOas 實際觀測日 2026-12-07；不保證等於首頁加權指數收盤日",
     "marginDailyYi 實際觀測日 2026-12-08；不保證等於首頁加權指數收盤日",
     "foreignNetYi 實際觀測日 2026-12-08；不保證等於首頁加權指數收盤日",
     "marginMaintenance 實際觀測日 2026-11-26；不保證等於首頁加權指數收盤日",
     "us10y 實際觀測日 2026-12-07；不保證等於首頁加權指數收盤日",
-    "singleBOas 實際觀測日 2026-12-04；不保證等於首頁加權指數收盤日",
+    "singleBOas 實際觀測日 2026-12-07；不保證等於首頁加權指數收盤日",
     "sofrMinusIorb 實際觀測日 2026-12-07；不保證等於首頁加權指數收盤日",
     "t10yie 實際觀測日 2026-12-07；不保證等於首頁加權指數收盤日",
     "t5yie 實際觀測日 2026-12-07；不保證等於首頁加權指數收盤日",
