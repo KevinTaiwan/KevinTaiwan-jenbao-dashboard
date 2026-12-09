@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-intraday",
-  "generatedAt": "2026-12-09T20:19:32+00:00",
-  "asOfTaipei": "2026-12-10T04:19:32+08:00",
+  "generatedAt": "2026-12-09T20:34:27+00:00",
+  "asOfTaipei": "2026-12-10T04:34:27+08:00",
   "refreshIntentMinutes": 5,
   "actualQuoteDelayVaries": true,
   "tradingSessions": "TAIEX 09:00-13:30 Asia/Taipei; SP500 09:30-16:00 America/New_York",
@@ -410,9 +410,9 @@
       "latest": {
         "open": 7239.3901,
         "high": 7287.5098,
-        "low": 7179.3101,
-        "close": 7212.3901,
-        "lastCandleTime": "2026-12-09T15:10:00-05:00"
+        "low": 7157.3101,
+        "close": 7174.1899,
+        "lastCandleTime": "2026-12-09T15:25:00-05:00"
       },
       "candles": [
         {
@@ -897,6 +897,27 @@
           "high": 7222.4302,
           "low": 7211.73,
           "close": 7212.3901
+        },
+        {
+          "time": "2026-12-09T15:15:00-05:00",
+          "open": 7212.4902,
+          "high": 7215.23,
+          "low": 7185.6699,
+          "close": 7187.1401
+        },
+        {
+          "time": "2026-12-09T15:20:00-05:00",
+          "open": 7186.4902,
+          "high": 7186.4902,
+          "low": 7157.3101,
+          "close": 7179.0698
+        },
+        {
+          "time": "2026-12-09T15:25:00-05:00",
+          "open": 7178.75,
+          "high": 7182.2202,
+          "low": 7168.7002,
+          "close": 7174.1899
         }
       ],
       "turnoverYiTwd": null,
