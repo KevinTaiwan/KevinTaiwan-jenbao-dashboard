@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-09T15:36:47+00:00",
+  "generatedAt": "2026-12-09T17:26:24+00:00",
   "cutoff": "2026-12-09",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -40,10 +40,10 @@
       }
     },
     "dxy": {
-      "count": 1269,
+      "count": 1270,
       "first": "2021-11-22",
-      "last": "2026-12-08",
-      "lastValue": 104.788,
+      "last": "2026-12-09",
+      "lastValue": 104.708,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance DX-Y.NYB daily market close (not ICE licensed feed)",
@@ -51,10 +51,10 @@
       }
     },
     "usdtwd": {
-      "count": 1447,
+      "count": 1448,
       "first": "2021-11-22",
-      "last": "2026-12-08",
-      "lastValue": 32.951,
+      "last": "2026-12-09",
+      "lastValue": 33.027,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance TWD=X daily indicative FX quote; Library values override on overlapping dates",
@@ -73,10 +73,10 @@
       }
     },
     "hyOas": {
-      "count": 798,
+      "count": 799,
       "first": "2023-11-21",
-      "last": "2026-12-07",
-      "lastValue": 3.63,
+      "last": "2026-12-08",
+      "lastValue": 3.6,
       "status": "ready",
       "source": {
         "name": "FRED BAMLH0A0HYM2 daily observations (ICE BofA HY OAS, percent)",
@@ -163,10 +163,10 @@
       }
     },
     "voo": {
-      "count": 1266,
+      "count": 1267,
       "first": "2021-11-22",
-      "last": "2026-12-08",
-      "lastValue": 661.765,
+      "last": "2026-12-09",
+      "lastValue": 665.0799,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance VOO daily ETF Close, USD, unadjusted; excludes distributions",
@@ -174,10 +174,10 @@
       }
     },
     "qqq": {
-      "count": 1266,
+      "count": 1267,
       "first": "2021-11-22",
-      "last": "2026-12-08",
-      "lastValue": 644.78,
+      "last": "2026-12-09",
+      "lastValue": 651.12,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance QQQ daily ETF Close, USD, unadjusted; excludes distributions",
@@ -58213,7 +58213,8 @@
       "qqq": 644.78,
       "us10yYield": 5.01,
       "us10y2ySpread": 0.18,
-      "vix": 21.83
+      "vix": 21.83,
+      "hyOas": 3.6
     },
     {
       "date": "2026-12-09",
@@ -58227,7 +58228,11 @@
       "creditBelow130Accounts": 113,
       "creditCallAmountTwd": 4648000,
       "creditDisposalAccounts": 9,
-      "creditDisposalAmountTwd": 6794407
+      "creditDisposalAmountTwd": 6794407,
+      "dxy": 104.708,
+      "usdtwd": 33.027,
+      "voo": 665.0799,
+      "qqq": 651.12
     }
   ],
   "twseTurnoverAudit": {
