@@ -1,16 +1,16 @@
 {
-  "runId": 48386648722,
-  "artifactId": 16324848880,
+  "runId": 48396598890,
+  "artifactId": 16331955658,
   "repository": "KevinTaiwan/KevinTaiwan-jenbao-dashboard",
-  "sourceHeadSha": "739a22a37e5909c4ceb3034398460151312645fd",
-  "createdAt": "2026-12-09T19:30:21.973059+00:00",
+  "sourceHeadSha": "6cc802f7d01fdeb44ca08f72304b5d571e8c3032",
+  "createdAt": "2026-12-09T20:20:58.861443+00:00",
   "artifactName": "jenbao-market-data-transfer",
   "compression": "zip",
   "sourceBlobFingerprints": {
     "market-history.json": "b4526dac28b8bd8a6e0edd97ab2b07e6685824eb",
     "market-data.json": "d61855a54710c592722638c40ead9c12983312d1",
     "market-center-history.json": "681f3d2db06777991cd65010de2999e80699097c",
-    "intraday-market.json": "14f7d6896172d4a0b0724c0263f99f04517c8570",
+    "intraday-market.json": "d3692e964f69d0426b31288127ac8c2cf1039f27",
     "index-ohlc-history.json": "b7cb182dcc2e566c30fba7cc65199ac7cc4a4724"
   }
 }
