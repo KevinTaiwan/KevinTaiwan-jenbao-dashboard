@@ -3,9 +3,9 @@
   "audience": "public-market",
   "asOf": "2026-12-08",
   "dataStatus": "partial",
-  "updatedAt": "2026-12-09T03:07:12+00:00",
+  "updatedAt": "2026-12-09T07:43:38+00:00",
   "headline": "台股最新正式收盤 2026-12-08：38,976.81 點；其他市場指標各按自身觀測日",
-  "summary": "taiex 38,976.810（觀測日 2026-12-08）｜vix 21.830（觀測日 2026-12-08）｜usdtwd 32.951（觀測日 2026-12-08）｜hyOas 3.630（觀測日 2026-12-07）｜foreignNetYi -249.460（觀測日 2026-12-08）",
+  "summary": "taiex 38,976.810（觀測日 2026-12-08）｜vix 21.830（觀測日 2026-12-08）｜usdtwd 32.951（觀測日 2026-12-08）｜hyOas 3.630（觀測日 2026-12-07）｜foreignNetYi -357.306（觀測日 2026-12-09）",
   "market": {
     "taiex": 38976.81,
     "taiexChange": 0.2328,
@@ -23,7 +23,7 @@
     "marginBalanceYi": 4290.94813,
     "marginDailyYi": 14.5426,
     "marginMaintenance": 139.67,
-    "foreignNetYi": -249.4597,
+    "foreignNetYi": -357.306,
     "futuresNetContracts": -97085,
     "hyOas": 3.63,
     "singleBOas": 3.99,
@@ -109,7 +109,12 @@
     {
       "label": "扣 ETF 融資維持率時效",
       "status": "FAIL",
-      "detail": "FAIL：觀測日 2026-11-26，落後已歸檔台股交易日 8 日；不得視為最新值"
+      "detail": "FAIL：觀測日 2026-11-26，落後已歸檔台股交易日 9 日；不得視為最新值"
+    },
+    {
+      "label": "台股正式日線待同步",
+      "status": "WARN",
+      "detail": "收盤序列已至 2026-12-09；正式日線及均線維持 2026-12-08，待來源完整K線。"
     }
   ],
   "sources": [
@@ -144,8 +149,8 @@
       "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN"
     },
     {
-      "label": "foreignNetYi 觀測日 2026-12-08",
-      "date": "2026-12-08",
+      "label": "foreignNetYi 觀測日 2026-12-09",
+      "date": "2026-12-09",
       "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U"
     },
     {
@@ -339,7 +344,7 @@
     "vix 實際觀測日 2026-12-08；不保證等於首頁加權指數收盤日",
     "hyOas 實際觀測日 2026-12-07；不保證等於首頁加權指數收盤日",
     "marginDailyYi 實際觀測日 2026-12-08；不保證等於首頁加權指數收盤日",
-    "foreignNetYi 實際觀測日 2026-12-08；不保證等於首頁加權指數收盤日",
+    "foreignNetYi 實際觀測日 2026-12-09；不保證等於首頁加權指數收盤日",
     "marginMaintenance 實際觀測日 2026-11-26；不保證等於首頁加權指數收盤日",
     "us10y 實際觀測日 2026-12-08；不保證等於首頁加權指數收盤日",
     "singleBOas 實際觀測日 2026-12-07；不保證等於首頁加權指數收盤日",
@@ -355,10 +360,10 @@
   ],
   "marginMaintenanceCoverage": {
     "targetTradingDays": 240,
-    "observedTradingDays": 232,
-    "missingTradingDays": 8,
-    "targetFirst": "2025-12-10",
-    "targetLast": "2026-12-08",
+    "observedTradingDays": 231,
+    "missingTradingDays": 9,
+    "targetFirst": "2025-12-11",
+    "targetLast": "2026-12-09",
     "status": "partial",
     "sourceUrl": "https://www.wantgoo.com/stock/margin-trading/exclude-etf/taiex"
   }
