@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-09T17:26:24+00:00",
+  "generatedAt": "2026-12-09T22:12:13+00:00",
   "cutoff": "2026-12-09",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -133,10 +133,10 @@
       "note": "The audit tracks the latest 240 Taiwan sessions. Cursor backfill on 2026-11-21 extended verified history to 2024-11-13. See sourceSnapshots for prior collections."
     },
     "us10yYield": {
-      "count": 1232,
+      "count": 1233,
       "first": "2022-01-03",
-      "last": "2026-12-08",
-      "lastValue": 5.01,
+      "last": "2026-12-09",
+      "lastValue": 4.92,
       "status": "ready",
       "source": {
         "name": "US Treasury Daily Treasury Par Yield Curve CMT",
@@ -145,17 +145,17 @@
       "latestObservationSource": {
         "name": "US Treasury Daily Treasury Par Yield Curve CMT",
         "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
-        "date": "2026-12-08",
-        "value": 5.01,
+        "date": "2026-12-09",
+        "value": 4.92,
         "fredStatus": "pending",
-        "publishedAt": "2026-12-09T13:50:55.021Z"
+        "publishedAt": "2026-12-09T20:51:43.482Z"
       }
     },
     "us10y2ySpread": {
-      "count": 1232,
+      "count": 1233,
       "first": "2022-01-03",
-      "last": "2026-12-08",
-      "lastValue": 0.18,
+      "last": "2026-12-09",
+      "lastValue": 0.14,
       "status": "ready",
       "source": {
         "name": "FRED T10Y2Y daily observations",
@@ -185,9 +185,9 @@
       }
     },
     "fedFundsEffective": {
-      "count": 1802,
+      "count": 1803,
       "first": "2022-01-01",
-      "last": "2026-12-07",
+      "last": "2026-12-08",
       "lastValue": 3.89,
       "status": "ready",
       "source": {
@@ -58214,7 +58214,8 @@
       "us10yYield": 5.01,
       "us10y2ySpread": 0.18,
       "vix": 21.83,
-      "hyOas": 3.6
+      "hyOas": 3.6,
+      "fedFundsEffective": 3.89
     },
     {
       "date": "2026-12-09",
@@ -58232,7 +58233,9 @@
       "dxy": 104.708,
       "usdtwd": 33.027,
       "voo": 665.0799,
-      "qqq": 651.12
+      "qqq": 651.12,
+      "us10yYield": 4.92,
+      "us10y2ySpread": 0.14
     }
   ],
   "twseTurnoverAudit": {
