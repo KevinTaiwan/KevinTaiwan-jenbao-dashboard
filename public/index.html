@@ -909,6 +909,66 @@ async function directCnyesTaiwanQuote(){
  return quote;
 }
 const liveSourceErrors=Object.fromEntries(INDEX_MARKET_KEYS.map(k=>[k,""]));
+const US_DAILY_SNAPSHOT="https://raw.githubusercontent.com/KevinTaiwan/KevinTaiwan-jenbao-dashboard/main/public/us-intraday-daily.json";
+const US_CASH_HOLIDAYS={
+ 2026:"01-01 01-19 02-16 04-03 05-25 06-19 07-03 09-07 11-26 12-25",
+ 2027:"01-01 01-18 02-15 03-26 05-31 06-18 07-05 09-06 11-25 12-24",
+ 2028:"01-17 02-21 04-14 05-29 06-19 07-04 09-04 11-23 12-25"
+};
+const US_EARLY_CLOSE=new Set(["2026-11-27","2026-12-24","2027-11-26","2028-07-03","2028-11-24"]);
+function usCashClose(day){
+ const holidays=US_CASH_HOLIDAYS[day.slice(0,4)],weekday=new Date(day+"T00:00:00Z").getUTCDay();
+ if(!holidays||!Number.isFinite(weekday)||weekday===0||weekday===6||holidays.split(" ").includes(day.slice(5)))return null;
+ return US_EARLY_CLOSE.has(day)?780:960;
+}
+function usCashMinute(t){
+ const clock=new Intl.DateTimeFormat("en-GB",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(t);
+ return Number(clock.slice(0,2))*60+Number(clock.slice(3));
+}
+function validatedUsDaily(source,row,label){
+ const now=Date.now(),t=Date.parse(row?.lastCandleTime),day=marketLocalDay(source),closing=usCashClose(day);
+ if(row?.symbol!==INDEX_MARKET_CONFIG[source].symbol||row.status!=="provisional"||row.date!==day||
+    !Number.isFinite(t)||t>now||localMarketDateAt(t,source)!==day||!closing||
+    usCashMinute(t)<570||usCashMinute(t)>=closing)return null;
+ const {open,high,low,close}=row;
+ if(![open,high,low,close].every(Number.isFinite)||low<=0||low>Math.min(open,close)||high<Math.max(open,close))return null;
+ return {market:source,date:day,status:"provisional",source:label,directBrowser:true,
+  latest:{open,high,low,close,lastCandleTime:row.lastCandleTime},
+  quoteAgeMinutes:Math.max(0,Math.round((now-t)/60000))};
+}
+function parseYahooUsDaily(doc,source){
+ const result=doc?.chart?.result?.[0],meta=result?.meta,quote=result?.indicators?.quote?.[0];
+ const time=meta?.regularMarketTime*1000,indexTime=result?.timestamp?.[0]*1000;
+ if(meta?.instrumentType!=="INDEX"||meta?.exchangeTimezoneName!=="America/New_York"||
+    meta?.dataGranularity!=="1d"||result?.timestamp?.length!==1||
+    !Number.isFinite(time)||!Number.isFinite(indexTime)||!Number.isFinite(meta.regularMarketPrice)||
+    !Number.isFinite(quote?.close?.[0])||Math.abs(quote.close[0]-meta.regularMarketPrice)>0.02)return null;
+ return validatedUsDaily(source,{date:localMarketDateAt(indexTime,source),symbol:meta.symbol,status:"provisional",
+  lastCandleTime:new Date(time).toISOString(),open:quote.open?.[0],high:quote.high?.[0],low:quote.low?.[0],close:quote.close[0]},
+  "Yahoo Finance "+meta.symbol+"（盤中日 OHLC）");
+}
+async function fetchUsDailySnapshot(){
+ const query="?v="+Math.floor(Date.now()/60000);
+ const results=await Promise.allSettled([US_DAILY_SNAPSHOT,"./us-intraday-daily.json"].map(async url=>{
+  const response=await fetch(url+query,{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(6500)});
+  if(!response.ok)return;
+  const doc=await response.json();
+  if(doc?.schemaVersion!==1||doc?.audience!=="public-us-intraday-daily")return;
+  for(const key of US_INDEX_KEYS){
+   const incoming=validatedUsDaily(key,doc.markets?.[key],"Yahoo Finance "+INDEX_MARKET_CONFIG[key].symbol+"（盤中日 OHLC 快照）");
+   if(incoming)mergeLiveQuote(key,incoming);
+  }
+ }));
+ return results;
+}
+function mergeLiveQuote(key,incoming){
+ intradayMarketData??={markets:{}};
+ const previous=Date.parse(intradayMarketData.markets[key]?.latest?.lastCandleTime)||0;
+ if(Date.parse(incoming.latest.lastCandleTime)<=previous)return false;
+ intradayMarketData.markets[key]=incoming;
+ showHistory();
+ return true;
+}
 async function directIndexQuote(source){
  const failures=[],candidates=[];
  const accept=q=>{if(!q)throw Error("無當日有效行情");candidates.push(q);return q.quoteAgeMinutes<=10||marketSessionState(source)!=="trading"};
@@ -917,9 +977,20 @@ async function directIndexQuote(source){
   try{const q=await directCnyesTaiwanQuote();if(accept(q))return q}catch(e){failures.push("鉅亨："+String(e.message||e).slice(0,90))}
  }
  const code=encodeURIComponent(INDEX_MARKET_CONFIG[source].symbol);
+ if(isUSIndex(source)){
+  if(marketSessionState(source)!=="trading")throw Error("現行規則盤未開放");
+  try{
+   const url="https://query1.finance.yahoo.com/v8/finance/chart/"+code+"?interval=1d&range=1d&includePrePost=false";
+   const response=await fetch(url,{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(4500)});
+   if([401,403,429].includes(response.status)){const error=Error("HTTP "+response.status);error.accessBlocked=true;throw error}
+   if(!response.ok)throw Error("HTTP "+response.status);
+   if(accept(parseYahooUsDaily(await response.json(),source)))return candidates[0];
+  }catch(e){failures.push("日 OHLC："+String(e.message||e));if(e.accessBlocked)throw e}
+ }
+
  for(const interval of (isUSIndex(source)?[1,5]:[1]))for(const host of ["query1.finance.yahoo.com","query2.finance.yahoo.com"]){
   try{
-   const result=await fetchPublicMarketUrl("https://"+host+"/v8/finance/chart/"+code+"?interval="+interval+"m&range=1d&includePrePost=false",6500,["nasdaq","sox"].includes(source));
+   const result=await fetchPublicMarketUrl("https://"+host+"/v8/finance/chart/"+code+"?interval="+interval+"m&range=1d&includePrePost=false",6500,isUSIndex(source));
    const market=parseYahooDayQuote(result.json,source,interval);
    if(!market)throw Error("未提供本交易日有效資料");
    market.source+="（"+interval+"m；"+host+"；"+result.source+"）";
@@ -979,21 +1050,14 @@ async function refreshDirectMarket(){
  liveFetching=true;
  try{
   const keys=INDEX_MARKET_KEYS;
-  const results=await Promise.allSettled(keys.map(async key=>{const incoming=await directIndexQuote(key);if(!intradayMarketData||typeof intradayMarketData.markets!=="object")intradayMarketData={markets:{}};const prior=intradayMarketData.markets[key];if(!prior||!Number.isFinite(Date.parse(prior.latest?.lastCandleTime))||Date.parse(incoming.latest.lastCandleTime)>=Date.parse(prior.latest.lastCandleTime)){intradayMarketData.markets[key]=incoming;showHistory()}return incoming}));
-  if(!intradayMarketData||typeof intradayMarketData.markets!=="object")intradayMarketData={markets:{}};
-  let got=0,summary=[];
-  for(let i=0;i<keys.length;i++){
-   const entry=results[i];if(entry.status!=="fulfilled"){
-    summary.push(marketQuoteStateLabel(keys[i],intradayMarketData.markets[keys[i]]));
-    continue;
-   }
-   const incoming=entry.value,previous=intradayMarketData.markets[keys[i]];
-   const ti=Date.parse(incoming.latest.lastCandleTime),tp=Date.parse(previous?.latest?.lastCandleTime||"");
-   if(!previous||!Number.isFinite(tp)||ti>=tp){
-    intradayMarketData.markets[keys[i]]=incoming;got++;
-   }
-   summary.push(marketQuoteStateLabel(keys[i],intradayMarketData.markets[keys[i]]));
-  }
+  const snapshot=fetchUsDailySnapshot();
+  const results=await Promise.allSettled(keys.map(async key=>{
+   const incoming=await directIndexQuote(key);
+   mergeLiveQuote(key,incoming);
+  }));
+  await snapshot;
+  const got=results.some(entry=>entry.status==="fulfilled");
+  const summary=keys.map(key=>marketQuoteStateLabel(key,intradayMarketData?.markets?.[key]));
   directQuoteCheckedAt=new Date().toISOString();
   directQuoteStatus="市場狀態："+summary.join("｜")+(got?"":"（使用最近可核對快照）");
   if(Date.now()-lastTwseCheckAt>OFFICIAL_TWSE_CHECK_MS){
@@ -1011,6 +1075,10 @@ async function refreshDirectMarket(){
 
 // Separate trading-session status from the wall-clock age of a last trade.
 function marketSessionState(key,instant=Date.now()){
+ if(isUSIndex(key)){
+  const day=localMarketDateAt(instant,key),closing=usCashClose(day),minute=usCashMinute(instant);
+  return closing===null?"weekend":minute<570?"preopen":minute>=closing?"closed":"trading";
+ }
  const zone=INDEX_MARKET_CONFIG[key]?.zone||"Asia/Taipei";
  const parts=new Intl.DateTimeFormat("en-US",{timeZone:zone,
   weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23",hour12:false})
@@ -2964,7 +3032,7 @@ function showHistory(){
    const goldNote=goldSelected?'<div class="technical-current-day" role="status">黃金現貨｜<a href="https://metalcharts.org/xauusd-historical-data" target="_blank" rel="noopener noreferrer">MetalCharts 來源</a>｜'+(localGoldOhlc.length?esc("本機 OHLC "+localGoldOhlc.length+" 筆 "+localGoldOhlc[0].date+" 至 "+localGoldOhlc.at(-1).date+"；未上傳"):"K 線待匯入已獲授權日線 CSV；不以收盤價偽造 OHLC")+'</div>':"";
    const spNote=US_INDEX_KEYS.filter(k=>[c.top,c.middle,c.right,bottomKey].includes(k+"K")).map(k=>{
     const q=intradayMarketData?.markets?.[k],f=marketQuoteFreshness(k,q);
-    return '<div class="technical-current-day" role="status" data-live-freshness="'+esc(f.status)+'">'+esc(INDEX_MARKET_CONFIG[k].label)+'｜'+esc(marketFreshText(f))+(f.age===null?"":"｜延遲 "+Math.round(f.age)+" 分鐘")+'｜觀測日 '+esc(q?.date||"無")+'｜最後行情 '+esc(formatTaipeiMarketTime(q?.latest?.lastCandleTime))+'｜來源 '+esc(q?.source||"待取得")+'</div>';
+    return '<div class="technical-current-day" role="status" data-us-intraday="'+k+'" data-live-freshness="'+esc(f.status)+'">'+esc(INDEX_MARKET_CONFIG[k].label)+'｜'+esc(marketFreshText(f))+(f.age===null?"":"｜延遲 "+Math.round(f.age)+" 分鐘")+'｜觀測日 '+esc(q?.date||"無")+'｜最後行情 '+esc(formatTaipeiMarketTime(q?.latest?.lastCandleTime))+'｜來源 '+esc(q?.source||"待取得")+'</div>';
    }).join("");
    const directNote=goldNote+spNote+'<div class="technical-current-day" role="status">'+esc(directQuoteStatus)+
       '｜資料查核 '+esc(formatTaipeiMarketTime(directQuoteCheckedAt))+

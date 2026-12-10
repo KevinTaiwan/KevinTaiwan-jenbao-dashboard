@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/collect_intraday_market.py'
+      - 'scripts/collect_us_intraday_daily.py'
       - 'scripts/validate_intraday_market.py'
       - '.github/workflows/intraday-five-minute.yml'
   workflow_dispatch:
@@ -23,6 +24,20 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test completed five-minute candle filter (offline)
         run: python3 -m unittest discover -s scripts/tests -p 'test_intraday_candle_completeness.py'
+      - name: Collect and publish independent US cash daily OHLC
+        run: |
+          python3 -u scripts/collect_us_intraday_daily.py
+          if test -f public/us-intraday-daily.json; then
+            python3 scripts/collect_us_intraday_daily.py --validate
+            git add public/us-intraday-daily.json
+            if ! git diff --cached --quiet; then
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git commit -m 'Refresh independent US cash daily OHLC snapshot'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
       - name: Verify market-only five-minute intraday data
         env:
           JENBAO_VERIFIED_TWD_TURNOVER_URL: ${{ vars.JENBAO_VERIFIED_TWD_TURNOVER_URL }}

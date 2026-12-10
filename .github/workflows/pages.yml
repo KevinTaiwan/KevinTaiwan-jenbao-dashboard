@@ -219,6 +219,7 @@ jobs:
           python3 scripts/validate_market_history.py public/market-history.json
           if test -f public/index-ohlc-history.json; then python3 scripts/validate_index_ohlc.py public/index-ohlc-history.json; fi
           if test -f public/intraday-market.json; then python3 scripts/validate_intraday_market.py public/intraday-market.json; fi
+          if test -f public/us-intraday-daily.json; then python3 scripts/collect_us_intraday_daily.py --validate; fi
           python3 - <<'PY'
           from pathlib import Path
           import json
@@ -226,7 +227,7 @@ jobs:
           from datetime import date
           allowed={'market-center-history.json','index.html','market-data.json','market-history.json','index-ohlc-history.json','intraday-market.json','fedwatch-history.json','public-news-events.json','.nojekyll'}
           files={p.name for p in Path('public').rglob('*') if p.is_file()}
-          allowed.add('margin-maintenance-candidate.json')
+          allowed.update({'margin-maintenance-candidate.json','us-intraday-daily.json'})
           if files-allowed:raise SystemExit('Unsafe unexpected public files: '+repr(files-allowed))
           # Strict public-only contract for the separate, uncertified margin overlay.
           candidate=Path('public/margin-maintenance-candidate.json')
