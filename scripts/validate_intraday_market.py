@@ -11,7 +11,7 @@ p=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else "public/intraday-market.json"
 d=json.loads(p.read_text(encoding="utf-8"))
 assert d["audience"]=="public-market-intraday" and d["schemaVersion"]==1
 assert set(d)<= {"schemaVersion","audience","generatedAt","asOfTaipei","refreshIntentMinutes","actualQuoteDelayVaries","tradingSessions","markets","updatedMarkets","safetyNotes"}
-assert set(d["markets"]) <= {"taiex","sp500"}
+assert set(d["markets"]) <= {"taiex","sp500","nasdaq","sox"}
 for key,m in d["markets"].items():
     assert m["market"]==key
     assert m["status"]=="provisional"
@@ -38,4 +38,11 @@ for key,m in d["markets"].items():
     else:
         assert m.get("projectedTurnoverYiTwd") is None
     assert m["latest"]["close"]==candles[-1]["close"]
+    if key in {"nasdaq","sox"}:
+        assert m["latest"]=={
+            "open":candles[0]["open"], "high":max(b["high"] for b in candles),
+            "low":min(b["low"] for b in candles), "close":candles[-1]["close"],
+            "lastCandleTime":candles[-1]["time"],
+        }
+        assert all("turnoverYiTwd" not in b for b in candles)
 print("PASS: intraday market-only five-minute provisional OHLC", {k:len(v["candles"]) for k,v in d["markets"].items()})

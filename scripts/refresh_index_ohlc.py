@@ -281,7 +281,7 @@ def fetch_yahoo(symbol,key,source):
                 except (ValueError,IndexError,TypeError,KeyError):
                     continue
             best_count=max(best_count,count)
-            if count>=2:
+            if count>=2 or (count==1 and key in US_KEYS and not recent_us_gaps(key)):
                 FETCHED[source]=best_count
                 gaps=recent_us_gaps(key) if key in US_KEYS else []
                 print("YAHOO",symbol,count,"valid",host,request_query,

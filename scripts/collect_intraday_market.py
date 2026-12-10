@@ -3,12 +3,13 @@
 
 Taiwan: Yahoo ^TWII five-minute *price* candles (may be delayed); optional
 An optional verified TWD-turnover provider with explicit currency and monetary bars;\nwithout it turnover and projection remain null.
-US: Yahoo ^GSPC five-minute price candles; index volume is NEVER labeled
+US: Yahoo S&P 500, Nasdaq Composite and PHLX Semiconductor price candles; index volume is never labeled
 market turnover value. No fabricated monetary turnover or projections.
 
 The file is a PROVISIONAL intraday layer, not the daily official archive.
 """
 import datetime as dt
+from concurrent.futures import ThreadPoolExecutor
 import json
 import math
 import os
@@ -17,6 +18,7 @@ import sys
 import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
+from refresh_sp500_close_gap import session as nyse_session
 
 PATH=pathlib.Path("public/intraday-market.json")
 TPE=ZoneInfo("Asia/Taipei")
@@ -26,7 +28,18 @@ UA={"User-Agent":"Mozilla/5.0 (compatible; JenbaoMarket/1.0)","Accept":"applicat
 MARKETS={
  "taiex":{"tz":TPE,"open":dt.time(9,0),"close":dt.time(13,30),"symbol":"^TWII"},
  "sp500":{"tz":NY,"open":dt.time(9,30),"close":dt.time(16,0),"symbol":"^GSPC"},
+ "nasdaq":{"tz":NY,"open":dt.time(9,30),"close":dt.time(16,0),"symbol":"^IXIC"},
+ "sox":{"tz":NY,"open":dt.time(9,30),"close":dt.time(16,0),"symbol":"^SOX"},
 }
+
+def market_on_date(m,day):
+    if m["tz"]!=NY:
+        return m if day.weekday()<5 else None
+    try:
+        close=nyse_session(day)
+    except ValueError:
+        return None
+    return {**m,"close":dt.time(close)} if close is not None else None
 
 def read_json(url,headers=None):
     req=urllib.request.Request(url,headers={**UA,**(headers or {})})
@@ -83,7 +96,11 @@ def yahoo(m,local,host="query1.finance.yahoo.com",interval="5m"):
     root=read_json(url)["chart"]
     if root.get("error"):raise ValueError("Yahoo chart error "+str(root["error"]))
     result=root["result"][0]
-    if result.get("meta",{}).get("symbol")!=m["symbol"]:raise ValueError("Yahoo index identity mismatch")
+    meta=result.get("meta",{})
+    if meta.get("symbol")!=m["symbol"]:
+        raise ValueError("Yahoo index identity mismatch")
+    if m["tz"]==NY and (meta.get("instrumentType"),meta.get("exchangeTimezoneName"))!=("INDEX","America/New_York"):
+        raise ValueError("Yahoo US cash index metadata mismatch")
     stamps=result.get("timestamp") or []
     q=(result.get("indicators",{}).get("quote") or [{}])[0]
     raw=[]
@@ -96,7 +113,7 @@ def yahoo(m,local,host="query1.finance.yahoo.com",interval="5m"):
         raw.append(candle)
     # Index 'volume' has no trustworthy TWD turnover monetary unit: exclude.
     rows=aggregate_complete_minutes(raw,m,local) if interval=="1m" else raw
-    return normalize(rows,local.date().isoformat(),m["tz"],m["open"],m["close"]),int(result.get("meta",{}).get("exchangeDataDelayedBy") or 0)
+    return normalize(rows,local.date().isoformat(),m["tz"],m["open"],m["close"]),int(meta.get("exchangeDataDelayedBy") or 0)
 
 def aggregate_complete_minutes(raw,m,local):
     """Aggregate five actual minute bars; do not interpolate missing minutes."""
@@ -139,8 +156,10 @@ def cnyes_taiex(m,local):
 
 def completed_session_rows(rows,now,m,local):
     """Do not use a partial bar, stale date or incomplete opening OHLC."""
+    boundary=dt.datetime.combine(local.date(),m["close"],tzinfo=m["tz"])
+    latest_end=min(boundary,now) if m["tz"]==NY else now
     result=[b for b in rows if dt.datetime.fromisoformat(b["time"]).astimezone(UTC)
-            +dt.timedelta(minutes=5)<=now]
+            +dt.timedelta(minutes=5)<=latest_end]
     if not result:return []
     first=dt.datetime.fromisoformat(result[0]["time"]).astimezone(m["tz"])
     last=dt.datetime.fromisoformat(result[-1]["time"]).astimezone(UTC)
@@ -155,7 +174,7 @@ def select_price_source(name,m,local,now):
     sources=[("Yahoo query1",lambda:yahoo(m,local,"query1.finance.yahoo.com")),
              ("Yahoo query2",lambda:yahoo(m,local,"query2.finance.yahoo.com"))]
     if name=="taiex":sources.append(("Cnyes",lambda:cnyes_taiex(m,local)))
-    if name=="sp500":
+    if m["tz"]==NY:
         sources.extend([("Yahoo query1 1m to 5m",lambda:yahoo(m,local,"query1.finance.yahoo.com","1m")),
                         ("Yahoo query2 1m to 5m",lambda:yahoo(m,local,"query2.finance.yahoo.com","1m"))])
     best=([],None,None)
@@ -261,10 +280,15 @@ def main():
         except ValueError:pass
     latest=existing.get("markets",{}) if isinstance(existing.get("markets"),dict) else {}
     fresh,updated=sanitize_saved_candles(latest,now)
-    for name,m in MARKETS.items():
-        active,local=session(m,now)
-        if not active:continue
-        rows,delay,mode=select_price_source(name,m,local,now)
+    def collect(item):
+        name,default=item
+        local=now.astimezone(default["tz"])
+        m=market_on_date(default,local.date())
+        return (name,m,local,select_price_source(name,m,local,now)) if m and session(m,now)[0] else None
+    with ThreadPoolExecutor(max_workers=len(MARKETS)) as pool:
+        collected=list(pool.map(collect,MARKETS.items()))
+    for result in filter(None,collected):
+        name,m,local,(rows,delay,mode)=result
         if name=="taiex":
             try:
                 fr,fmode=verified_turnover(local,m)
@@ -303,7 +327,7 @@ def main():
     payload={"schemaVersion":1,"audience":"public-market-intraday",
         "generatedAt":now.isoformat(timespec="seconds"),"asOfTaipei":now.astimezone(TPE).isoformat(timespec="seconds"),
         "refreshIntentMinutes":5,"actualQuoteDelayVaries":True,
-        "tradingSessions":"TAIEX 09:00-13:30 Asia/Taipei; SP500 09:30-16:00 America/New_York",
+        "tradingSessions":"TAIEX 09:00-13:30 Asia/Taipei; S&P 500, Nasdaq Composite and SOX use the New York cash session calendar",
         "markets":fresh,"updatedMarkets":updated,
         "safetyNotes":["Quote prices can be delayed; GitHub schedule and GitHub Pages deployment have additional latency.",
                        "Market turnover is 成交金額 (億元), never shares. Missing verified source => null.",
@@ -322,8 +346,11 @@ def main():
 
 def freshness_status(name,market,now):
     """Regular weekday session expectation, not independent holiday verification."""
-    m=MARKETS[name]
-    local=now.astimezone(m["tz"])
+    default=MARKETS[name]
+    local=now.astimezone(default["tz"])
+    m=market_on_date(default,local.date())
+    if not m:
+        return "NOT_EXPECTED",None
     opening=dt.datetime.combine(local.date(),m["open"],tzinfo=m["tz"])
     closing=dt.datetime.combine(local.date(),m["close"],tzinfo=m["tz"])
     if local.weekday()>=5 or not opening<=local<=closing+dt.timedelta(minutes=12):
