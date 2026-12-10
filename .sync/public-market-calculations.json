@@ -98,8 +98,8 @@
       "sha256": "5cc304c33913087c479e3b69735a32da6471cc4532aa0e4f302776602cdedca4"
     },
     "market-history.json": {
-      "gitBlobSha": "42b21b28fcedd2051f182ef08bb1da0b913266e1",
-      "sha256": "d6ba0335101bc53c486bb61db93c3ca88527417f2a059803c01ec85fe7114a4c"
+      "gitBlobSha": "ddd331b343f8e807d7fa15261b24c61947afff2d",
+      "sha256": "c62917cab8de63f2001b7f15975e7f47cc22747c157a2cca86ec6fdf65ce82aa"
     }
   },
   "method": {
