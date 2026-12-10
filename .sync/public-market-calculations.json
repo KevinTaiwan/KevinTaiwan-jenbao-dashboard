@@ -94,12 +94,12 @@
       "sha256": "e01401f8404a055bf746531b4bb0e24eb75d16d9f726c72f730fc2eebebfe8b0"
     },
     "market-center-history.json": {
-      "gitBlobSha": "0166e26ede0db3a5a6ff4e06a5dedf025b5a3852",
-      "sha256": "536bd05f48f74a8e501443e77e4efe9cfab4a1f1eb5bbf2edcd80c2c52dd0859"
+      "gitBlobSha": "dba887fe36cc071ebf912c51bf96dfdb0bdc6a09",
+      "sha256": "633b583b7417ff178d867435a5dfc8d81f4d805d81d1e85f114c3ed93c0b7cac"
     },
     "market-history.json": {
-      "gitBlobSha": "d7a3596ac7a1323d09637b8c28e8c013160d5188",
-      "sha256": "795b04f44f7fd8d91cc4aa2187b253ffff07a9489a4a7707c18a6771653e8a63"
+      "gitBlobSha": "32ebb1b90552db526b40a10f23d21b09d05f8c58",
+      "sha256": "6558bada09c5f95f6ea8c39b63d2ce501b8918b3e7392a3822710c8ef43541c5"
     }
   },
   "method": {
@@ -126,16 +126,16 @@
       "unit": "percentage_points"
     },
     "move": {
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-08",
-      "baselineMean": 96.07337491,
-      "baselineStart": "2026-11-09",
-      "latest": 91.1258011,
-      "latestMinusPrior20Mean": -4.94757381,
-      "latestOverPrior20Mean": 0.94850213,
-      "previousDate": "2026-12-08",
-      "previousValue": 95.9152985,
+      "baselineEnd": "2026-12-09",
+      "baselineMean": 96.33066482,
+      "baselineStart": "2026-11-10",
+      "latest": 83.6957016,
+      "latestMinusPrior20Mean": -12.63496321,
+      "latestOverPrior20Mean": 0.86883758,
+      "previousDate": "2026-12-09",
+      "previousValue": 91.1258011,
       "status": "computed_from_archive",
       "unit": "index_points"
     },
