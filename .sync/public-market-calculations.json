@@ -94,12 +94,12 @@
       "sha256": "e01401f8404a055bf746531b4bb0e24eb75d16d9f726c72f730fc2eebebfe8b0"
     },
     "market-center-history.json": {
-      "gitBlobSha": "dba887fe36cc071ebf912c51bf96dfdb0bdc6a09",
-      "sha256": "633b583b7417ff178d867435a5dfc8d81f4d805d81d1e85f114c3ed93c0b7cac"
+      "gitBlobSha": "8ead4b2ecc2e9ed3669b4ab6e888ad09e21bf9e7",
+      "sha256": "e1cba11ba353780566c06138f2aac86b44852d0f33a72d047823455699eaa945"
     },
     "market-history.json": {
-      "gitBlobSha": "32ebb1b90552db526b40a10f23d21b09d05f8c58",
-      "sha256": "6558bada09c5f95f6ea8c39b63d2ce501b8918b3e7392a3822710c8ef43541c5"
+      "gitBlobSha": "e40c8097db6690b087e3a6ee8a3fce23af91565c",
+      "sha256": "64e400f233b39448b83b5e9b2d823d66076fb259b593bb352152ece4539bcbb5"
     }
   },
   "method": {
@@ -112,16 +112,16 @@
   "methodVersion": "V13.2",
   "ratios": {
     "hyOas": {
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-07",
-      "baselineMean": 3.5185,
-      "baselineStart": "2026-11-10",
-      "latest": 3.6,
-      "latestMinusPrior20Mean": 0.0815,
-      "latestOverPrior20Mean": 1.02316328,
-      "previousDate": "2026-12-07",
-      "previousValue": 3.63,
+      "baselineEnd": "2026-12-08",
+      "baselineMean": 3.5335,
+      "baselineStart": "2026-11-11",
+      "latest": 3.65,
+      "latestMinusPrior20Mean": 0.1165,
+      "latestOverPrior20Mean": 1.03297014,
+      "previousDate": "2026-12-08",
+      "previousValue": 3.6,
       "status": "computed_from_archive",
       "unit": "percentage_points"
     },
@@ -140,16 +140,16 @@
       "unit": "index_points"
     },
     "singleBOas": {
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-07",
-      "baselineMean": 3.8105,
-      "baselineStart": "2026-11-10",
-      "latest": 3.97,
-      "latestMinusPrior20Mean": 0.1595,
-      "latestOverPrior20Mean": 1.04185802,
-      "previousDate": "2026-12-07",
-      "previousValue": 3.99,
+      "baselineEnd": "2026-12-08",
+      "baselineMean": 3.8355,
+      "baselineStart": "2026-11-11",
+      "latest": 4.04,
+      "latestMinusPrior20Mean": 0.2045,
+      "latestOverPrior20Mean": 1.05331769,
+      "previousDate": "2026-12-08",
+      "previousValue": 3.97,
       "status": "computed_from_archive",
       "unit": "percentage_points"
     },
