@@ -1741,7 +1741,7 @@ function toggleTechnicalControls(){
  techControlsHidden=!techControlsHidden;refreshTechnicalFullscreenChrome();
 }
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape"&&techFullscreen&&!document.fullscreenElement&&!event.defaultPrevented)leaveTechnicalFullscreen();
+ if(event.key==="Escape"&&techFullscreen&&!document.fullscreenElement&&!event.defaultPrevented&&!techSelectEditing())leaveTechnicalFullscreen();
 });
 
 function updateTechnicalSetting(field,value){
@@ -1872,24 +1872,29 @@ function techMaDeductionRows(rows, overlays) {
  });
 }
 function techMaDeductionMarkup(rows, overlays, scale, panel, visibleDates) {
+ const dates=[...visibleDates].sort(),first=dates[0],last=dates.at(-1);
+ if(!first||!last)return "";
  const points=techMaDeductionRows(rows,overlays)
-  .filter(p=>scale.positions.has(p.date)&&visibleDates.has(p.date))
-  .map(p=>({...p,x:scale.x(p.date)})).filter(p=>Number.isFinite(p.x)).sort((a,b)=>a.x-b.x);
+  .map(p=>{const on=scale.positions.has(p.date)&&visibleDates.has(p.date);
+   const side=on?"":p.date<first?"left":p.date>last?"right":"gap";
+   const x=on?scale.x(p.date):side==="left"?38:side==="right"?758:NaN;
+   return {...p,x,side};
+  }).filter(p=>Number.isFinite(p.x)).sort((a,b)=>a.x-b.x||a.n-b.n);
  if(!points.length)return "";
  const lanes=[];
  return '<g data-tech-ma-deductions="1" aria-label="下一筆均線扣抵點">'+points.map(p=>{
-  const width=p.n>=100?26:20, half=width/2;
+  const width=(p.n>=100?26:20)+(p.side?11:0), half=width/2;
   const cx=Math.max(38+half,Math.min(758-half,p.x));
   let lane=lanes.findIndex(end=>cx-half>end+3);
   if(lane<0)lane=lanes.length;
   lanes[lane]=cx+half;
   const cy=panel.end-9-lane*14;
   if(cy-6<panel.start)return '';
-  const title='MA'+p.n+' 下一筆扣抵｜'+p.date+'｜扣抵值 '+historyFormat(p.value,2)+(p.cutoffProvisional?'（暫定）':'')+'｜基準 '+p.asOf+(p.provisional?'（暫定）':'')+'｜下一筆高於扣抵值則均線上升，低於則下降，相同則持平';
-  return '<g data-tech-ma-deduction="'+p.n+'" data-deduction-date="'+esc(p.date)+'" data-deduction-as-of="'+esc(p.asOf)+'" data-deduction-value="'+p.value+'" data-deduction-provisional="'+p.provisional+'" tabindex="0" role="img" aria-label="'+esc(title)+'">'+
-   '<title>'+esc(title)+'</title><line x1="'+p.x+'" x2="'+cx+'" y1="'+panel.end+'" y2="'+(cy+6)+'" stroke="'+p.color+'" stroke-width=".8"/>'+
+  const title='MA'+p.n+' 下一筆扣抵｜'+p.date+(p.side?'（目前顯示區間外）':'')+'｜扣抵值 '+historyFormat(p.value,2)+(p.cutoffProvisional?'（暫定）':'')+'｜基準 '+p.asOf+(p.provisional?'（暫定）':'')+'｜下一筆高於扣抵值則均線上升，低於則下降，相同則持平';
+  return '<g data-tech-ma-deduction="'+p.n+'" data-deduction-date="'+esc(p.date)+'" data-deduction-as-of="'+esc(p.asOf)+'" data-deduction-value="'+p.value+'" data-deduction-outside="'+(p.side||"no")+'" data-deduction-provisional="'+p.provisional+'" tabindex="0" role="img" aria-label="'+esc(title)+'">'+
+   '<title>'+esc(title)+'</title>'+(p.side?'':'<line x1="'+p.x+'" x2="'+cx+'" y1="'+panel.end+'" y2="'+(cy+6)+'" stroke="'+p.color+'" stroke-width=".8"/>')+
    '<rect x="'+(cx-half)+'" y="'+(cy-6)+'" width="'+width+'" height="12" rx="3" fill="#fff" stroke="'+p.color+'" stroke-width="1.1"/>'+
-   '<text x="'+cx+'" y="'+(cy+3)+'" text-anchor="middle" font-size="9" font-weight="700" fill="'+p.color+'" pointer-events="none">'+p.n+'</text></g>';
+   '<text x="'+cx+'" y="'+(cy+3)+'" text-anchor="middle" font-size="9" font-weight="700" fill="'+p.color+'" pointer-events="none">'+(p.side==="left"?"←":"")+p.n+(p.side==="right"?"→":"")+'</text></g>';
  }).join('')+'</g>';
 }
 
@@ -2736,8 +2741,12 @@ function drawMarketObservationDates(){
    }).join("｜");
  }
 }
+let techSelectRedrawPending=false;
+function techSelectEditing(){return Boolean(document.activeElement?.matches?.("#marketCrossCharts select"))}
 function showHistory(){
+ if(techSelectEditing()){techSelectRedrawPending=true;return}
  if(techNewsDeferRedraw()||techDrawDrag)return;
+ techSelectRedrawPending=false;
  drawMarketObservationDates();
  updateTechnicalFreshness();
  const host=$("marketCrossCharts"),note=$("historynote");
@@ -3071,7 +3080,7 @@ function showHistory(){
    {left:{key:bottomKey+"|"+c.oscillator+"|"+oscParams.join(","),y:ys[2],available:osc.length>0},right:null}
   ];
   const drawDays=[...new Set([...fullTop,...fullRight,...fullMiddle,...fullOsc].map(r=>r.date).concat(sessionScale.days))].sort();
-  return {sessionScale,drawAxes,drawDays,topCandles,rightByDate,rightY,paired,indexed,leftScale,rightScale,markup:'<div class="cross-row technical-stack-row technical-stack-inline-controls '+(compact?"technical-stack-compact":"technical-stack-standard")+(techFullscreen?" technical-stack-fullscreen":"")+(techFullscreen&&techControlsHidden?" technical-stack-controls-hidden":"")+'" data-cross-row="technicalStack"><div class="technical-stack-head technical-stack-head-with-ma"><div class="technical-stack-heading"><strong>三層技術分析圖｜上・中・下</strong><span class="technical-ui-revision">介面 V19.2.10</span><span class="technical-theme-version">白底專業看盤 · 市場分類選單 v2026.11.23</span><div class="technical-stack-instructions">上、中層可選不同市場指標，共用日期游標</div></div>'+overlayButtons+'<div class="technical-stack-top-actions"><button type="button" class="technical-stack-news-btn" data-oas-import title="匯入獲授權的 V15-IG-OAS-001_raw_history.csv；僅本機記憶體、不上傳">'+(Object.keys(privateOasRows).length?"公司債 "+Object.keys(privateOasRows).length+"/9":"匯入公司債 CSV")+'</button><button type="button" class="technical-stack-news-btn" data-gold-import title="僅匯入有權使用的 XAU/USD 日線 OHLC CSV，本機記憶體、不上傳">'+(localGoldOhlc.length?"黃金 OHLC "+localGoldOhlc.length:"匯入黃金 OHLC")+'</button><button type="button" class="technical-stack-news-btn" data-tech-news-toggle aria-pressed="'+techNewsEnabled+'" title="黃金圓點：移入看頭條，點擊看新聞摘要與來源；公開事件選錄，非完整即時新聞">'+(techNewsEnabled?"圓點 ✓":"圓點關閉")+(techNewsEnabled?" "+news.groups.size:"")+'</button><button type="button" class="technical-stack-news-btn tech-news-open-btn" data-tech-news-open aria-expanded="'+techNewsListOpen+'">查看新聞（'+allNews.length+'）</button><span class="tech-public-news-status" title="僅載入獨立核准的公開新聞，不直接讀取私人媒體資料。">'+esc(techNewsFeedLabel())+'</span>'+chartSortControls("technicalStack","三層技術分析圖")+'<div class="technical-stack-fullscreen-windows" role="group" aria-label="全螢幕圖表時間範圍"><span class="technical-stack-group-label">期間</span>'+Object.keys(chartWindows).map(n=>'<button type="button" data-tech-window="'+n+'" class="'+(!rangeCustom&&chartDays===n?"active":"")+'" aria-pressed="'+(!rangeCustom&&chartDays===n)+'">'+chartWindows[n]+'</button>').join("")+'</div><button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1" aria-pressed="'+(!techControlsHidden)+'">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch" role="group" aria-label="三層技術圖顯示模式"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'" aria-pressed="'+compact+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'" aria-pressed="'+(!compact)+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1" aria-pressed="'+techFullscreen+'">'+(techFullscreen?"⤢ 退出全螢幕":"⛶ 全螢幕（保留分頁）") +'</button>'+'</div></div>'+directNote+currentDayNote+'<div class="technical-stack-body"><div class="technical-stack-plot tech-osc-plot">'+svg+'<div class="tech-news-tooltip" data-tech-news-tooltip role="tooltip" hidden></div><div class="tech-news-readout" data-tech-news-readout hidden></div><div class="tech-news-list" data-tech-news-list'+(techNewsListOpen?"":" hidden")+' >'+techNewsListMarkup(allNews,news)+'</div>'+techOscControls(c.oscillator,oscSetting,100*((panel[1].end+panel[2].start)/2)/svgBottom)+'</div><aside class="technical-stack-sidebar" aria-label="三層圖資料選擇">'+controls+'</aside></div>'+rangeNavigator(navDays,start,end)+readouts+'<details class="technical-stack-source-details"><summary>資料來源與指標說明</summary>'+(oscLegend?'<small class="tech-osc-legend">'+esc(oscLegend)+'</small>':"")+compareNote+reportMenu+centerNote+'</details>'+details+'</div>',top,middle,osc,bb,ma,c,bottomKey,oscParams,ys,panel,changes,news};
+  return {sessionScale,drawAxes,drawDays,topCandles,rightByDate,rightY,paired,indexed,leftScale,rightScale,markup:'<div class="cross-row technical-stack-row technical-stack-inline-controls '+(compact?"technical-stack-compact":"technical-stack-standard")+(techFullscreen?" technical-stack-fullscreen":"")+(techFullscreen&&techControlsHidden?" technical-stack-controls-hidden":"")+'" data-cross-row="technicalStack"><div class="technical-stack-head technical-stack-head-with-ma"><div class="technical-stack-heading"><strong>三層技術分析圖｜上・中・下</strong><span class="technical-ui-revision">介面 V19.2.12</span><span class="technical-theme-version">白底專業看盤 · 市場分類選單 v2026.11.23</span><div class="technical-stack-instructions">上、中層可選不同市場指標，共用日期游標</div></div>'+overlayButtons+'<div class="technical-stack-top-actions"><button type="button" class="technical-stack-news-btn" data-oas-import title="匯入獲授權的 V15-IG-OAS-001_raw_history.csv；僅本機記憶體、不上傳">'+(Object.keys(privateOasRows).length?"公司債 "+Object.keys(privateOasRows).length+"/9":"匯入公司債 CSV")+'</button><button type="button" class="technical-stack-news-btn" data-gold-import title="僅匯入有權使用的 XAU/USD 日線 OHLC CSV，本機記憶體、不上傳">'+(localGoldOhlc.length?"黃金 OHLC "+localGoldOhlc.length:"匯入黃金 OHLC")+'</button><button type="button" class="technical-stack-news-btn" data-tech-news-toggle aria-pressed="'+techNewsEnabled+'" title="黃金圓點：移入看頭條，點擊看新聞摘要與來源；公開事件選錄，非完整即時新聞">'+(techNewsEnabled?"圓點 ✓":"圓點關閉")+(techNewsEnabled?" "+news.groups.size:"")+'</button><button type="button" class="technical-stack-news-btn tech-news-open-btn" data-tech-news-open aria-expanded="'+techNewsListOpen+'">查看新聞（'+allNews.length+'）</button><span class="tech-public-news-status" title="僅載入獨立核准的公開新聞，不直接讀取私人媒體資料。">'+esc(techNewsFeedLabel())+'</span>'+chartSortControls("technicalStack","三層技術分析圖")+'<div class="technical-stack-fullscreen-windows" role="group" aria-label="全螢幕圖表時間範圍"><span class="technical-stack-group-label">期間</span>'+Object.keys(chartWindows).map(n=>'<button type="button" data-tech-window="'+n+'" class="'+(!rangeCustom&&chartDays===n?"active":"")+'" aria-pressed="'+(!rangeCustom&&chartDays===n)+'">'+chartWindows[n]+'</button>').join("")+'</div><button type="button" class="technical-stack-toggle-controls" data-tech-controls-toggle="1" aria-pressed="'+(!techControlsHidden)+'">'+(techControlsHidden?"顯示選單":"隱藏選單")+'</button><div class="technical-stack-layout-switch" role="group" aria-label="三層技術圖顯示模式"><button type="button" data-tech-layout="compact" class="'+(compact?"active":"")+'" aria-pressed="'+compact+'">緊湊</button><button type="button" data-tech-layout="standard" class="'+(!compact?"active":"")+'" aria-pressed="'+(!compact)+'">標準</button></div><button type="button" class="technical-stack-fullscreen-btn" data-tech-fullscreen="1" aria-pressed="'+techFullscreen+'">'+(techFullscreen?"⤢ 退出全螢幕":"⛶ 全螢幕（保留分頁）") +'</button>'+'</div></div>'+directNote+currentDayNote+'<div class="technical-stack-body"><div class="technical-stack-plot tech-osc-plot">'+svg+'<div class="tech-news-tooltip" data-tech-news-tooltip role="tooltip" hidden></div><div class="tech-news-readout" data-tech-news-readout hidden></div><div class="tech-news-list" data-tech-news-list'+(techNewsListOpen?"":" hidden")+' >'+techNewsListMarkup(allNews,news)+'</div>'+techOscControls(c.oscillator,oscSetting,100*((panel[1].end+panel[2].start)/2)/svgBottom)+'</div><aside class="technical-stack-sidebar" aria-label="三層圖資料選擇">'+controls+'</aside></div>'+rangeNavigator(navDays,start,end)+readouts+'<details class="technical-stack-source-details"><summary>資料來源與指標說明</summary>'+(oscLegend?'<small class="tech-osc-legend">'+esc(oscLegend)+'</small>':"")+compareNote+reportMenu+centerNote+'</details>'+details+'</div>',top,middle,osc,bb,ma,c,bottomKey,oscParams,ys,panel,changes,news};
  })();
 
  const newsReadState=techNewsReadState(host);
@@ -3540,7 +3549,7 @@ for(const type of ["pointermove","pointerover"])crossHost.addEventListener(type,
  const svg=event.target.closest?.('svg[data-tech-svg="1"]'),t=chartContext?.technicalStack;
  if(techMeasureMode&&svg&&t&&!t.curveMode&&!event.target.closest("[data-tech-news-date]")){svg.style.cursor=techMeasureInside(chartPointerX(event,svg),t)?"ew-resize":"crosshair";event.stopImmediatePropagation()}
 },true);
-document.addEventListener("keydown",event=>{if(event.key==="Escape"&&techMeasureMode&&crossHost.querySelector('svg[data-tech-svg="1"]')){techMeasureEnd();techMeasureDates=[null,null];techMeasureRefresh();event.preventDefault();event.stopImmediatePropagation()}},true);
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&techMeasureMode&&!techSelectEditing()&&crossHost.querySelector('svg[data-tech-svg="1"]')){techMeasureEnd();techMeasureDates=[null,null];techMeasureRefresh();event.preventDefault();event.stopImmediatePropagation()}},true);
 
 installRangeEvents(crossHost);
 function clearChartDropTarget(){
@@ -3582,7 +3591,12 @@ crossHost.addEventListener("drop",event=>{
  draggingChart=null;clearChartDropTarget();
 });
 crossHost.addEventListener("dragend",()=>{draggingChart=null;clearChartDropTarget()});
+crossHost.addEventListener("focusout",event=>{
+ if(event.target.matches?.("select")&&techSelectRedrawPending)setTimeout(()=>{if(techSelectRedrawPending&&!techSelectEditing())showHistory()},0);
+});
 crossHost.addEventListener("change",event=>{
+ // Native selection has committed; release focus only now, never during a refresh.
+ if(event.target.matches?.("select"))event.target.blur();
  const tenor=event.target.closest?.("[data-ust-tenor]");if(tenor){ustCurveSelect(Number(tenor.value),crossHost);return}
  const compareDate=event.target.closest?.("[data-ust-date]");if(compareDate){const key=compareDate.dataset.ustDate,v=compareDate.value;if(!["month","year"].includes(key)||v&&(!ustDateValid(v)||ustRelease&&v>ustRelease.rows.at(-1).date)){showHistory();return}techSettings={...techSettings,curveDates:{...techSettings.curveDates,[key]:v}};try{localStorage.setItem(TECH_STACK_KEY,JSON.stringify(techSettings))}catch(e){}showHistory();return}
  const report=event.target.closest?.("[data-fed-report]");
@@ -3963,7 +3977,7 @@ setInterval(()=>{if(!document.hidden)fetchIntradayMarket()},90000);
 setInterval(()=>{if(!document.hidden)sync(true)},300000);
 
 // Live public chart build check. No Library records or private data are fetched here.
-const TECH_LIVE_VERSION="V19.2.11";
+const TECH_LIVE_VERSION="V19.2.12";
 const TECH_LIVE_URL="https://kevintaiwan.github.io/KevinTaiwan-jenbao-dashboard/";
 const TECH_LIVE_STATE="jb-tech-live-reload-v1";
 function newerVersion(a,b){const parse=v=>/^V\d+\.\d+\.\d+$/.test(v)?v.slice(1).split(".").map(Number):null;const x=parse(a),y=parse(b);if(!x||!y)return false;for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i]}return false}
@@ -3989,7 +4003,7 @@ function restoreTechnicalLiveState(){
 }
 async function checkTechnicalLiveVersion(){
  if(!technicalEmbed||location.origin!==new URL(TECH_LIVE_URL).origin||document.hidden||techLiveChecking||Date.now()-techLiveLastAttempt<15000)return;
- if(techDrawDrag||techDrawPending||techMeasureDrag||rangeDrag||techNewsWindowDrag||Object.keys(privateOasRows).length)return;
+ if(techSelectEditing()||techDrawDrag||techDrawPending||techMeasureDrag||rangeDrag||techNewsWindowDrag||Object.keys(privateOasRows).length)return;
  techLiveChecking=true;techLiveLastAttempt=Date.now();
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);
  try{
@@ -3997,7 +4011,7 @@ async function checkTechnicalLiveVersion(){
   const response=await fetch(u,{cache:"no-store",credentials:"omit",redirect:"error",signal:ctrl.signal});
   if(!response.ok||!response.headers.get("content-type")?.includes("text/html"))return;
   const html=await response.text(),match=html.match(/介面 (V\d+\.\d+\.\d+)<\/span>/),next=match?.[1];
-  if(!newerVersion(next,TECH_LIVE_VERSION)||document.hidden||techDrawDrag||techDrawPending||techMeasureDrag||rangeDrag||techNewsWindowDrag||Object.keys(privateOasRows).length)return;
+  if(!newerVersion(next,TECH_LIVE_VERSION)||document.hidden||techSelectEditing()||techDrawDrag||techDrawPending||techMeasureDrag||rangeDrag||techNewsWindowDrag||Object.keys(privateOasRows).length)return;
   // Restore only public UI preferences, never imported observations.
   sessionStorage.setItem(TECH_LIVE_STATE,JSON.stringify({target:next,at:Date.now(),window:chartDays,range:rangeCustom,top:techSettings.top,middle:techSettings.middle,measure:techMeasureMode,dates:techMeasureDates,panel:techMeasurePanel,pos:techMeasureWindowPos,full:techFullscreen,hidden:techControlsHidden}));
   const dest=new URL(location.href);dest.searchParams.set("view","technical");dest.searchParams.set("v",next);dest.searchParams.set("refresh",String(Date.now()));
