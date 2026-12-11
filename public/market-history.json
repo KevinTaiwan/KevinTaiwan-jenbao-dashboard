@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-11T08:56:31+00:00",
+  "generatedAt": "2026-12-11T14:49:14+00:00",
   "cutoff": "2026-12-11",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -73,10 +73,10 @@
       }
     },
     "hyOas": {
-      "count": 800,
+      "count": 801,
       "first": "2023-11-21",
-      "last": "2026-12-09",
-      "lastValue": 3.65,
+      "last": "2026-12-10",
+      "lastValue": 3.76,
       "status": "ready",
       "source": {
         "name": "FRED BAMLH0A0HYM2 daily observations (ICE BofA HY OAS, percent)",
@@ -84,10 +84,10 @@
       }
     },
     "marginDailyYi": {
-      "count": 1014,
+      "count": 1015,
       "first": "2022-10-04",
-      "last": "2026-12-10",
-      "lastValue": 42.0312,
+      "last": "2026-12-11",
+      "lastValue": -95.7933,
       "status": "ready",
       "source": {
         "name": "TWSE MI_MARGN finance outstanding daily change, includes ETFs, TWD 100m",
@@ -239,10 +239,10 @@
       }
     },
     "creditBelow130Accounts": {
-      "count": 89,
+      "count": 90,
       "first": "2026-08-03",
-      "last": "2026-12-10",
-      "lastValue": 97,
+      "last": "2026-12-11",
+      "lastValue": 241,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND belowAccNum",
@@ -250,10 +250,10 @@
       }
     },
     "creditCallAmountTwd": {
-      "count": 89,
+      "count": 90,
       "first": "2026-08-03",
-      "last": "2026-12-10",
-      "lastValue": 3863200,
+      "last": "2026-12-11",
+      "lastValue": 124134000,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND callAmt",
@@ -261,10 +261,10 @@
       }
     },
     "creditDisposalAccounts": {
-      "count": 89,
+      "count": 90,
       "first": "2026-08-03",
-      "last": "2026-12-10",
-      "lastValue": 14,
+      "last": "2026-12-11",
+      "lastValue": 35,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND exeAccNum",
@@ -272,10 +272,10 @@
       }
     },
     "creditDisposalAmountTwd": {
-      "count": 89,
+      "count": 90,
       "first": "2026-08-03",
-      "last": "2026-12-10",
-      "lastValue": 1271690,
+      "last": "2026-12-11",
+      "lastValue": 23126165,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND exeAmt",
@@ -58259,7 +58259,8 @@
       "qqq": 641.13,
       "us10yYield": 4.93,
       "us10y2ySpread": 0.15,
-      "vix": 26.23
+      "vix": 26.23,
+      "hyOas": 3.76
     },
     {
       "date": "2026-12-11",
@@ -58268,7 +58269,12 @@
       "foreignCumulativeYi": -37589.5314,
       "marketTurnoverYiTwd": 6135.007013,
       "dayTradeTurnoverYiTwd": 2174.826383,
-      "dayTradeTurnoverSharePct": 35.096
+      "dayTradeTurnoverSharePct": 35.096,
+      "marginDailyYi": -95.7933,
+      "creditBelow130Accounts": 241,
+      "creditCallAmountTwd": 124134000,
+      "creditDisposalAccounts": 35,
+      "creditDisposalAmountTwd": 23126165
     }
   ],
   "twseTurnoverAudit": {
