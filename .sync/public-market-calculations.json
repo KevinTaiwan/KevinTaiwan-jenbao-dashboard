@@ -90,16 +90,16 @@
   },
   "inputs": {
     "index-ohlc-history.json": {
-      "gitBlobSha": "7d1f63a38f88625d1b2f8734b9cc1f4546116a59",
-      "sha256": "2245a964b05170f118150dd14573bf76df5e3f657ff27c616bc1791e0601aa1d"
+      "gitBlobSha": "d947e138e20b1c5d7246626800ffd69e823b4e95",
+      "sha256": "91be20713fd96fe59c64d6c1c8d9184ab1b05b6b461dc31980902e45122af12d"
     },
     "market-center-history.json": {
-      "gitBlobSha": "bc9fab0419e0d1445d41a805c89c14552185b718",
-      "sha256": "68fc3b6d0b50fdf54905f095788527f6279e78249f086125f06db9bf80359a26"
+      "gitBlobSha": "8c2edb02a381ac76f2fad54ece27fe4d9a23a555",
+      "sha256": "e135702168656863bfedbf419c9b8ee75c879e08631bd73a89e36cf85ba6f30a"
     },
     "market-history.json": {
-      "gitBlobSha": "093331bf6d739bcc92e2ea221a59fd5bee0f04cf",
-      "sha256": "c696ac7fdeba7f2194998972aa69c8f3c07e883e2e676745f3bdb52de327ee9b"
+      "gitBlobSha": "a59252508e5313a581b0112ecf4ac5af3b3f347d",
+      "sha256": "4abe216b8a4ceaeef69b786c6e708d3cb0ad0892d6797afc84e9c112bb62888a"
     }
   },
   "method": {
@@ -112,16 +112,16 @@
   "methodVersion": "V13.2",
   "ratios": {
     "hyOas": {
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-08",
-      "baselineMean": 3.5335,
-      "baselineStart": "2026-11-11",
-      "latest": 3.65,
-      "latestMinusPrior20Mean": 0.1165,
-      "latestOverPrior20Mean": 1.03297014,
-      "previousDate": "2026-12-08",
-      "previousValue": 3.6,
+      "baselineEnd": "2026-12-09",
+      "baselineMean": 3.551,
+      "baselineStart": "2026-11-12",
+      "latest": 3.76,
+      "latestMinusPrior20Mean": 0.209,
+      "latestOverPrior20Mean": 1.05885666,
+      "previousDate": "2026-12-09",
+      "previousValue": 3.65,
       "status": "computed_from_archive",
       "unit": "percentage_points"
     },
@@ -140,29 +140,29 @@
       "unit": "index_points"
     },
     "singleBOas": {
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-08",
-      "baselineMean": 3.8355,
-      "baselineStart": "2026-11-11",
-      "latest": 4.04,
-      "latestMinusPrior20Mean": 0.2045,
-      "latestOverPrior20Mean": 1.05331769,
-      "previousDate": "2026-12-08",
-      "previousValue": 3.97,
+      "baselineEnd": "2026-12-09",
+      "baselineMean": 3.864,
+      "baselineStart": "2026-11-12",
+      "latest": 4.17,
+      "latestMinusPrior20Mean": 0.306,
+      "latestOverPrior20Mean": 1.07919255,
+      "previousDate": "2026-12-09",
+      "previousValue": 4.04,
       "status": "computed_from_archive",
       "unit": "percentage_points"
     },
     "sofrMinusIorbBp": {
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-08",
-      "baselineMean": 3.2,
-      "baselineStart": "2026-11-09",
-      "latest": 1.0,
-      "latestMinusPrior20Mean": -2.2,
-      "latestOverPrior20Mean": 0.3125,
-      "previousDate": "2026-12-08",
+      "baselineEnd": "2026-12-09",
+      "baselineMean": 3.35,
+      "baselineStart": "2026-11-10",
+      "latest": 0.0,
+      "latestMinusPrior20Mean": -3.35,
+      "latestOverPrior20Mean": 0.0,
+      "previousDate": "2026-12-09",
       "previousValue": 1.0,
       "status": "computed_from_archive",
       "unit": "basis_points"
