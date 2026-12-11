@@ -98,8 +98,8 @@
       "sha256": "68fc3b6d0b50fdf54905f095788527f6279e78249f086125f06db9bf80359a26"
     },
     "market-history.json": {
-      "gitBlobSha": "df4da026ce1d8508ce0d1fc284a11548fdd21b48",
-      "sha256": "ed4de28d745040956b3a3903dbd6e00d4823c3656a601a08befad65a590270d3"
+      "gitBlobSha": "a528df8df1a1f997827457494ad7974cf46fe728",
+      "sha256": "d85804ff357a06e26bdaa398b197943953c2d2da332e5a2a9e0cc4dd23ae2411"
     }
   },
   "method": {
@@ -168,16 +168,16 @@
       "unit": "basis_points"
     },
     "vix": {
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-08",
-      "baselineMean": 23.4725,
-      "baselineStart": "2026-11-11",
-      "latest": 20.73,
-      "latestMinusPrior20Mean": -2.7425,
-      "latestOverPrior20Mean": 0.88316115,
-      "previousDate": "2026-12-08",
-      "previousValue": 21.83,
+      "baselineEnd": "2026-12-09",
+      "baselineMean": 23.6345,
+      "baselineStart": "2026-11-12",
+      "latest": 26.23,
+      "latestMinusPrior20Mean": 2.5955,
+      "latestOverPrior20Mean": 1.10981827,
+      "previousDate": "2026-12-09",
+      "previousValue": 20.73,
       "status": "computed_from_archive",
       "unit": "index_points"
     }
