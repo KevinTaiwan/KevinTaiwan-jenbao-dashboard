@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
   "audience": "public-us-intraday-daily",
-  "generatedAt": "2026-12-10T20:57:20+00:00",
+  "generatedAt": "2026-12-11T14:47:25+00:00",
   "markets": {
     "sp500": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "symbol": "^GSPC",
       "status": "provisional",
-      "lastCandleTime": "2026-12-10T20:57:18+00:00",
-      "open": 7206.0801,
-      "high": 7266.1299,
-      "low": 7049.73,
-      "close": 7051.04
+      "lastCandleTime": "2026-12-11T14:47:25+00:00",
+      "open": 7035.73,
+      "high": 7069.9399,
+      "low": 7033.5,
+      "close": 7042.2202
     },
     "nasdaq": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "symbol": "^IXIC",
       "status": "provisional",
-      "lastCandleTime": "2026-12-10T20:57:16+00:00",
-      "open": 23872.0215,
-      "high": 24194.9219,
-      "low": 23351.2559,
-      "close": 23351.2559
+      "lastCandleTime": "2026-12-11T14:47:23+00:00",
+      "open": 23358.5098,
+      "high": 23472.7148,
+      "low": 23287.9863,
+      "close": 23329.9688
     },
     "sox": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "symbol": "^SOX",
       "status": "provisional",
-      "lastCandleTime": "2026-12-10T20:57:17+00:00",
-      "open": 9089.8691,
-      "high": 9344.2773,
-      "low": 8797.0723,
-      "close": 8800.8906
+      "lastCandleTime": "2026-12-11T14:47:25+00:00",
+      "open": 8882.0391,
+      "high": 8951.0098,
+      "low": 8825.9902,
+      "close": 8896.1533
     }
   }
 }
