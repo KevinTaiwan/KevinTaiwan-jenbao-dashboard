@@ -1,22 +1,22 @@
 {
-  "bytes": 8421,
-  "dates": 233,
+  "bytes": 8529,
+  "dates": 236,
   "definition": "Daily Treasury par real yield curve, percent",
   "first": "2026-01-02",
   "full_year_boundary_check": false,
-  "last": "2026-12-07",
+  "last": "2026-12-10",
   "limitations": "No estimated fills, no FRED splice, no complete calendar or publication-time certification.",
   "provider": "US Department of the Treasury",
   "quality": "official_source_candidate",
   "series_id": "UST_PAR_REAL_2026",
-  "sha256": "0fe6a4bd6b1e2cd127523c84898a3f4aec089be2e4cf5a366d7d226abd751e0a",
+  "sha256": "98ac4cb55396e0e413328ff7ac01212146af1e9478c447737ade74fa46deaa22",
   "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&field_tdr_date_value=2026&page=&type=daily_treasury_real_yield_curve",
-  "source_raw_sha256": "29dd222c6b17cac22e89c56cb607b4d5e2e1fbaa2a106471f4cf9fc06d4a714f",
+  "source_raw_sha256": "cc0d109a062d1f4367663ec534be48cde84b5b779b084c32dbf5b081a008bcb0",
   "valid_by_maturity": {
-    "10 yr": 233,
-    "20 yr": 233,
-    "30 yr": 233,
-    "5 yr": 233,
-    "7 yr": 233
+    "10 yr": 236,
+    "20 yr": 236,
+    "30 yr": 236,
+    "5 yr": 236,
+    "7 yr": 236
   }
 }
