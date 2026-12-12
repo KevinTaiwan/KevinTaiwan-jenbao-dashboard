@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-11T22:07:40+00:00",
+  "generatedAt": "2026-12-12T02:52:15+00:00",
   "cutoff": "2026-12-11",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -62,10 +62,10 @@
       }
     },
     "vix": {
-      "count": 9335,
+      "count": 9336,
       "first": "1990-01-02",
-      "last": "2026-12-10",
-      "lastValue": 26.23,
+      "last": "2026-12-11",
+      "lastValue": 23.25,
       "status": "ready",
       "source": {
         "name": "Cboe VIX Index official daily close",
@@ -58281,7 +58281,8 @@
       "voo": 653.7089,
       "qqq": 644.94,
       "us10yYield": 4.88,
-      "us10y2ySpread": 0.14
+      "us10y2ySpread": 0.14,
+      "vix": 23.25
     }
   ],
   "twseTurnoverAudit": {
