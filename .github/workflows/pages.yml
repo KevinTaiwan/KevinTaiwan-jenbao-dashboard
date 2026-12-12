@@ -52,38 +52,6 @@ concurrency:
   group: ${{ github.event_name == 'pull_request' && format('jenbao-pr-{0}', github.event.pull_request.number) || 'jenbao-public-market-writer' }}
   cancel-in-progress: false
 jobs:
-  retire:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[retire-dashboard]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment: github-pages
-    steps:
-      - name: Prepare a 404-only artifact without any site or data files
-        run: |
-          mkdir retired
-          printf '%s\n' '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="robots" content="noindex"><title>404</title><p>此網站已停止服務。</p></html>' > retired/404.html
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: ./retired
-      - run: sleep 30
-      - uses: actions/deploy-pages@v4
-      - name: Confirm application and data paths are gone
-        run: |
-          for attempt in {1..8}; do
-            ok=true
-            for route in '' index.html dashboard.js market-data.json; do
-              code=$(curl -sS -o /dev/null --max-time 12 -w '%{http_code}' "https://kevintaiwan.github.io/KevinTaiwan-jenbao-dashboard/${route}?retired=${GITHUB_RUN_ID}-${attempt}" || true)
-              echo "${route:-root} $code"
-              if [ "$code" != 404 ]; then ok=false; fi
-            done
-            if [ "$ok" = true ]; then exit 0; fi
-            sleep 12
-          done
-          exit 1
   pr-regression:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -105,7 +73,7 @@ jobs:
           python3 scripts/validate_public.py public/market-data.json
           git diff --exit-code -- public
   collect:
-    if: github.event_name != 'pull_request' && !contains(github.event.head_commit.message, '[retire-dashboard]') && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
