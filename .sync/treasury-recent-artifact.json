@@ -1,6 +1,6 @@
 {
-  "runId": 48752638266,
-  "artifactId": 16503996609,
+  "runId": 48959529107,
+  "artifactId": 16610013649,
   "artifactName": "jenbao-treasury-recent-history",
   "manifests": [
     {
@@ -54,28 +54,28 @@
       }
     },
     {
-      "bytes": 12084,
-      "dates": 236,
+      "bytes": 12135,
+      "dates": 237,
       "definition": "Daily Treasury par yield curve, percent",
       "first": "2026-01-02",
       "full_year_boundary_check": false,
-      "last": "2026-12-10",
+      "last": "2026-12-11",
       "limitations": "No estimated fills, no FRED splice, no complete calendar or publication-time certification.",
       "provider": "US Department of the Treasury",
       "quality": "official_source_candidate",
       "series_id": "UST_PAR_NOMINAL_2026",
-      "sha256": "1e2f775fe37c7381f4da3380fac32cd2a722850ae70cbb1513c450bbcc5f68c8",
+      "sha256": "7ec921d070176d6af86cba18b09821c565479037d386aade58e8899e6e458362",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&field_tdr_date_value=2026&page=&type=daily_treasury_yield_curve",
-      "source_raw_sha256": "e236671bb45657c093cdee143a87363c859915899203cc4251e94cdecf45eb2c",
+      "source_raw_sha256": "0cb0e9f153923ba4fa0c54d5039f6840c4e07291defa3ad54430e6ef8776cedf",
       "valid_by_maturity": {
-        "1 yr": 236,
-        "10 yr": 236,
-        "2 yr": 236,
-        "20 yr": 236,
-        "3 yr": 236,
-        "30 yr": 236,
-        "5 yr": 236,
-        "7 yr": 236
+        "1 yr": 237,
+        "10 yr": 237,
+        "2 yr": 237,
+        "20 yr": 237,
+        "3 yr": 237,
+        "30 yr": 237,
+        "5 yr": 237,
+        "7 yr": 237
       }
     },
     {
@@ -123,25 +123,25 @@
       }
     },
     {
-      "bytes": 8529,
-      "dates": 236,
+      "bytes": 8565,
+      "dates": 237,
       "definition": "Daily Treasury par real yield curve, percent",
       "first": "2026-01-02",
       "full_year_boundary_check": false,
-      "last": "2026-12-10",
+      "last": "2026-12-11",
       "limitations": "No estimated fills, no FRED splice, no complete calendar or publication-time certification.",
       "provider": "US Department of the Treasury",
       "quality": "official_source_candidate",
       "series_id": "UST_PAR_REAL_2026",
-      "sha256": "98ac4cb55396e0e413328ff7ac01212146af1e9478c447737ade74fa46deaa22",
+      "sha256": "369f53d802888b61e87de2179fa66b91f5c8b6b1d88c0abb7a1e64bbc28345e7",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&field_tdr_date_value=2026&page=&type=daily_treasury_real_yield_curve",
-      "source_raw_sha256": "cc0d109a062d1f4367663ec534be48cde84b5b779b084c32dbf5b081a008bcb0",
+      "source_raw_sha256": "dbfe3ff436ada6495d42fcbc0ca17f140fa38e48b72ac5ab5194d9cd4f9739d0",
       "valid_by_maturity": {
-        "10 yr": 236,
-        "20 yr": 236,
-        "30 yr": 236,
-        "5 yr": 236,
-        "7 yr": 236
+        "10 yr": 237,
+        "20 yr": 237,
+        "30 yr": 237,
+        "5 yr": 237,
+        "7 yr": 237
       }
     }
   ],
