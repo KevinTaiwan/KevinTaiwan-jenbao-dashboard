@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-index-ohlc",
-  "generatedAt": "2026-12-14T10:53:21.852322+00:00",
-  "cutoff": "2026-12-14",
+  "generatedAt": "2026-12-15T11:57:33.694258+00:00",
+  "cutoff": "2026-12-15",
   "retention": "permanent-no-date-limit",
   "minimumTradingSessions": 240,
   "sourceRegistry": {
@@ -52,9 +52,9 @@
       "label": "Taiwan Stock Exchange Capitalization Weighted Stock Index",
       "symbol": "TAIEX",
       "unit": "index points",
-      "count": 1228,
+      "count": 1229,
       "first": "2021-11-22",
-      "last": "2026-12-14",
+      "last": "2026-12-15",
       "rows": [
         {
           "date": "2021-11-22",
@@ -9878,6 +9878,14 @@
           "high": 37811.58,
           "low": 36908.37,
           "close": 37028.17,
+          "source": "TWSE"
+        },
+        {
+          "date": "2026-12-15",
+          "open": 36560.97,
+          "high": 36694.53,
+          "low": 35980.87,
+          "close": 36102.06,
           "source": "TWSE"
         }
       ]
@@ -104432,9 +104440,9 @@
       "label": "Nasdaq Composite Index",
       "symbol": "^IXIC",
       "unit": "index points",
-      "count": 1254,
+      "count": 1255,
       "first": "2021-11-29",
-      "last": "2026-12-11",
+      "last": "2026-12-14",
       "rows": [
         {
           "date": "2021-11-29",
@@ -114467,6 +114475,14 @@
           "low": 23278.07,
           "close": 23587.96,
           "source": "NASDAQ_COMP"
+        },
+        {
+          "date": "2026-12-14",
+          "open": 23623.2,
+          "high": 23914.22,
+          "low": 23305.5,
+          "close": 23308.75,
+          "source": "NASDAQ_COMP"
         }
       ]
     },
@@ -114474,9 +114490,9 @@
       "label": "PHLX Semiconductor Index",
       "symbol": "^SOX",
       "unit": "index points",
-      "count": 1250,
+      "count": 1251,
       "first": "2021-11-29",
-      "last": "2026-12-11",
+      "last": "2026-12-14",
       "rows": [
         {
           "date": "2021-11-29",
@@ -124476,6 +124492,14 @@
           "high": 9218.1,
           "low": 8822.37,
           "close": 9167.84,
+          "source": "NASDAQ_SOX"
+        },
+        {
+          "date": "2026-12-14",
+          "open": 9160.56,
+          "high": 9385.28,
+          "low": 8883.34,
+          "close": 8886.08,
           "source": "NASDAQ_SOX"
         }
       ]
