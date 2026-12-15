@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-14T08:14:18+00:00",
+  "generatedAt": "2026-12-15T03:13:36.983978+00:00",
   "cutoff": "2026-12-14",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -51,10 +51,10 @@
       }
     },
     "usdtwd": {
-      "count": 1450,
+      "count": 1451,
       "first": "2021-11-22",
-      "last": "2026-12-11",
-      "lastValue": 33.05,
+      "last": "2026-12-14",
+      "lastValue": 33.0443993,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance TWD=X daily indicative FX quote; Library values override on overlapping dates",
@@ -73,21 +73,21 @@
       }
     },
     "hyOas": {
-      "count": 801,
+      "count": 802,
       "first": "2023-11-21",
-      "last": "2026-12-10",
-      "lastValue": 3.76,
-      "status": "ready",
+      "last": "2026-12-11",
+      "lastValue": 3.8,
+      "status": "partial",
       "source": {
         "name": "FRED BAMLH0A0HYM2 daily observations (ICE BofA HY OAS, percent)",
         "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
       }
     },
     "marginDailyYi": {
-      "count": 1015,
+      "count": 1016,
       "first": "2022-10-04",
-      "last": "2026-12-11",
-      "lastValue": -95.7933,
+      "last": "2026-12-14",
+      "lastValue": -41.70079,
       "status": "ready",
       "source": {
         "name": "TWSE MI_MARGN finance outstanding daily change, includes ETFs, TWD 100m",
@@ -139,22 +139,22 @@
       "lastValue": 4.88,
       "status": "ready",
       "source": {
-        "name": "US Treasury Daily Treasury Par Yield Curve CMT",
-        "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json"
+        "name": "FRED DGS10 daily observations",
+        "url": "https://fred.stlouisfed.org/series/DGS10"
       },
       "latestObservationSource": {
-        "name": "US Treasury Daily Treasury Par Yield Curve CMT",
-        "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+        "name": "FRED DGS10 daily observations",
+        "url": "https://fred.stlouisfed.org/series/DGS10",
         "date": "2026-12-11",
         "value": 4.88,
-        "fredStatus": "pending",
-        "publishedAt": "2026-12-11T20:46:39.027Z"
+        "fredStatus": "confirmed",
+        "publishedAt": null
       }
     },
     "us10y2ySpread": {
-      "count": 1235,
+      "count": 1236,
       "first": "2022-01-03",
-      "last": "2026-12-11",
+      "last": "2026-12-14",
       "lastValue": 0.14,
       "status": "ready",
       "source": {
@@ -185,9 +185,9 @@
       }
     },
     "fedFundsEffective": {
-      "count": 1805,
+      "count": 1806,
       "first": "2022-01-01",
-      "last": "2026-12-10",
+      "last": "2026-12-11",
       "lastValue": 4.14,
       "status": "ready",
       "source": {
@@ -58282,7 +58282,9 @@
       "qqq": 644.94,
       "us10yYield": 4.88,
       "us10y2ySpread": 0.14,
-      "vix": 23.25
+      "vix": 23.25,
+      "hyOas": 3.8,
+      "fedFundsEffective": 4.14
     },
     {
       "date": "2026-12-14",
@@ -58291,20 +58293,23 @@
       "foreignCumulativeYi": -37340.4586,
       "marketTurnoverYiTwd": 6314.600846,
       "dayTradeTurnoverYiTwd": 3004.945252,
-      "dayTradeTurnoverSharePct": 47.0201
+      "dayTradeTurnoverSharePct": 47.0201,
+      "us10y2ySpread": 0.14,
+      "usdtwd": 33.0443993,
+      "marginDailyYi": -41.70079
     }
   ],
   "twseTurnoverAudit": {
-    "generatedAt": "2026-12-14T12:40:27.461621+00:00",
+    "generatedAt": "2026-12-15T03:15:07.033783+00:00",
     "target": 1000,
     "counts": {
       "marketTurnoverYiTwd": 1199,
       "dayTradeTurnoverYiTwd": 1199,
       "dayTradeTurnoverSharePct": 1199
     },
-    "marketDatesDownloaded": 31,
-    "dayTradeDatesDownloaded": 31,
-    "dayTradeDatesReconciled": 31,
+    "marketDatesDownloaded": 1061,
+    "dayTradeDatesDownloaded": 1061,
+    "dayTradeDatesReconciled": 1061,
     "sourceIssues": [],
     "mismatchExamples": [],
     "mismatchCount": 0,
@@ -58392,52 +58397,52 @@
   },
   "backfillAudit": {
     "targetObservations": 1000,
-    "collectedAt": "2026-11-23T02:34:58.119734+00:00",
+    "collectedAt": "2026-12-15T03:13:36.983978+00:00",
     "before": {
-      "taiex": 1212,
-      "dxy": 1257,
-      "usdtwd": 1303,
-      "vix": 9321,
-      "hyOas": 786,
-      "marginDailyYi": 1000,
-      "foreignNetYi": 1000,
-      "marginMaintenanceExEtf": 491,
-      "us10yYield": 1220,
-      "us10y2ySpread": 1221,
-      "voo": 1255,
-      "qqq": 1255,
-      "fedFundsEffective": 1784,
-      "marketTurnoverYiTwd": 923,
-      "dayTradeTurnoverYiTwd": 699,
-      "dayTradeTurnoverSharePct": 699,
-      "foreignCumulativeYi": 1000,
-      "creditBelow130Accounts": 75,
-      "creditCallAmountTwd": 75,
-      "creditDisposalAccounts": 75,
-      "creditDisposalAmountTwd": 75
+      "taiex": 1228,
+      "dxy": 1272,
+      "usdtwd": 1450,
+      "vix": 9336,
+      "hyOas": 801,
+      "marginDailyYi": 1015,
+      "foreignNetYi": 1016,
+      "marginMaintenanceExEtf": 495,
+      "us10yYield": 1235,
+      "us10y2ySpread": 1235,
+      "voo": 1269,
+      "qqq": 1269,
+      "fedFundsEffective": 1805,
+      "marketTurnoverYiTwd": 1199,
+      "dayTradeTurnoverYiTwd": 1199,
+      "dayTradeTurnoverSharePct": 1199,
+      "foreignCumulativeYi": 1016,
+      "creditBelow130Accounts": 90,
+      "creditCallAmountTwd": 90,
+      "creditDisposalAccounts": 90,
+      "creditDisposalAmountTwd": 90
     },
     "after": {
-      "taiex": 1212,
-      "dxy": 1257,
-      "usdtwd": 1435,
-      "vix": 9321,
-      "hyOas": 786,
-      "marginDailyYi": 1000,
-      "foreignNetYi": 1000,
-      "marginMaintenanceExEtf": 491,
-      "us10yYield": 1220,
-      "us10y2ySpread": 1221,
-      "voo": 1255,
-      "qqq": 1255,
-      "fedFundsEffective": 1784,
-      "marketTurnoverYiTwd": 923,
-      "dayTradeTurnoverYiTwd": 699,
-      "dayTradeTurnoverSharePct": 699,
-      "foreignCumulativeYi": 1000,
-      "creditBelow130Accounts": 75,
-      "creditCallAmountTwd": 75,
-      "creditDisposalAccounts": 75,
-      "creditDisposalAmountTwd": 75
+      "taiex": 1228,
+      "dxy": 1272,
+      "usdtwd": 1451,
+      "vix": 9336,
+      "hyOas": 802,
+      "marginDailyYi": 1015,
+      "foreignNetYi": 1016,
+      "marginMaintenanceExEtf": 495,
+      "us10yYield": 1235,
+      "us10y2ySpread": 1236,
+      "voo": 1269,
+      "qqq": 1269,
+      "fedFundsEffective": 1806,
+      "marketTurnoverYiTwd": 1199,
+      "dayTradeTurnoverYiTwd": 1199,
+      "dayTradeTurnoverSharePct": 1199,
+      "foreignCumulativeYi": 1016,
+      "creditBelow130Accounts": 90,
+      "creditCallAmountTwd": 90,
+      "creditDisposalAccounts": 90,
+      "creditDisposalAmountTwd": 90
     },
     "unverifiedOrUnavailable": [],
     "notes": [
