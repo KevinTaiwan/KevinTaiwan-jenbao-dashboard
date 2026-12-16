@@ -90,16 +90,16 @@
   },
   "inputs": {
     "index-ohlc-history.json": {
-      "gitBlobSha": "857cb03820dcb6ccc2c71b19fd33e08a8b93392b",
-      "sha256": "fd1521aae2135080eb6325b29b94b839bf7898da88637bfc437965867668d426"
+      "gitBlobSha": "9035c76a751f04585cb4a75a9ba32b9324dea53e",
+      "sha256": "a5092e32fb7b75c09992ad2e0ac35eaced084387798d0b8260856ba3131976ab"
     },
     "market-center-history.json": {
-      "gitBlobSha": "d53ec946e2cdf8337aeaedca287b12f2a5777a4b",
-      "sha256": "e3e3bb3442340e0472ac3e88a12a37e3e7c3640f6d69483b0fc633c569db2ed8"
+      "gitBlobSha": "dc27fd2c3e96fb5cb64969a70345136ef24df676",
+      "sha256": "7dbcd3dac827f4a96cae8e6341f9e3066256c7799b9dbc953c407cdf1658da83"
     },
     "market-history.json": {
-      "gitBlobSha": "206ad36112a697d9575a170a8736b6ed51e2d36e",
-      "sha256": "5e01483f47966041b160772c596a412cd51feb0da13556afa8424adf462f8332"
+      "gitBlobSha": "ac33eb851dca1a834b155080adcdcb8d69dd8ca6",
+      "sha256": "ec5e4ab77f5f8b3ea7994b1b4d91da94b2dd619717a528a5d71567b5724a7598"
     }
   },
   "method": {
@@ -112,16 +112,16 @@
   "methodVersion": "V13.2",
   "ratios": {
     "hyOas": {
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-10",
-      "baselineMean": 3.579,
-      "baselineStart": "2026-11-13",
-      "latest": 3.8,
-      "latestMinusPrior20Mean": 0.221,
-      "latestOverPrior20Mean": 1.06174909,
-      "previousDate": "2026-12-10",
-      "previousValue": 3.76,
+      "baselineEnd": "2026-12-11",
+      "baselineMean": 3.6075,
+      "baselineStart": "2026-11-16",
+      "latest": 3.85,
+      "latestMinusPrior20Mean": 0.2425,
+      "latestOverPrior20Mean": 1.06722107,
+      "previousDate": "2026-12-11",
+      "previousValue": 3.8,
       "status": "computed_from_archive",
       "unit": "percentage_points"
     },
@@ -140,44 +140,44 @@
       "unit": "index_points"
     },
     "singleBOas": {
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-10",
-      "baselineMean": 3.903,
-      "baselineStart": "2026-11-13",
-      "latest": 4.21,
-      "latestMinusPrior20Mean": 0.307,
-      "latestOverPrior20Mean": 1.07865744,
-      "previousDate": "2026-12-10",
-      "previousValue": 4.17,
+      "baselineEnd": "2026-12-11",
+      "baselineMean": 3.9415,
+      "baselineStart": "2026-11-16",
+      "latest": 4.28,
+      "latestMinusPrior20Mean": 0.3385,
+      "latestOverPrior20Mean": 1.08588101,
+      "previousDate": "2026-12-11",
+      "previousValue": 4.21,
       "status": "computed_from_archive",
       "unit": "percentage_points"
     },
     "sofrMinusIorbBp": {
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-10",
-      "baselineMean": 3.4,
-      "baselineStart": "2026-11-12",
-      "latest": -2.0,
-      "latestMinusPrior20Mean": -5.4,
+      "baselineEnd": "2026-12-11",
+      "baselineMean": 3.3,
+      "baselineStart": "2026-11-13",
+      "latest": -1.0,
+      "latestMinusPrior20Mean": -4.3,
       "latestOverPrior20Mean": null,
-      "previousDate": "2026-12-10",
-      "previousValue": 0.0,
+      "previousDate": "2026-12-11",
+      "previousValue": -2.0,
       "status": "ratio_not_meaningful",
       "unit": "basis_points"
     },
     "vix": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-11",
-      "baselineMean": 24.2085,
-      "baselineStart": "2026-11-16",
-      "latest": 24.61,
-      "latestMinusPrior20Mean": 0.4015,
-      "latestOverPrior20Mean": 1.01658508,
-      "previousDate": "2026-12-11",
-      "previousValue": 23.25,
+      "baselineEnd": "2026-12-14",
+      "baselineMean": 24.2935,
+      "baselineStart": "2026-11-17",
+      "latest": 25.4,
+      "latestMinusPrior20Mean": 1.1065,
+      "latestOverPrior20Mean": 1.04554716,
+      "previousDate": "2026-12-14",
+      "previousValue": 24.61,
       "status": "computed_from_archive",
       "unit": "index_points"
     }
