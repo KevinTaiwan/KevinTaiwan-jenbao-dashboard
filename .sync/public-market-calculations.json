@@ -45,44 +45,44 @@
       }
     },
     "taiex": {
-      "asOf": "2026-12-15",
-      "close": 36102.06,
+      "asOf": "2026-12-16",
+      "close": 36866.52,
       "movingAverages": {
-        "10": 38957.968,
-        "120": 44442.2012,
-        "20": 39024.196,
-        "240": 40220.0336,
-        "5": 37491.606,
-        "60": 43710.7917
+        "10": 38519.419,
+        "120": 44356.9167,
+        "20": 38857.7765,
+        "240": 40258.9559,
+        "5": 37138.252,
+        "60": 43561.0853
       },
-      "previousClose": 37028.17,
-      "previousDate": "2026-12-14",
+      "previousClose": 36102.06,
+      "previousDate": "2026-12-15",
       "windows": {
         "20": {
-          "annualizedVolatilityPct": 59.159568,
+          "annualizedVolatilityPct": 59.822443,
           "availableReturns": 20,
-          "endDate": "2026-12-15",
+          "endDate": "2026-12-16",
           "maxDrawdownPct": -14.130812,
           "requiredReturns": 20,
-          "startDate": "2026-11-17",
+          "startDate": "2026-11-18",
           "status": "computed_from_archive"
         },
         "252": {
-          "annualizedVolatilityPct": 33.260522,
+          "annualizedVolatilityPct": 33.299474,
           "availableReturns": 252,
-          "endDate": "2026-12-15",
+          "endDate": "2026-12-16",
           "maxDrawdownPct": -27.676745,
           "requiredReturns": 252,
-          "startDate": "2025-11-28",
+          "startDate": "2025-12-01",
           "status": "computed_from_archive"
         },
         "60": {
-          "annualizedVolatilityPct": 43.890732,
+          "annualizedVolatilityPct": 44.126549,
           "availableReturns": 60,
-          "endDate": "2026-12-15",
+          "endDate": "2026-12-16",
           "maxDrawdownPct": -27.676745,
           "requiredReturns": 60,
-          "startDate": "2026-09-15",
+          "startDate": "2026-09-16",
           "status": "computed_from_archive"
         }
       }
@@ -90,16 +90,16 @@
   },
   "inputs": {
     "index-ohlc-history.json": {
-      "gitBlobSha": "9035c76a751f04585cb4a75a9ba32b9324dea53e",
-      "sha256": "a5092e32fb7b75c09992ad2e0ac35eaced084387798d0b8260856ba3131976ab"
+      "gitBlobSha": "30a3ca3c38483b4a9b949c3e5469e950f706f5fc",
+      "sha256": "e902804a1cf465a34e142893a9060ebc52fbc9d9cb654fdf04b5255f3fa4e23d"
     },
     "market-center-history.json": {
-      "gitBlobSha": "dc27fd2c3e96fb5cb64969a70345136ef24df676",
-      "sha256": "7dbcd3dac827f4a96cae8e6341f9e3066256c7799b9dbc953c407cdf1658da83"
+      "gitBlobSha": "dc4a22b176edb0ad30dbb2dd433af98b8cfacba1",
+      "sha256": "44af41c14cf04188704e5e7fa4f25380d82d58eefb3c6849c756b7c9017da137"
     },
     "market-history.json": {
-      "gitBlobSha": "ac33eb851dca1a834b155080adcdcb8d69dd8ca6",
-      "sha256": "ec5e4ab77f5f8b3ea7994b1b4d91da94b2dd619717a528a5d71567b5724a7598"
+      "gitBlobSha": "85cf705aee58b60668aa7e9a87cd8333b59bf447",
+      "sha256": "d9bb277cedd463cdfb92f3dc6db9b634013f67b6d04f7bee9562d119c5b07702"
     }
   },
   "method": {
@@ -112,59 +112,59 @@
   "methodVersion": "V13.2",
   "ratios": {
     "hyOas": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-11",
-      "baselineMean": 3.6075,
-      "baselineStart": "2026-11-16",
-      "latest": 3.85,
-      "latestMinusPrior20Mean": 0.2425,
-      "latestOverPrior20Mean": 1.06722107,
-      "previousDate": "2026-12-11",
-      "previousValue": 3.8,
+      "baselineEnd": "2026-12-14",
+      "baselineMean": 3.633,
+      "baselineStart": "2026-11-17",
+      "latest": 3.91,
+      "latestMinusPrior20Mean": 0.277,
+      "latestOverPrior20Mean": 1.07624553,
+      "previousDate": "2026-12-14",
+      "previousValue": 3.85,
       "status": "computed_from_archive",
       "unit": "percentage_points"
     },
     "move": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-16",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-11",
-      "baselineMean": 95.45074007,
-      "baselineStart": "2026-11-13",
-      "latest": 92.3600006,
-      "latestMinusPrior20Mean": -3.09073947,
-      "latestOverPrior20Mean": 0.96761953,
-      "previousDate": "2026-12-11",
-      "previousValue": 89.5658035,
+      "baselineEnd": "2026-12-15",
+      "baselineMean": 94.69524003,
+      "baselineStart": "2026-11-17",
+      "latest": 87.9550018,
+      "latestMinusPrior20Mean": -6.74023822,
+      "latestOverPrior20Mean": 0.92882178,
+      "previousDate": "2026-12-15",
+      "previousValue": 92.5999985,
       "status": "computed_from_archive",
       "unit": "index_points"
     },
     "singleBOas": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-11",
-      "baselineMean": 3.9415,
-      "baselineStart": "2026-11-16",
-      "latest": 4.28,
-      "latestMinusPrior20Mean": 0.3385,
-      "latestOverPrior20Mean": 1.08588101,
-      "previousDate": "2026-12-11",
-      "previousValue": 4.21,
+      "baselineEnd": "2026-12-14",
+      "baselineMean": 3.977,
+      "baselineStart": "2026-11-17",
+      "latest": 4.37,
+      "latestMinusPrior20Mean": 0.393,
+      "latestOverPrior20Mean": 1.0988182,
+      "previousDate": "2026-12-14",
+      "previousValue": 4.28,
       "status": "computed_from_archive",
       "unit": "percentage_points"
     },
     "sofrMinusIorbBp": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-11",
-      "baselineMean": 3.3,
-      "baselineStart": "2026-11-13",
-      "latest": -1.0,
-      "latestMinusPrior20Mean": -4.3,
-      "latestOverPrior20Mean": null,
-      "previousDate": "2026-12-11",
-      "previousValue": -2.0,
-      "status": "ratio_not_meaningful",
+      "baselineEnd": "2026-12-14",
+      "baselineMean": 3.25,
+      "baselineStart": "2026-11-16",
+      "latest": 5.0,
+      "latestMinusPrior20Mean": 1.75,
+      "latestOverPrior20Mean": 1.53846154,
+      "previousDate": "2026-12-14",
+      "previousValue": -1.0,
+      "status": "computed_from_archive",
       "unit": "basis_points"
     },
     "vix": {
