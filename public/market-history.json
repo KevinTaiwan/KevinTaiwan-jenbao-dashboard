@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-15T11:57:05+00:00",
+  "generatedAt": "2026-12-16T05:52:18+00:00",
   "cutoff": "2026-12-15",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -51,10 +51,10 @@
       }
     },
     "usdtwd": {
-      "count": 1451,
+      "count": 1452,
       "first": "2021-11-22",
-      "last": "2026-12-14",
-      "lastValue": 33.0443993,
+      "last": "2026-12-15",
+      "lastValue": 33.0546,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance TWD=X daily indicative FX quote; Library values override on overlapping dates",
@@ -62,10 +62,10 @@
       }
     },
     "vix": {
-      "count": 9337,
+      "count": 9338,
       "first": "1990-01-02",
-      "last": "2026-12-14",
-      "lastValue": 24.61,
+      "last": "2026-12-15",
+      "lastValue": 25.4,
       "status": "ready",
       "source": {
         "name": "Cboe VIX Index official daily close",
@@ -73,10 +73,10 @@
       }
     },
     "hyOas": {
-      "count": 802,
+      "count": 803,
       "first": "2023-11-21",
-      "last": "2026-12-11",
-      "lastValue": 3.8,
+      "last": "2026-12-14",
+      "lastValue": 3.85,
       "status": "ready",
       "source": {
         "name": "FRED BAMLH0A0HYM2 daily observations (ICE BofA HY OAS, percent)",
@@ -84,10 +84,10 @@
       }
     },
     "marginDailyYi": {
-      "count": 1016,
+      "count": 1017,
       "first": "2022-10-04",
-      "last": "2026-12-14",
-      "lastValue": -41.70079,
+      "last": "2026-12-15",
+      "lastValue": -16.0752,
       "status": "ready",
       "source": {
         "name": "TWSE MI_MARGN finance outstanding daily change, includes ETFs, TWD 100m",
@@ -133,10 +133,10 @@
       "note": "The audit tracks the latest 240 Taiwan sessions. Cursor backfill on 2026-11-21 extended verified history to 2024-11-13. See sourceSnapshots for prior collections."
     },
     "us10yYield": {
-      "count": 1236,
+      "count": 1237,
       "first": "2022-01-03",
-      "last": "2026-12-14",
-      "lastValue": 4.86,
+      "last": "2026-12-15",
+      "lastValue": 4.84,
       "status": "ready",
       "source": {
         "name": "US Treasury Daily Treasury Par Yield Curve CMT",
@@ -145,17 +145,17 @@
       "latestObservationSource": {
         "name": "US Treasury Daily Treasury Par Yield Curve CMT",
         "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
-        "date": "2026-12-14",
-        "value": 4.86,
+        "date": "2026-12-15",
+        "value": 4.84,
         "fredStatus": "pending",
-        "publishedAt": "2026-12-14T20:53:04.501Z"
+        "publishedAt": "2026-12-15T20:46:03.516Z"
       }
     },
     "us10y2ySpread": {
-      "count": 1236,
+      "count": 1237,
       "first": "2022-01-03",
-      "last": "2026-12-14",
-      "lastValue": 0.14,
+      "last": "2026-12-15",
+      "lastValue": 0.17,
       "status": "ready",
       "source": {
         "name": "FRED T10Y2Y daily observations",
@@ -185,9 +185,9 @@
       }
     },
     "fedFundsEffective": {
-      "count": 1806,
+      "count": 1809,
       "first": "2022-01-01",
-      "last": "2026-12-11",
+      "last": "2026-12-14",
       "lastValue": 4.14,
       "status": "ready",
       "source": {
@@ -239,10 +239,10 @@
       }
     },
     "creditBelow130Accounts": {
-      "count": 91,
+      "count": 92,
       "first": "2026-08-03",
-      "last": "2026-12-14",
-      "lastValue": 346,
+      "last": "2026-12-15",
+      "lastValue": 465,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND belowAccNum",
@@ -250,10 +250,10 @@
       }
     },
     "creditCallAmountTwd": {
-      "count": 91,
+      "count": 92,
       "first": "2026-08-03",
-      "last": "2026-12-14",
-      "lastValue": 142120000,
+      "last": "2026-12-15",
+      "lastValue": 210411000,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND callAmt",
@@ -261,10 +261,10 @@
       }
     },
     "creditDisposalAccounts": {
-      "count": 91,
+      "count": 92,
       "first": "2026-08-03",
-      "last": "2026-12-14",
-      "lastValue": 15,
+      "last": "2026-12-15",
+      "lastValue": 34,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND exeAccNum",
@@ -272,10 +272,10 @@
       }
     },
     "creditDisposalAmountTwd": {
-      "count": 91,
+      "count": 92,
       "first": "2026-08-03",
-      "last": "2026-12-14",
-      "lastValue": 6425100,
+      "last": "2026-12-15",
+      "lastValue": 27797000,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND exeAmt",
@@ -58287,6 +58287,14 @@
       "fedFundsEffective": 4.14
     },
     {
+      "date": "2026-12-12",
+      "fedFundsEffective": 4.14
+    },
+    {
+      "date": "2026-12-13",
+      "fedFundsEffective": 4.14
+    },
+    {
       "date": "2026-12-14",
       "taiex": 37028.17,
       "foreignNetYi": 249.0728,
@@ -58305,7 +58313,9 @@
       "creditBelow130Accounts": 346,
       "creditCallAmountTwd": 142120000,
       "creditDisposalAccounts": 15,
-      "creditDisposalAmountTwd": 6425100
+      "creditDisposalAmountTwd": 6425100,
+      "hyOas": 3.85,
+      "fedFundsEffective": 4.14
     },
     {
       "date": "2026-12-15",
@@ -58314,7 +58324,16 @@
       "foreignCumulativeYi": -37430.2263,
       "marketTurnoverYiTwd": 6280.258624,
       "dayTradeTurnoverYiTwd": 2908.549292,
-      "dayTradeTurnoverSharePct": 46.3126
+      "dayTradeTurnoverSharePct": 46.3126,
+      "usdtwd": 33.0546,
+      "vix": 25.4,
+      "marginDailyYi": -16.0752,
+      "us10yYield": 4.84,
+      "us10y2ySpread": 0.17,
+      "creditBelow130Accounts": 465,
+      "creditCallAmountTwd": 210411000,
+      "creditDisposalAccounts": 34,
+      "creditDisposalAmountTwd": 27797000
     }
   ],
   "twseTurnoverAudit": {

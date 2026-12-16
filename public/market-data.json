@@ -3,9 +3,9 @@
   "audience": "public-market",
   "asOf": "2026-12-15",
   "dataStatus": "partial",
-  "updatedAt": "2026-12-15T11:57:34+00:00",
+  "updatedAt": "2026-12-16T05:52:43+00:00",
   "headline": "台股最新正式收盤 2026-12-15：36,102.06 點；其他市場指標各按自身觀測日",
-  "summary": "taiex 36,102.060（觀測日 2026-12-15）｜vix 24.610（觀測日 2026-12-14）｜usdtwd 33.044（觀測日 2026-12-14）｜hyOas 3.800（觀測日 2026-12-11）｜foreignNetYi -89.768（觀測日 2026-12-15）",
+  "summary": "taiex 36,102.060（觀測日 2026-12-15）｜vix 25.400（觀測日 2026-12-15）｜usdtwd 33.055（觀測日 2026-12-15）｜hyOas 3.850（觀測日 2026-12-14）｜foreignNetYi -89.768（觀測日 2026-12-15）",
   "market": {
     "taiex": 36102.06,
     "taiexChange": -2.5011,
@@ -13,24 +13,24 @@
     "ma10": 38957.968,
     "ma20": 39024.196,
     "ma60": 43710.7917,
-    "vix": 24.61,
+    "vix": 25.4,
     "move": 92.3600006,
-    "usdtwd": 33.0443993,
+    "usdtwd": 33.0546,
     "dxy": 105.92,
-    "us10y": 4.86,
+    "us10y": 4.84,
     "de10y": 3.3428,
-    "cnn": 24.0857142857143,
-    "marginBalanceYi": 4196.54018,
-    "marginDailyYi": -41.70079,
+    "cnn": 25.7714285714286,
+    "marginBalanceYi": 4180.46497,
+    "marginDailyYi": -16.0752,
     "marginMaintenance": 139.67,
     "foreignNetYi": -89.7677,
-    "futuresNetContracts": -91932,
-    "hyOas": 3.8,
-    "singleBOas": 4.21,
-    "sofrMinusIorb": -2.0,
-    "t10yie": 2.08,
-    "t5yie": 2.07,
-    "oil": 77.5199966,
+    "futuresNetContracts": -93429,
+    "hyOas": 3.85,
+    "singleBOas": 4.28,
+    "sofrMinusIorb": -1.0,
+    "t10yie": 2.07,
+    "t5yie": 2.03,
+    "oil": 76.0800018,
     "goldPrice": 3635.97,
     "ma120": 44442.2012,
     "ma240": 40220.0336,
@@ -124,23 +124,23 @@
       "url": "https://finance.yahoo.com/quote/DX-Y.NYB/history/"
     },
     {
-      "label": "usdtwd 觀測日 2026-12-14",
-      "date": "2026-12-14",
+      "label": "usdtwd 觀測日 2026-12-15",
+      "date": "2026-12-15",
       "url": "https://finance.yahoo.com/quote/TWD=X/history/"
     },
     {
-      "label": "vix 觀測日 2026-12-14",
-      "date": "2026-12-14",
+      "label": "vix 觀測日 2026-12-15",
+      "date": "2026-12-15",
       "url": "https://fred.stlouisfed.org/series/VIXCLS"
     },
     {
-      "label": "hyOas 觀測日 2026-12-11",
-      "date": "2026-12-11",
+      "label": "hyOas 觀測日 2026-12-14",
+      "date": "2026-12-14",
       "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
     },
     {
-      "label": "marginDailyYi 觀測日 2026-12-14",
-      "date": "2026-12-14",
+      "label": "marginDailyYi 觀測日 2026-12-15",
+      "date": "2026-12-15",
       "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN"
     },
     {
@@ -154,33 +154,33 @@
       "url": "https://www.wantgoo.com/stock/margin-trading/exclude-etf/taiex"
     },
     {
-      "label": "singleBOas 觀測日 2026-12-11",
-      "date": "2026-12-11",
+      "label": "singleBOas 觀測日 2026-12-14",
+      "date": "2026-12-14",
       "url": "https://fred.stlouisfed.org/series/BAMLH0A2HYB"
     },
     {
-      "label": "sofrMinusIorb 觀測日 2026-12-11",
-      "date": "2026-12-11",
+      "label": "sofrMinusIorb 觀測日 2026-12-14",
+      "date": "2026-12-14",
       "url": "https://fred.stlouisfed.org/series/SOFR"
     },
     {
-      "label": "t10yie 觀測日 2026-12-14",
-      "date": "2026-12-14",
+      "label": "t10yie 觀測日 2026-12-15",
+      "date": "2026-12-15",
       "url": "https://fred.stlouisfed.org/series/T10YIE"
     },
     {
-      "label": "t5yie 觀測日 2026-12-14",
-      "date": "2026-12-14",
+      "label": "t5yie 觀測日 2026-12-15",
+      "date": "2026-12-15",
       "url": "https://fred.stlouisfed.org/series/T5YIE"
     },
     {
-      "label": "marginBalanceYi 觀測日 2026-12-14",
-      "date": "2026-12-14",
+      "label": "marginBalanceYi 觀測日 2026-12-15",
+      "date": "2026-12-15",
       "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN"
     },
     {
-      "label": "cnn 觀測日 2026-12-11",
-      "date": "2026-12-11",
+      "label": "cnn 觀測日 2026-12-14",
+      "date": "2026-12-14",
       "url": "https://edition.cnn.com/markets/fear-and-greed"
     },
     {
@@ -189,13 +189,13 @@
       "url": "https://finance.yahoo.com/quote/%5EMOVE/"
     },
     {
-      "label": "futuresNetContracts 觀測日 2026-12-14",
-      "date": "2026-12-14",
+      "label": "futuresNetContracts 觀測日 2026-12-15",
+      "date": "2026-12-15",
       "url": "https://www.taifex.com.tw/cht/3/futContractsDate"
     },
     {
-      "label": "oil 觀測日 2026-12-14",
-      "date": "2026-12-14",
+      "label": "oil 觀測日 2026-12-15",
+      "date": "2026-12-15",
       "url": "https://finance.yahoo.com/quote/CL%3DF/"
     },
     {
@@ -204,8 +204,8 @@
       "url": "https://metalcharts.org/xauusd-historical-data"
     },
     {
-      "label": "us10y 觀測日 2026-12-14（美國財政部 CMT，FRED 待發布）",
-      "date": "2026-12-14",
+      "label": "us10y 觀測日 2026-12-15（美國財政部 CMT，FRED 待發布）",
+      "date": "2026-12-15",
       "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json"
     }
   ],
@@ -335,22 +335,22 @@
     "各指標保留自身原始觀測日，來源延遲不以最新交易日補值；市場敘事僅引用已核對資料。",
     "taiex 實際觀測日 2026-12-15；不保證等於首頁加權指數收盤日",
     "dxy 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
-    "usdtwd 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
-    "vix 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
-    "hyOas 實際觀測日 2026-12-11；不保證等於首頁加權指數收盤日",
-    "marginDailyYi 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
+    "usdtwd 實際觀測日 2026-12-15；不保證等於首頁加權指數收盤日",
+    "vix 實際觀測日 2026-12-15；不保證等於首頁加權指數收盤日",
+    "hyOas 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
+    "marginDailyYi 實際觀測日 2026-12-15；不保證等於首頁加權指數收盤日",
     "foreignNetYi 實際觀測日 2026-12-15；不保證等於首頁加權指數收盤日",
     "marginMaintenance 實際觀測日 2026-11-26；不保證等於首頁加權指數收盤日",
-    "us10y 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
-    "singleBOas 實際觀測日 2026-12-11；不保證等於首頁加權指數收盤日",
-    "sofrMinusIorb 實際觀測日 2026-12-11；不保證等於首頁加權指數收盤日",
-    "t10yie 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
-    "t5yie 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
-    "marginBalanceYi 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
-    "cnn 實際觀測日 2026-12-11；不保證等於首頁加權指數收盤日",
+    "us10y 實際觀測日 2026-12-15；不保證等於首頁加權指數收盤日",
+    "singleBOas 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
+    "sofrMinusIorb 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
+    "t10yie 實際觀測日 2026-12-15；不保證等於首頁加權指數收盤日",
+    "t5yie 實際觀測日 2026-12-15；不保證等於首頁加權指數收盤日",
+    "marginBalanceYi 實際觀測日 2026-12-15；不保證等於首頁加權指數收盤日",
+    "cnn 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
     "move 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
-    "futuresNetContracts 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
-    "oil 實際觀測日 2026-12-14；不保證等於首頁加權指數收盤日",
+    "futuresNetContracts 實際觀測日 2026-12-15；不保證等於首頁加權指數收盤日",
+    "oil 實際觀測日 2026-12-15；不保證等於首頁加權指數收盤日",
     "goldPrice 實際觀測日 2026-11-30；不保證等於首頁加權指數收盤日"
   ],
   "marginMaintenanceCoverage": {
