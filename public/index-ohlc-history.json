@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-index-ohlc",
-  "generatedAt": "2026-12-17T05:29:58.417411+00:00",
-  "cutoff": "2026-12-16",
+  "generatedAt": "2026-12-17T12:46:15.950641+00:00",
+  "cutoff": "2026-12-17",
   "retention": "permanent-no-date-limit",
   "minimumTradingSessions": 240,
   "sourceRegistry": {
@@ -52,9 +52,9 @@
       "label": "Taiwan Stock Exchange Capitalization Weighted Stock Index",
       "symbol": "TAIEX",
       "unit": "index points",
-      "count": 1230,
+      "count": 1231,
       "first": "2021-11-22",
-      "last": "2026-12-16",
+      "last": "2026-12-17",
       "rows": [
         {
           "date": "2021-11-22",
@@ -9894,6 +9894,14 @@
           "high": 36947.41,
           "low": 34847.88,
           "close": 36866.52,
+          "source": "TWSE"
+        },
+        {
+          "date": "2026-12-17",
+          "open": 37487.85,
+          "high": 38411.45,
+          "low": 37487.85,
+          "close": 38267.23,
           "source": "TWSE"
         }
       ]
