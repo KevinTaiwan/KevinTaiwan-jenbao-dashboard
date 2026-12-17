@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-index-ohlc",
-  "generatedAt": "2026-12-16T09:40:24.943152+00:00",
+  "generatedAt": "2026-12-17T05:29:58.417411+00:00",
   "cutoff": "2026-12-16",
   "retention": "permanent-no-date-limit",
   "minimumTradingSessions": 240,
@@ -104448,9 +104448,9 @@
       "label": "Nasdaq Composite Index",
       "symbol": "^IXIC",
       "unit": "index points",
-      "count": 1256,
+      "count": 1257,
       "first": "2021-11-29",
-      "last": "2026-12-15",
+      "last": "2026-12-16",
       "rows": [
         {
           "date": "2021-11-29",
@@ -114499,6 +114499,14 @@
           "low": 23104.2,
           "close": 23106.43,
           "source": "NASDAQ_COMP"
+        },
+        {
+          "date": "2026-12-16",
+          "open": 23349.53,
+          "high": 23543.52,
+          "low": 23045.12,
+          "close": 23448.5,
+          "source": "NASDAQ_COMP"
         }
       ]
     },
@@ -114506,9 +114514,9 @@
       "label": "PHLX Semiconductor Index",
       "symbol": "^SOX",
       "unit": "index points",
-      "count": 1252,
+      "count": 1253,
       "first": "2021-11-29",
-      "last": "2026-12-15",
+      "last": "2026-12-16",
       "rows": [
         {
           "date": "2021-11-29",
@@ -124524,6 +124532,14 @@
           "high": 9122.51,
           "low": 8838.3,
           "close": 8840.19,
+          "source": "NASDAQ_SOX"
+        },
+        {
+          "date": "2026-12-16",
+          "open": 9306.35,
+          "high": 9461.03,
+          "low": 9061.2,
+          "close": 9369.93,
           "source": "NASDAQ_SOX"
         }
       ]
