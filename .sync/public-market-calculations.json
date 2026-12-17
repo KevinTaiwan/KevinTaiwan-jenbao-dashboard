@@ -90,16 +90,16 @@
   },
   "inputs": {
     "index-ohlc-history.json": {
-      "gitBlobSha": "30a3ca3c38483b4a9b949c3e5469e950f706f5fc",
-      "sha256": "e902804a1cf465a34e142893a9060ebc52fbc9d9cb654fdf04b5255f3fa4e23d"
+      "gitBlobSha": "f9e1c3ebd566db9512b287a6d67e0fc637d95865",
+      "sha256": "e96b7f7bcc8a5ad2026c61c19c6840d9f135adfd527dc4541795799fd3600fb4"
     },
     "market-center-history.json": {
       "gitBlobSha": "f08108cea888a04460a0daf2c634d44d56494a43",
       "sha256": "eec2b68456797de9c1b7e7386c052e2eabe0a8e3646f4683aac7a6f17c58ec3e"
     },
     "market-history.json": {
-      "gitBlobSha": "c48f819de6da6e932bf5799a4934c420c870cd05",
-      "sha256": "4e0684f7419b3f0c9500ba3ab09c837d5be55d89c1733cbfb7bd1bad576c3d8c"
+      "gitBlobSha": "3221d7d123d007db4459ac3c761afb0d1a19f669",
+      "sha256": "ed5bd08ac4102cd33fb0dacb86a151c6ffd32cfd5ae078f2f70e0340c84db24c"
     }
   },
   "method": {
@@ -168,16 +168,16 @@
       "unit": "basis_points"
     },
     "vix": {
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-16",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-14",
-      "baselineMean": 24.2935,
-      "baselineStart": "2026-11-17",
-      "latest": 25.4,
-      "latestMinusPrior20Mean": 1.1065,
-      "latestOverPrior20Mean": 1.04554716,
-      "previousDate": "2026-12-14",
-      "previousValue": 24.61,
+      "baselineEnd": "2026-12-15",
+      "baselineMean": 24.2905,
+      "baselineStart": "2026-11-18",
+      "latest": 23.77,
+      "latestMinusPrior20Mean": -0.5205,
+      "latestOverPrior20Mean": 0.97857187,
+      "previousDate": "2026-12-15",
+      "previousValue": 25.4,
       "status": "computed_from_archive",
       "unit": "index_points"
     }
