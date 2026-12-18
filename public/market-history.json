@@ -58385,16 +58385,16 @@
     }
   ],
   "twseTurnoverAudit": {
-    "generatedAt": "2026-12-17T12:46:15.776407+00:00",
+    "generatedAt": "2026-12-18T07:04:00.341981+00:00",
     "target": 1000,
     "counts": {
       "marketTurnoverYiTwd": 1202,
       "dayTradeTurnoverYiTwd": 1202,
       "dayTradeTurnoverSharePct": 1202
     },
-    "marketDatesDownloaded": 34,
-    "dayTradeDatesDownloaded": 34,
-    "dayTradeDatesReconciled": 34,
+    "marketDatesDownloaded": 1065,
+    "dayTradeDatesDownloaded": 1064,
+    "dayTradeDatesReconciled": 1064,
     "sourceIssues": [],
     "mismatchExamples": [],
     "mismatchCount": 0,
