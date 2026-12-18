@@ -3,9 +3,9 @@
   "audience": "public-market",
   "asOf": "2026-12-18",
   "dataStatus": "partial",
-  "updatedAt": "2026-12-18T16:10:07+00:00",
+  "updatedAt": "2026-12-18T21:02:19+00:00",
   "headline": "台股最新正式收盤 2026-12-18：38,437.38 點；其他市場指標各按自身觀測日",
-  "summary": "taiex 38,437.380（觀測日 2026-12-18）｜vix 20.380（觀測日 2026-12-17）｜usdtwd 33.076（觀測日 2026-12-18）｜hyOas 3.890（觀測日 2026-12-16）｜foreignNetYi 207.709（觀測日 2026-12-18）",
+  "summary": "taiex 38,437.380（觀測日 2026-12-18）｜vix 20.380（觀測日 2026-12-17）｜usdtwd 33.076（觀測日 2026-12-18）｜hyOas 3.710（觀測日 2026-12-17）｜foreignNetYi 207.709（觀測日 2026-12-18）",
   "market": {
     "taiex": 38437.38,
     "taiexChange": 0.4446,
@@ -17,7 +17,7 @@
     "move": 88.2049026,
     "usdtwd": 33.076,
     "dxy": 106.366,
-    "us10y": 4.99,
+    "us10y": 4.98,
     "de10y": 3.3428,
     "cnn": 32.0285714285714,
     "marginBalanceYi": 4219.64389,
@@ -25,8 +25,8 @@
     "marginMaintenance": 139.67,
     "foreignNetYi": 207.7086,
     "futuresNetContracts": -104631,
-    "hyOas": 3.89,
-    "singleBOas": 4.37,
+    "hyOas": 3.71,
+    "singleBOas": 4.16,
     "sofrMinusIorb": 2.0,
     "t10yie": 2.13,
     "t5yie": 2.11,
@@ -134,8 +134,8 @@
       "url": "https://fred.stlouisfed.org/series/VIXCLS"
     },
     {
-      "label": "hyOas 觀測日 2026-12-16",
-      "date": "2026-12-16",
+      "label": "hyOas 觀測日 2026-12-17",
+      "date": "2026-12-17",
       "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
     },
     {
@@ -154,8 +154,8 @@
       "url": "https://www.wantgoo.com/stock/margin-trading/exclude-etf/taiex"
     },
     {
-      "label": "singleBOas 觀測日 2026-12-16",
-      "date": "2026-12-16",
+      "label": "singleBOas 觀測日 2026-12-17",
+      "date": "2026-12-17",
       "url": "https://fred.stlouisfed.org/series/BAMLH0A2HYB"
     },
     {
@@ -204,8 +204,8 @@
       "url": "https://metalcharts.org/xauusd-historical-data"
     },
     {
-      "label": "us10y 觀測日 2026-12-17（美國財政部 CMT，FRED 待發布）",
-      "date": "2026-12-17",
+      "label": "us10y 觀測日 2026-12-18（美國財政部 CMT，FRED 待發布）",
+      "date": "2026-12-18",
       "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json"
     }
   ],
@@ -337,12 +337,12 @@
     "dxy 實際觀測日 2026-12-18；不保證等於首頁加權指數收盤日",
     "usdtwd 實際觀測日 2026-12-18；不保證等於首頁加權指數收盤日",
     "vix 實際觀測日 2026-12-17；不保證等於首頁加權指數收盤日",
-    "hyOas 實際觀測日 2026-12-16；不保證等於首頁加權指數收盤日",
+    "hyOas 實際觀測日 2026-12-17；不保證等於首頁加權指數收盤日",
     "marginDailyYi 實際觀測日 2026-12-18；不保證等於首頁加權指數收盤日",
     "foreignNetYi 實際觀測日 2026-12-18；不保證等於首頁加權指數收盤日",
     "marginMaintenance 實際觀測日 2026-11-26；不保證等於首頁加權指數收盤日",
-    "us10y 實際觀測日 2026-12-17；不保證等於首頁加權指數收盤日",
-    "singleBOas 實際觀測日 2026-12-16；不保證等於首頁加權指數收盤日",
+    "us10y 實際觀測日 2026-12-18；不保證等於首頁加權指數收盤日",
+    "singleBOas 實際觀測日 2026-12-17；不保證等於首頁加權指數收盤日",
     "sofrMinusIorb 實際觀測日 2026-12-17；不保證等於首頁加權指數收盤日",
     "t10yie 實際觀測日 2026-12-17；不保證等於首頁加權指數收盤日",
     "t5yie 實際觀測日 2026-12-17；不保證等於首頁加權指數收盤日",
