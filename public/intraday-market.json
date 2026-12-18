@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-intraday",
-  "generatedAt": "2026-12-18T01:34:35+00:00",
-  "asOfTaipei": "2026-12-18T09:34:35+08:00",
+  "generatedAt": "2026-12-18T02:01:27+00:00",
+  "asOfTaipei": "2026-12-18T10:01:27+08:00",
   "refreshIntentMinutes": 5,
   "actualQuoteDelayVaries": true,
   "tradingSessions": "TAIEX 09:00-13:30 Asia/Taipei; S&P 500, Nasdaq Composite and SOX use the New York cash session calendar",
@@ -11,36 +11,99 @@
       "market": "taiex",
       "date": "2026-12-18",
       "status": "provisional",
-      "source": "Yahoo query1 5m index quote (delayed/indicative)",
-      "sourceDelayMinutes": 0,
+      "source": "Cnyes 5m index quote (delayed/indicative)",
+      "sourceDelayMinutes": null,
       "latest": {
-        "open": 39030.4414,
-        "high": 39409.0391,
-        "low": 38860.1719,
-        "close": 38901.7188,
-        "lastCandleTime": "2026-12-18T09:10:00+08:00"
+        "open": 38267.23,
+        "high": 39409.04,
+        "low": 38267.23,
+        "close": 38921.62,
+        "lastCandleTime": "2026-12-18T09:55:00+08:00"
       },
       "candles": [
         {
           "time": "2026-12-18T09:00:00+08:00",
-          "open": 39030.4414,
-          "high": 39409.0391,
-          "low": 39030.4414,
-          "close": 39142.0781
+          "open": 38267.23,
+          "high": 39409.04,
+          "low": 38267.23,
+          "close": 39142.08
         },
         {
           "time": "2026-12-18T09:05:00+08:00",
-          "open": 39137.2617,
-          "high": 39181.1016,
-          "low": 39062.75,
-          "close": 39118.1094
+          "open": 39145.39,
+          "high": 39179.12,
+          "low": 39069.75,
+          "close": 39118.11
         },
         {
           "time": "2026-12-18T09:10:00+08:00",
-          "open": 39073.7188,
-          "high": 39119.0391,
-          "low": 38860.1719,
-          "close": 38901.7188
+          "open": 39118.11,
+          "high": 39118.11,
+          "low": 38868.48,
+          "close": 38909.5
+        },
+        {
+          "time": "2026-12-18T09:15:00+08:00",
+          "open": 38915.79,
+          "high": 39034.53,
+          "low": 38895.48,
+          "close": 38980.93
+        },
+        {
+          "time": "2026-12-18T09:20:00+08:00",
+          "open": 39005.98,
+          "high": 39005.98,
+          "low": 38765.99,
+          "close": 38765.99
+        },
+        {
+          "time": "2026-12-18T09:25:00+08:00",
+          "open": 38765.99,
+          "high": 38837.05,
+          "low": 38705.48,
+          "close": 38795.61
+        },
+        {
+          "time": "2026-12-18T09:30:00+08:00",
+          "open": 38795.61,
+          "high": 38811.36,
+          "low": 38738.94,
+          "close": 38754.03
+        },
+        {
+          "time": "2026-12-18T09:35:00+08:00",
+          "open": 38754.03,
+          "high": 38914.84,
+          "low": 38698.98,
+          "close": 38914.84
+        },
+        {
+          "time": "2026-12-18T09:40:00+08:00",
+          "open": 38914.84,
+          "high": 38951.65,
+          "low": 38884.3,
+          "close": 38905.82
+        },
+        {
+          "time": "2026-12-18T09:45:00+08:00",
+          "open": 38905.82,
+          "high": 38985.85,
+          "low": 38889.32,
+          "close": 38920.64
+        },
+        {
+          "time": "2026-12-18T09:50:00+08:00",
+          "open": 38876.69,
+          "high": 38942.45,
+          "low": 38809.01,
+          "close": 38900.77
+        },
+        {
+          "time": "2026-12-18T09:55:00+08:00",
+          "open": 38900.77,
+          "high": 38960.01,
+          "low": 38887.63,
+          "close": 38921.62
         }
       ],
       "turnoverYiTwd": null,
@@ -49,7 +112,7 @@
       "projectionIsEstimate": false,
       "turnoverStatus": "unavailable_not_inferred_from_shares",
       "note": "OHLC are 5-minute provisional candles, not official closing values. Volume is monetary turnover (億元), never index share count.",
-      "quoteAgeMinutes": 24.6
+      "quoteAgeMinutes": 6.5
     },
     "sp500": {
       "market": "sp500",
