@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-22T08:41:42+00:00",
+  "generatedAt": "2026-12-22T16:36:05+00:00",
   "cutoff": "2026-12-22",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -40,10 +40,10 @@
       }
     },
     "dxy": {
-      "count": 1278,
+      "count": 1279,
       "first": "2021-11-22",
-      "last": "2026-12-21",
-      "lastValue": 106.176,
+      "last": "2026-12-22",
+      "lastValue": 106.169,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance DX-Y.NYB daily market close (not ICE licensed feed)",
@@ -51,10 +51,10 @@
       }
     },
     "usdtwd": {
-      "count": 1456,
+      "count": 1457,
       "first": "2021-11-22",
-      "last": "2026-12-21",
-      "lastValue": 33.018,
+      "last": "2026-12-22",
+      "lastValue": 33.094,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance TWD=X daily indicative FX quote; Library values override on overlapping dates",
@@ -73,10 +73,10 @@
       }
     },
     "hyOas": {
-      "count": 807,
+      "count": 808,
       "first": "2023-11-21",
-      "last": "2026-12-18",
-      "lastValue": 3.65,
+      "last": "2026-12-21",
+      "lastValue": 3.57,
       "status": "ready",
       "source": {
         "name": "FRED BAMLH0A0HYM2 daily observations (ICE BofA HY OAS, percent)",
@@ -84,10 +84,10 @@
       }
     },
     "marginDailyYi": {
-      "count": 1021,
+      "count": 1022,
       "first": "2022-10-04",
-      "last": "2026-12-21",
-      "lastValue": 20.3349,
+      "last": "2026-12-22",
+      "lastValue": 3.2742,
       "status": "ready",
       "source": {
         "name": "TWSE MI_MARGN finance outstanding daily change, includes ETFs, TWD 100m",
@@ -163,10 +163,10 @@
       }
     },
     "voo": {
-      "count": 1275,
+      "count": 1276,
       "first": "2021-11-22",
-      "last": "2026-12-21",
-      "lastValue": 671.9,
+      "last": "2026-12-22",
+      "lastValue": 667.8,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance VOO daily ETF Close, USD, unadjusted; excludes distributions",
@@ -174,10 +174,10 @@
       }
     },
     "qqq": {
-      "count": 1275,
+      "count": 1276,
       "first": "2021-11-22",
-      "last": "2026-12-21",
-      "lastValue": 676.41,
+      "last": "2026-12-22",
+      "lastValue": 665.44,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance QQQ daily ETF Close, USD, unadjusted; excludes distributions",
@@ -207,26 +207,26 @@
       "lastValue": 7260.053936
     },
     "dayTradeTurnoverYiTwd": {
-      "count": 1204,
+      "count": 1205,
       "status": "ready",
       "source": {
         "name": "TWSE day-trading traded value, (buy+sell)/2, 億元",
         "url": "https://www.twse.com.tw/rwd/zh/afterTrading/TWTB4U2"
       },
       "first": "2022-01-03",
-      "last": "2026-12-21",
-      "lastValue": 3156.53939
+      "last": "2026-12-22",
+      "lastValue": 3404.464602
     },
     "dayTradeTurnoverSharePct": {
-      "count": 1204,
+      "count": 1205,
       "status": "ready",
       "source": {
         "name": "TWSE day-trading成交金額占大盤成交金額, %",
         "url": "https://www.twse.com.tw/rwd/zh/afterTrading/TWTB4U2"
       },
       "first": "2022-01-03",
-      "last": "2026-12-21",
-      "lastValue": 41.8832
+      "last": "2026-12-22",
+      "lastValue": 46.5476
     },
     "foreignCumulativeYi": {
       "count": 1022,
@@ -239,10 +239,10 @@
       }
     },
     "creditBelow130Accounts": {
-      "count": 96,
+      "count": 97,
       "first": "2026-08-03",
-      "last": "2026-12-21",
-      "lastValue": 102,
+      "last": "2026-12-22",
+      "lastValue": 101,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND belowAccNum",
@@ -250,10 +250,10 @@
       }
     },
     "creditCallAmountTwd": {
-      "count": 96,
+      "count": 97,
       "first": "2026-08-03",
-      "last": "2026-12-21",
-      "lastValue": 1892000,
+      "last": "2026-12-22",
+      "lastValue": 2422000,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND callAmt",
@@ -261,10 +261,10 @@
       }
     },
     "creditDisposalAccounts": {
-      "count": 96,
+      "count": 97,
       "first": "2026-08-03",
-      "last": "2026-12-21",
-      "lastValue": 11,
+      "last": "2026-12-22",
+      "lastValue": 15,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND exeAccNum",
@@ -272,10 +272,10 @@
       }
     },
     "creditDisposalAmountTwd": {
-      "count": 96,
+      "count": 97,
       "first": "2026-08-03",
-      "last": "2026-12-21",
-      "lastValue": 3722600,
+      "last": "2026-12-22",
+      "lastValue": 19724560,
       "status": "partial",
       "source": {
         "name": "TWSE BFIJ3U_TREND exeAmt",
@@ -58428,27 +58428,39 @@
       "dayTradeTurnoverSharePct": 41.8832,
       "us10yYield": 5.02,
       "us10y2ySpread": 0.16,
-      "vix": 17.0
+      "vix": 17.0,
+      "hyOas": 3.57
     },
     {
       "date": "2026-12-22",
       "taiex": 38667.49,
       "foreignNetYi": -158.1088,
       "foreignCumulativeYi": -37004.1391,
-      "marketTurnoverYiTwd": 7260.053936
+      "marketTurnoverYiTwd": 7260.053936,
+      "dxy": 106.169,
+      "usdtwd": 33.094,
+      "marginDailyYi": 3.2742,
+      "voo": 667.8,
+      "qqq": 665.44,
+      "creditBelow130Accounts": 101,
+      "creditCallAmountTwd": 2422000,
+      "creditDisposalAccounts": 15,
+      "creditDisposalAmountTwd": 19724560,
+      "dayTradeTurnoverYiTwd": 3404.464602,
+      "dayTradeTurnoverSharePct": 46.5476
     }
   ],
   "twseTurnoverAudit": {
-    "generatedAt": "2026-12-22T08:41:57.997526+00:00",
+    "generatedAt": "2026-12-22T16:36:20.699330+00:00",
     "target": 1000,
     "counts": {
       "marketTurnoverYiTwd": 1205,
-      "dayTradeTurnoverYiTwd": 1204,
-      "dayTradeTurnoverSharePct": 1204
+      "dayTradeTurnoverYiTwd": 1205,
+      "dayTradeTurnoverSharePct": 1205
     },
     "marketDatesDownloaded": 37,
-    "dayTradeDatesDownloaded": 36,
-    "dayTradeDatesReconciled": 36,
+    "dayTradeDatesDownloaded": 37,
+    "dayTradeDatesReconciled": 37,
     "sourceIssues": [],
     "mismatchExamples": [],
     "mismatchCount": 0,
