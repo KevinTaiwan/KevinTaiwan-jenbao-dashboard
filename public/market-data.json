@@ -3,9 +3,9 @@
   "audience": "public-market",
   "asOf": "2026-12-21",
   "dataStatus": "partial",
-  "updatedAt": "2026-12-22T01:16:53+00:00",
+  "updatedAt": "2026-12-22T08:42:25+00:00",
   "headline": "台股最新正式收盤 2026-12-21：39,520.69 點；其他市場指標各按自身觀測日",
-  "summary": "taiex 39,520.690（觀測日 2026-12-21）｜vix 17.390（觀測日 2026-12-18）｜usdtwd 33.018（觀測日 2026-12-21）｜hyOas 3.650（觀測日 2026-12-18）｜foreignNetYi 472.152（觀測日 2026-12-21）",
+  "summary": "taiex 39,520.690（觀測日 2026-12-21）｜vix 17.000（觀測日 2026-12-21）｜usdtwd 33.018（觀測日 2026-12-21）｜hyOas 3.650（觀測日 2026-12-18）｜foreignNetYi -158.109（觀測日 2026-12-22）",
   "market": {
     "taiex": 39520.69,
     "taiexChange": 2.8184,
@@ -13,17 +13,17 @@
     "ma10": 37952.666,
     "ma20": 39105.438,
     "ma60": 43145.0472,
-    "vix": 17.39,
+    "vix": 17.0,
     "move": 86.9231033,
     "usdtwd": 33.018,
     "dxy": 106.176,
     "us10y": 5.02,
     "de10y": 3.3428,
-    "cnn": 40.4285714285714,
+    "cnn": 40.1428571428571,
     "marginBalanceYi": 4240.0571,
     "marginDailyYi": 20.3349,
     "marginMaintenance": 139.67,
-    "foreignNetYi": 472.1524,
+    "foreignNetYi": -158.1088,
     "futuresNetContracts": -107488,
     "hyOas": 3.65,
     "singleBOas": 4.09,
@@ -109,7 +109,12 @@
     {
       "label": "扣 ETF 融資維持率時效",
       "status": "FAIL",
-      "detail": "FAIL：觀測日 2026-11-26，落後已歸檔台股交易日 17 日；不得視為最新值"
+      "detail": "FAIL：觀測日 2026-11-26，落後已歸檔台股交易日 18 日；不得視為最新值"
+    },
+    {
+      "label": "台股正式日線待同步",
+      "status": "WARN",
+      "detail": "收盤序列已至 2026-12-22；正式日線及均線維持 2026-12-21，待來源完整K線。"
     }
   ],
   "sources": [
@@ -129,8 +134,8 @@
       "url": "https://finance.yahoo.com/quote/TWD=X/history/"
     },
     {
-      "label": "vix 觀測日 2026-12-18",
-      "date": "2026-12-18",
+      "label": "vix 觀測日 2026-12-21",
+      "date": "2026-12-21",
       "url": "https://fred.stlouisfed.org/series/VIXCLS"
     },
     {
@@ -144,8 +149,8 @@
       "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN"
     },
     {
-      "label": "foreignNetYi 觀測日 2026-12-21",
-      "date": "2026-12-21",
+      "label": "foreignNetYi 觀測日 2026-12-22",
+      "date": "2026-12-22",
       "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U"
     },
     {
@@ -179,8 +184,8 @@
       "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN"
     },
     {
-      "label": "cnn 觀測日 2026-12-18",
-      "date": "2026-12-18",
+      "label": "cnn 觀測日 2026-12-21",
+      "date": "2026-12-21",
       "url": "https://edition.cnn.com/markets/fear-and-greed"
     },
     {
@@ -336,10 +341,10 @@
     "taiex 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
     "dxy 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
     "usdtwd 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
-    "vix 實際觀測日 2026-12-18；不保證等於首頁加權指數收盤日",
+    "vix 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
     "hyOas 實際觀測日 2026-12-18；不保證等於首頁加權指數收盤日",
     "marginDailyYi 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
-    "foreignNetYi 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
+    "foreignNetYi 實際觀測日 2026-12-22；不保證等於首頁加權指數收盤日",
     "marginMaintenance 實際觀測日 2026-11-26；不保證等於首頁加權指數收盤日",
     "us10y 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
     "singleBOas 實際觀測日 2026-12-18；不保證等於首頁加權指數收盤日",
@@ -347,7 +352,7 @@
     "t10yie 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
     "t5yie 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
     "marginBalanceYi 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
-    "cnn 實際觀測日 2026-12-18；不保證等於首頁加權指數收盤日",
+    "cnn 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
     "move 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
     "futuresNetContracts 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
     "oil 實際觀測日 2026-12-21；不保證等於首頁加權指數收盤日",
@@ -355,10 +360,10 @@
   ],
   "marginMaintenanceCoverage": {
     "targetTradingDays": 240,
-    "observedTradingDays": 223,
-    "missingTradingDays": 17,
-    "targetFirst": "2025-12-23",
-    "targetLast": "2026-12-21",
+    "observedTradingDays": 222,
+    "missingTradingDays": 18,
+    "targetFirst": "2025-12-24",
+    "targetLast": "2026-12-22",
     "status": "partial",
     "sourceUrl": "https://www.wantgoo.com/stock/margin-trading/exclude-etf/taiex"
   }
