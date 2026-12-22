@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-22T16:36:05+00:00",
+  "generatedAt": "2026-12-22T21:51:36+00:00",
   "cutoff": "2026-12-22",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -133,9 +133,9 @@
       "note": "The audit tracks the latest 240 Taiwan sessions. Cursor backfill on 2026-11-21 extended verified history to 2024-11-13. See sourceSnapshots for prior collections."
     },
     "us10yYield": {
-      "count": 1241,
+      "count": 1242,
       "first": "2022-01-03",
-      "last": "2026-12-21",
+      "last": "2026-12-22",
       "lastValue": 5.02,
       "status": "ready",
       "source": {
@@ -145,10 +145,10 @@
       "latestObservationSource": {
         "name": "US Treasury Daily Treasury Par Yield Curve CMT",
         "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "value": 5.02,
         "fredStatus": "pending",
-        "publishedAt": "2026-12-21T20:49:15.078Z"
+        "publishedAt": "2026-12-22T20:48:43.296Z"
       }
     },
     "us10y2ySpread": {
@@ -185,9 +185,9 @@
       }
     },
     "fedFundsEffective": {
-      "count": 1813,
+      "count": 1816,
       "first": "2022-01-01",
-      "last": "2026-12-18",
+      "last": "2026-12-21",
       "lastValue": 4.14,
       "status": "ready",
       "source": {
@@ -58410,6 +58410,14 @@
       "fedFundsEffective": 4.14
     },
     {
+      "date": "2026-12-19",
+      "fedFundsEffective": 4.14
+    },
+    {
+      "date": "2026-12-20",
+      "fedFundsEffective": 4.14
+    },
+    {
       "date": "2026-12-21",
       "taiex": 39520.69,
       "foreignNetYi": 472.1524,
@@ -58429,7 +58437,8 @@
       "us10yYield": 5.02,
       "us10y2ySpread": 0.16,
       "vix": 17.0,
-      "hyOas": 3.57
+      "hyOas": 3.57,
+      "fedFundsEffective": 4.14
     },
     {
       "date": "2026-12-22",
@@ -58447,7 +58456,8 @@
       "creditDisposalAccounts": 15,
       "creditDisposalAmountTwd": 19724560,
       "dayTradeTurnoverYiTwd": 3404.464602,
-      "dayTradeTurnoverSharePct": 46.5476
+      "dayTradeTurnoverSharePct": 46.5476,
+      "us10yYield": 5.02
     }
   ],
   "twseTurnoverAudit": {
