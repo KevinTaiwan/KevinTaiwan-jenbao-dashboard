@@ -45,44 +45,44 @@
       }
     },
     "taiex": {
-      "asOf": "2026-12-21",
-      "close": 39520.69,
+      "asOf": "2026-12-22",
+      "close": 38667.49,
       "movingAverages": {
-        "10": 37952.666,
-        "120": 44184.8724,
-        "20": 39105.438,
-        "240": 40396.0842,
-        "5": 37838.776,
-        "60": 43145.0472
+        "10": 37921.734,
+        "120": 44132.1023,
+        "20": 39032.695,
+        "240": 40439.2384,
+        "5": 38351.862,
+        "60": 42992.8358
       },
-      "previousClose": 38437.38,
-      "previousDate": "2026-12-18",
+      "previousClose": 39520.69,
+      "previousDate": "2026-12-21",
       "windows": {
         "20": {
-          "annualizedVolatilityPct": 55.091557,
+          "annualizedVolatilityPct": 45.428797,
           "availableReturns": 20,
-          "endDate": "2026-12-21",
+          "endDate": "2026-12-22",
           "maxDrawdownPct": -14.130812,
           "requiredReturns": 20,
-          "startDate": "2026-11-23",
+          "startDate": "2026-11-24",
           "status": "computed_from_archive"
         },
         "252": {
-          "annualizedVolatilityPct": 33.593527,
+          "annualizedVolatilityPct": 33.669663,
           "availableReturns": 252,
-          "endDate": "2026-12-21",
+          "endDate": "2026-12-22",
           "maxDrawdownPct": -27.676745,
           "requiredReturns": 252,
-          "startDate": "2025-12-04",
+          "startDate": "2025-12-05",
           "status": "computed_from_archive"
         },
         "60": {
-          "annualizedVolatilityPct": 45.010936,
+          "annualizedVolatilityPct": 45.165537,
           "availableReturns": 60,
-          "endDate": "2026-12-21",
+          "endDate": "2026-12-22",
           "maxDrawdownPct": -27.676745,
           "requiredReturns": 60,
-          "startDate": "2026-09-21",
+          "startDate": "2026-09-22",
           "status": "computed_from_archive"
         }
       }
@@ -90,16 +90,16 @@
   },
   "inputs": {
     "index-ohlc-history.json": {
-      "gitBlobSha": "2768ee8b01f64430ef80e1a1c828fca17496139c",
-      "sha256": "3601cc022968ba0494afa9eb5014c41c778f714af225977f6f63b592f2cbf90c"
+      "gitBlobSha": "fd84e5b1dfed5ae11c67948936ef6668e346d2fa",
+      "sha256": "af23859af21143a7d520c8c2ab718b93c0a8dde3172a9c3256017272a0056694"
     },
     "market-center-history.json": {
-      "gitBlobSha": "83b3070cca6d56f855753fe9ef92b20c6b524f16",
-      "sha256": "5a28bc50dbef87ce85817658ca610543af0933d2727b6eccebb78443199eef69"
+      "gitBlobSha": "a64f05b3ba2639dee517f059e1385d32f22c5f3d",
+      "sha256": "6f48f91d2fc1e5c5434d36da309c9a5a067d18ecc63b3f758c1ea2068e9f537c"
     },
     "market-history.json": {
-      "gitBlobSha": "d99e3718fc095315798216155da8bfc2858ced7e",
-      "sha256": "f5f79d017a637e668b48b9d8330af48f6331497166ddf0a69d22c064bae4baf9"
+      "gitBlobSha": "43244a1b084bd9a9f26836ed4a6c27a426352541",
+      "sha256": "2ffcb886021908912e045edff5412082cd7d2e0d3efc58394793f1f39cb86b84"
     }
   },
   "method": {
@@ -112,58 +112,58 @@
   "methodVersion": "V13.2",
   "ratios": {
     "hyOas": {
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-21",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-17",
-      "baselineMean": 3.6875,
-      "baselineStart": "2026-11-20",
-      "latest": 3.65,
-      "latestMinusPrior20Mean": -0.0375,
-      "latestOverPrior20Mean": 0.98983051,
-      "previousDate": "2026-12-17",
-      "previousValue": 3.71,
+      "baselineEnd": "2026-12-18",
+      "baselineMean": 3.682,
+      "baselineStart": "2026-11-23",
+      "latest": 3.57,
+      "latestMinusPrior20Mean": -0.112,
+      "latestOverPrior20Mean": 0.96958175,
+      "previousDate": "2026-12-18",
+      "previousValue": 3.65,
       "status": "computed_from_archive",
       "unit": "percentage_points"
     },
     "move": {
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-18",
-      "baselineMean": 93.03140029,
-      "baselineStart": "2026-11-20",
-      "latest": 86.9231033,
-      "latestMinusPrior20Mean": -6.10829699,
-      "latestOverPrior20Mean": 0.93434156,
-      "previousDate": "2026-12-18",
-      "previousValue": 88.2049026,
+      "baselineEnd": "2026-12-21",
+      "baselineMean": 92.0619606,
+      "baselineStart": "2026-11-23",
+      "latest": 86.8789978,
+      "latestMinusPrior20Mean": -5.1829628,
+      "latestOverPrior20Mean": 0.94370136,
+      "previousDate": "2026-12-21",
+      "previousValue": 86.9231033,
       "status": "computed_from_archive",
       "unit": "index_points"
     },
     "singleBOas": {
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-21",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-17",
-      "baselineMean": 4.0615,
-      "baselineStart": "2026-11-20",
-      "latest": 4.09,
-      "latestMinusPrior20Mean": 0.0285,
-      "latestOverPrior20Mean": 1.00701711,
-      "previousDate": "2026-12-17",
-      "previousValue": 4.16,
+      "baselineEnd": "2026-12-18",
+      "baselineMean": 4.062,
+      "baselineStart": "2026-11-23",
+      "latest": 3.99,
+      "latestMinusPrior20Mean": -0.072,
+      "latestOverPrior20Mean": 0.98227474,
+      "previousDate": "2026-12-18",
+      "previousValue": 4.09,
       "status": "computed_from_archive",
       "unit": "percentage_points"
     },
     "sofrMinusIorbBp": {
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-21",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-17",
-      "baselineMean": 3.5,
-      "baselineStart": "2026-11-19",
-      "latest": 3.0,
-      "latestMinusPrior20Mean": -0.5,
-      "latestOverPrior20Mean": 0.85714286,
-      "previousDate": "2026-12-17",
-      "previousValue": 2.0,
+      "baselineEnd": "2026-12-18",
+      "baselineMean": 3.6,
+      "baselineStart": "2026-11-20",
+      "latest": 2.0,
+      "latestMinusPrior20Mean": -1.6,
+      "latestOverPrior20Mean": 0.55555556,
+      "previousDate": "2026-12-18",
+      "previousValue": 3.0,
       "status": "computed_from_archive",
       "unit": "basis_points"
     },
