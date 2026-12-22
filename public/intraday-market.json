@@ -1,109 +1,46 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-intraday",
-  "generatedAt": "2026-12-21T18:47:25+00:00",
-  "asOfTaipei": "2026-12-22T02:47:25+08:00",
+  "generatedAt": "2026-12-22T01:15:53+00:00",
+  "asOfTaipei": "2026-12-22T09:15:53+08:00",
   "refreshIntentMinutes": 5,
   "actualQuoteDelayVaries": true,
   "tradingSessions": "TAIEX 09:00-13:30 Asia/Taipei; S&P 500, Nasdaq Composite and SOX use the New York cash session calendar",
   "markets": {
     "taiex": {
       "market": "taiex",
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "status": "provisional",
       "source": "Cnyes 5m index quote (delayed/indicative)",
       "sourceDelayMinutes": null,
       "latest": {
-        "open": 38267.23,
-        "high": 39409.04,
-        "low": 38267.23,
-        "close": 38921.62,
-        "lastCandleTime": "2026-12-18T09:55:00+08:00"
+        "open": 39224.14,
+        "high": 39243.0,
+        "low": 39000.9,
+        "close": 39187.68,
+        "lastCandleTime": "2026-12-22T09:10:00+08:00"
       },
       "candles": [
         {
-          "time": "2026-12-18T09:00:00+08:00",
-          "open": 38267.23,
-          "high": 39409.04,
-          "low": 38267.23,
-          "close": 39142.08
+          "time": "2026-12-22T09:00:00+08:00",
+          "open": 39224.14,
+          "high": 39224.14,
+          "low": 39000.9,
+          "close": 39078.08
         },
         {
-          "time": "2026-12-18T09:05:00+08:00",
-          "open": 39145.39,
-          "high": 39179.12,
-          "low": 39069.75,
-          "close": 39118.11
+          "time": "2026-12-22T09:05:00+08:00",
+          "open": 39102.1,
+          "high": 39147.72,
+          "low": 39039.29,
+          "close": 39147.72
         },
         {
-          "time": "2026-12-18T09:10:00+08:00",
-          "open": 39118.11,
-          "high": 39118.11,
-          "low": 38868.48,
-          "close": 38909.5
-        },
-        {
-          "time": "2026-12-18T09:15:00+08:00",
-          "open": 38915.79,
-          "high": 39034.53,
-          "low": 38895.48,
-          "close": 38980.93
-        },
-        {
-          "time": "2026-12-18T09:20:00+08:00",
-          "open": 39005.98,
-          "high": 39005.98,
-          "low": 38765.99,
-          "close": 38765.99
-        },
-        {
-          "time": "2026-12-18T09:25:00+08:00",
-          "open": 38765.99,
-          "high": 38837.05,
-          "low": 38705.48,
-          "close": 38795.61
-        },
-        {
-          "time": "2026-12-18T09:30:00+08:00",
-          "open": 38795.61,
-          "high": 38811.36,
-          "low": 38738.94,
-          "close": 38754.03
-        },
-        {
-          "time": "2026-12-18T09:35:00+08:00",
-          "open": 38754.03,
-          "high": 38914.84,
-          "low": 38698.98,
-          "close": 38914.84
-        },
-        {
-          "time": "2026-12-18T09:40:00+08:00",
-          "open": 38914.84,
-          "high": 38951.65,
-          "low": 38884.3,
-          "close": 38905.82
-        },
-        {
-          "time": "2026-12-18T09:45:00+08:00",
-          "open": 38905.82,
-          "high": 38985.85,
-          "low": 38889.32,
-          "close": 38920.64
-        },
-        {
-          "time": "2026-12-18T09:50:00+08:00",
-          "open": 38876.69,
-          "high": 38942.45,
-          "low": 38809.01,
-          "close": 38900.77
-        },
-        {
-          "time": "2026-12-18T09:55:00+08:00",
-          "open": 38900.77,
-          "high": 38960.01,
-          "low": 38887.63,
-          "close": 38921.62
+          "time": "2026-12-22T09:10:00+08:00",
+          "open": 39121.8,
+          "high": 39243.0,
+          "low": 39085.78,
+          "close": 39187.68
         }
       ],
       "turnoverYiTwd": null,
@@ -112,7 +49,7 @@
       "projectionIsEstimate": false,
       "turnoverStatus": "unavailable_not_inferred_from_shares",
       "note": "OHLC are 5-minute provisional candles, not official closing values. Volume is monetary turnover (億元), never index share count.",
-      "quoteAgeMinutes": 6.5
+      "quoteAgeMinutes": 5.9
     },
     "sp500": {
       "market": "sp500",
@@ -1256,9 +1193,7 @@
     }
   },
   "updatedMarkets": [
-    "sp500",
-    "nasdaq",
-    "sox"
+    "taiex"
   ],
   "safetyNotes": [
     "Quote prices can be delayed; GitHub schedule and GitHub Pages deployment have additional latency.",
