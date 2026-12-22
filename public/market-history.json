@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-21T18:48:29+00:00",
+  "generatedAt": "2026-12-22T01:16:12+00:00",
   "cutoff": "2026-12-21",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -73,10 +73,10 @@
       }
     },
     "hyOas": {
-      "count": 806,
+      "count": 807,
       "first": "2023-11-21",
-      "last": "2026-12-17",
-      "lastValue": 3.71,
+      "last": "2026-12-18",
+      "lastValue": 3.65,
       "status": "ready",
       "source": {
         "name": "FRED BAMLH0A0HYM2 daily observations (ICE BofA HY OAS, percent)",
@@ -133,10 +133,10 @@
       "note": "The audit tracks the latest 240 Taiwan sessions. Cursor backfill on 2026-11-21 extended verified history to 2024-11-13. See sourceSnapshots for prior collections."
     },
     "us10yYield": {
-      "count": 1240,
+      "count": 1241,
       "first": "2022-01-03",
-      "last": "2026-12-18",
-      "lastValue": 4.98,
+      "last": "2026-12-21",
+      "lastValue": 5.02,
       "status": "ready",
       "source": {
         "name": "US Treasury Daily Treasury Par Yield Curve CMT",
@@ -145,17 +145,17 @@
       "latestObservationSource": {
         "name": "US Treasury Daily Treasury Par Yield Curve CMT",
         "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
-        "date": "2026-12-18",
-        "value": 4.98,
+        "date": "2026-12-21",
+        "value": 5.02,
         "fredStatus": "pending",
-        "publishedAt": "2026-12-18T20:50:20.113Z"
+        "publishedAt": "2026-12-21T20:49:15.078Z"
       }
     },
     "us10y2ySpread": {
-      "count": 1239,
+      "count": 1241,
       "first": "2022-01-03",
-      "last": "2026-12-17",
-      "lastValue": 0.18,
+      "last": "2026-12-21",
+      "lastValue": 0.16,
       "status": "ready",
       "source": {
         "name": "FRED T10Y2Y daily observations",
@@ -185,9 +185,9 @@
       }
     },
     "fedFundsEffective": {
-      "count": 1812,
+      "count": 1813,
       "first": "2022-01-01",
-      "last": "2026-12-17",
+      "last": "2026-12-18",
       "lastValue": 4.14,
       "status": "ready",
       "source": {
@@ -58404,7 +58404,10 @@
       "dayTradeTurnoverYiTwd": 4548.538037,
       "dayTradeTurnoverSharePct": 42.9227,
       "us10yYield": 4.98,
-      "vix": 17.39
+      "vix": 17.39,
+      "hyOas": 3.65,
+      "us10y2ySpread": 0.17,
+      "fedFundsEffective": 4.14
     },
     {
       "date": "2026-12-21",
@@ -58422,7 +58425,9 @@
       "creditDisposalAccounts": 11,
       "creditDisposalAmountTwd": 3722600,
       "dayTradeTurnoverYiTwd": 3156.53939,
-      "dayTradeTurnoverSharePct": 41.8832
+      "dayTradeTurnoverSharePct": 41.8832,
+      "us10yYield": 5.02,
+      "us10y2ySpread": 0.16
     }
   ],
   "twseTurnoverAudit": {
