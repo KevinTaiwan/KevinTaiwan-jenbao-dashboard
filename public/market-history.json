@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-23T02:03:46+00:00",
-  "cutoff": "2026-12-22",
+  "generatedAt": "2026-12-23T09:45:17+00:00",
+  "cutoff": "2026-12-23",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
     "taiex": "index pts",
@@ -29,10 +29,10 @@
   },
   "stats": {
     "taiex": {
-      "count": 1234,
+      "count": 1235,
       "first": "2021-11-22",
-      "last": "2026-12-22",
-      "lastValue": 38667.49,
+      "last": "2026-12-23",
+      "lastValue": 37271.13,
       "status": "ready",
       "source": {
         "name": "TWSE FMTQIK and retained market seed; missing closes from verified TAIEX OHLC archive",
@@ -62,10 +62,10 @@
       }
     },
     "vix": {
-      "count": 9342,
+      "count": 9343,
       "first": "1990-01-02",
-      "last": "2026-12-21",
-      "lastValue": 17.0,
+      "last": "2026-12-22",
+      "lastValue": 17.35,
       "status": "ready",
       "source": {
         "name": "Cboe VIX Index official daily close",
@@ -99,10 +99,10 @@
       }
     },
     "foreignNetYi": {
-      "count": 1022,
+      "count": 1023,
       "first": "2022-10-04",
-      "last": "2026-12-22",
-      "lastValue": -158.1088,
+      "last": "2026-12-23",
+      "lastValue": 103.8954,
       "status": "ready",
       "source": {
         "name": "TWSE BFI82U foreign cash investment net amount, TWD 100m",
@@ -124,11 +124,11 @@
         "url": "https://www.wantgoo.com/stock/margin-trading/exclude-etf/taiex"
       },
       "targetTradingDays": 240,
-      "observedInTarget": 222,
-      "missingInTarget": 18,
-      "coveragePct": 92.5,
-      "targetFirst": "2025-12-24",
-      "targetLast": "2026-12-22",
+      "observedInTarget": 221,
+      "missingInTarget": 19,
+      "coveragePct": 92.08,
+      "targetFirst": "2025-12-26",
+      "targetLast": "2026-12-23",
       "dataScope": "TWSE listed-stock financing maintenance excluding ETFs; vendor-provided, distinct from all-market margin ratio and official whole-account collateral ratio",
       "note": "The audit tracks the latest 240 Taiwan sessions. Cursor backfill on 2026-11-21 extended verified history to 2024-11-13. See sourceSnapshots for prior collections."
     },
@@ -196,15 +196,15 @@
       }
     },
     "marketTurnoverYiTwd": {
-      "count": 1205,
+      "count": 1206,
       "status": "ready",
       "source": {
         "name": "TWSE whole-market成交金額 (億元)",
         "url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK"
       },
       "first": "2022-01-03",
-      "last": "2026-12-22",
-      "lastValue": 7260.053936
+      "last": "2026-12-23",
+      "lastValue": 7329.872653
     },
     "dayTradeTurnoverYiTwd": {
       "count": 1205,
@@ -229,10 +229,10 @@
       "lastValue": 46.5476
     },
     "foreignCumulativeYi": {
-      "count": 1022,
+      "count": 1023,
       "first": "2022-10-04",
-      "last": "2026-12-22",
-      "lastValue": -37004.1391,
+      "last": "2026-12-23",
+      "lastValue": -36900.2437,
       "status": "ready",
       "source": {
         "name": "Running sum of stored foreignNetYi in TWD 100m. Fixed zero at the 2025-11-20 close. Earlier levels are extended backwards from that anchor."
@@ -58458,20 +58458,28 @@
       "dayTradeTurnoverYiTwd": 3404.464602,
       "dayTradeTurnoverSharePct": 46.5476,
       "us10yYield": 5.02,
-      "us10y2ySpread": 0.17
+      "us10y2ySpread": 0.17,
+      "vix": 17.35
+    },
+    {
+      "date": "2026-12-23",
+      "taiex": 37271.13,
+      "foreignNetYi": 103.8954,
+      "foreignCumulativeYi": -36900.2437,
+      "marketTurnoverYiTwd": 7329.872653
     }
   ],
   "twseTurnoverAudit": {
-    "generatedAt": "2026-12-23T07:45:58.616493+00:00",
+    "generatedAt": "2026-12-23T09:45:27.477311+00:00",
     "target": 1000,
     "counts": {
-      "marketTurnoverYiTwd": 1205,
+      "marketTurnoverYiTwd": 1206,
       "dayTradeTurnoverYiTwd": 1205,
       "dayTradeTurnoverSharePct": 1205
     },
-    "marketDatesDownloaded": 1045,
-    "dayTradeDatesDownloaded": 1044,
-    "dayTradeDatesReconciled": 1044,
+    "marketDatesDownloaded": 38,
+    "dayTradeDatesDownloaded": 37,
+    "dayTradeDatesReconciled": 37,
     "sourceIssues": [],
     "mismatchExamples": [],
     "mismatchCount": 0,
@@ -58484,10 +58492,10 @@
   },
   "marginMaintenance240dAudit": {
     "target": 240,
-    "targetFirst": "2025-12-24",
-    "targetLast": "2026-12-22",
-    "observed": 222,
-    "missing": 18,
+    "targetFirst": "2025-12-26",
+    "targetLast": "2026-12-23",
+    "observed": 221,
+    "missing": 19,
     "status": "partial",
     "source": "https://www.wantgoo.com/stock/margin-trading/exclude-etf/taiex",
     "missingDates": [
@@ -58508,7 +58516,8 @@
       "2026-12-17",
       "2026-12-18",
       "2026-12-21",
-      "2026-12-22"
+      "2026-12-22",
+      "2026-12-23"
     ],
     "historyPreserved": true,
     "caveat": "Latest 240 TAIEX sessions. WantGoo excludes ETFs. Earlier chart rows without a displayed percentage are left missing.",
