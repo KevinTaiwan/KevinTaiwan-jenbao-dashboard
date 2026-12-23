@@ -3,7 +3,7 @@
   "audience": "public-market",
   "asOf": "2026-12-23",
   "dataStatus": "partial",
-  "updatedAt": "2026-12-23T17:09:45+00:00",
+  "updatedAt": "2026-12-23T22:48:41+00:00",
   "headline": "台股最新正式收盤 2026-12-23：37,271.13 點；其他市場指標各按自身觀測日",
   "summary": "taiex 37,271.130（觀測日 2026-12-23）｜vix 17.350（觀測日 2026-12-22）｜usdtwd 33.064（觀測日 2026-12-23）｜hyOas 3.580（觀測日 2026-12-22）｜foreignNetYi 103.895（觀測日 2026-12-23）",
   "market": {
@@ -17,7 +17,7 @@
     "move": 84.3281021,
     "usdtwd": 33.064,
     "dxy": 106.391,
-    "us10y": 5.02,
+    "us10y": 5.03,
     "de10y": 3.3428,
     "cnn": 44.1142857142857,
     "marginBalanceYi": 4202.30102,
@@ -28,8 +28,8 @@
     "hyOas": 3.58,
     "singleBOas": 3.99,
     "sofrMinusIorb": 2.0,
-    "t10yie": 2.16,
-    "t5yie": 2.16,
+    "t10yie": 2.17,
+    "t5yie": 2.18,
     "oil": 81.5599976,
     "goldPrice": 3635.97,
     "ma120": 44058.3125,
@@ -164,13 +164,13 @@
       "url": "https://fred.stlouisfed.org/series/SOFR"
     },
     {
-      "label": "t10yie 觀測日 2026-12-22",
-      "date": "2026-12-22",
+      "label": "t10yie 觀測日 2026-12-23",
+      "date": "2026-12-23",
       "url": "https://fred.stlouisfed.org/series/T10YIE"
     },
     {
-      "label": "t5yie 觀測日 2026-12-22",
-      "date": "2026-12-22",
+      "label": "t5yie 觀測日 2026-12-23",
+      "date": "2026-12-23",
       "url": "https://fred.stlouisfed.org/series/T5YIE"
     },
     {
@@ -204,8 +204,8 @@
       "url": "https://metalcharts.org/xauusd-historical-data"
     },
     {
-      "label": "us10y 觀測日 2026-12-22（美國財政部 CMT，FRED 待發布）",
-      "date": "2026-12-22",
+      "label": "us10y 觀測日 2026-12-23（美國財政部 CMT，FRED 待發布）",
+      "date": "2026-12-23",
       "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json"
     }
   ],
@@ -341,11 +341,11 @@
     "marginDailyYi 實際觀測日 2026-12-23；不保證等於首頁加權指數收盤日",
     "foreignNetYi 實際觀測日 2026-12-23；不保證等於首頁加權指數收盤日",
     "marginMaintenance 實際觀測日 2026-11-26；不保證等於首頁加權指數收盤日",
-    "us10y 實際觀測日 2026-12-22；不保證等於首頁加權指數收盤日",
+    "us10y 實際觀測日 2026-12-23；不保證等於首頁加權指數收盤日",
     "singleBOas 實際觀測日 2026-12-22；不保證等於首頁加權指數收盤日",
     "sofrMinusIorb 實際觀測日 2026-12-22；不保證等於首頁加權指數收盤日",
-    "t10yie 實際觀測日 2026-12-22；不保證等於首頁加權指數收盤日",
-    "t5yie 實際觀測日 2026-12-22；不保證等於首頁加權指數收盤日",
+    "t10yie 實際觀測日 2026-12-23；不保證等於首頁加權指數收盤日",
+    "t5yie 實際觀測日 2026-12-23；不保證等於首頁加權指數收盤日",
     "marginBalanceYi 實際觀測日 2026-12-23；不保證等於首頁加權指數收盤日",
     "cnn 實際觀測日 2026-12-22；不保證等於首頁加權指數收盤日",
     "move 實際觀測日 2026-12-23；不保證等於首頁加權指數收盤日",
