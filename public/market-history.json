@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-25T05:31:56+00:00",
-  "cutoff": "2026-12-24",
+  "generatedAt": "2026-12-25T19:41:18+00:00",
+  "cutoff": "2026-12-25",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
     "taiex": "index pts",
@@ -51,10 +51,10 @@
       }
     },
     "usdtwd": {
-      "count": 1459,
+      "count": 1460,
       "first": "2021-11-22",
-      "last": "2026-12-24",
-      "lastValue": 32.982,
+      "last": "2026-12-25",
+      "lastValue": 32.984,
       "status": "ready",
       "source": {
         "name": "Yahoo Finance TWD=X daily indicative FX quote; Library values override on overlapping dates",
@@ -58505,6 +58505,10 @@
       "us10yYield": 5.04,
       "us10y2ySpread": 0.19,
       "vix": 14.82
+    },
+    {
+      "date": "2026-12-25",
+      "usdtwd": 32.984
     }
   ],
   "twseTurnoverAudit": {
