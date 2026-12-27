@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-index-ohlc",
-  "generatedAt": "2026-12-24T11:18:51.081921+00:00",
-  "cutoff": "2026-12-24",
+  "generatedAt": "2026-12-27T01:20:30.247636+00:00",
+  "cutoff": "2026-12-26",
   "retention": "permanent-no-date-limit",
   "minimumTradingSessions": 240,
   "sourceRegistry": {
@@ -9950,9 +9950,9 @@
       "label": "S&P 500 Index",
       "symbol": "^GSPC",
       "unit": "index points",
-      "count": 11817,
+      "count": 11830,
       "first": "1978-08-02",
-      "last": "2026-12-07",
+      "last": "2026-12-24",
       "rows": [
         {
           "date": "1978-08-02",
@@ -104488,6 +104488,110 @@
           "high": 7265.63,
           "low": 7200.67,
           "close": 7222.54,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-08",
+          "open": 7235.29,
+          "high": 7270.1001,
+          "low": 7204.8901,
+          "close": 7257.0801,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-09",
+          "open": 7239.3901,
+          "high": 7287.5098,
+          "low": 7157.3101,
+          "close": 7258.0698,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-10",
+          "open": 7206.0801,
+          "high": 7266.1299,
+          "low": 7038.6699,
+          "close": 7046.5698,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-11",
+          "open": 7035.73,
+          "high": 7124.7402,
+          "low": 7029.1299,
+          "close": 7066.1699,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-14",
+          "open": 7081.46,
+          "high": 7126.6001,
+          "low": 6983.6899,
+          "close": 6984.5801,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-15",
+          "open": 7019.0801,
+          "high": 7025.1401,
+          "low": 6893.3198,
+          "close": 6893.46,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-16",
+          "open": 6929.5098,
+          "high": 6993.77,
+          "low": 6885.9102,
+          "close": 6974.0801,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-17",
+          "open": 7055.4702,
+          "high": 7198.5,
+          "low": 7055.4702,
+          "close": 7196.6001,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-18",
+          "open": 7199.2598,
+          "high": 7317.1299,
+          "low": 7181.0601,
+          "close": 7301.3301,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-21",
+          "open": 7345.25,
+          "high": 7366.6699,
+          "low": 7316.6201,
+          "close": 7349.1602,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-22",
+          "open": 7313.6802,
+          "high": 7322.54,
+          "low": 7277.3599,
+          "close": 7318.0698,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-23",
+          "open": 7316.9302,
+          "high": 7380.3101,
+          "low": 7301.8198,
+          "close": 7378.4399,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-24",
+          "open": 7396.3501,
+          "high": 7436.5898,
+          "low": 7393.8701,
+          "close": 7430.9302,
           "source": "YAHOO_GSPC"
         }
       ]
