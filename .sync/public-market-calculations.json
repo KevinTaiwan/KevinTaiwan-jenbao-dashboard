@@ -45,44 +45,44 @@
       }
     },
     "taiex": {
-      "asOf": "2026-12-28",
-      "close": 37870.34,
+      "asOf": "2026-12-29",
+      "close": 38774.44,
       "movingAverages": {
-        "10": 37807.103,
-        "120": 43909.5393,
-        "20": 38859.0035,
-        "240": 40553.5826,
-        "5": 38273.934,
-        "60": 42482.2965
+        "10": 37981.73,
+        "120": 43842.8211,
+        "20": 38741.748,
+        "240": 40595.5297,
+        "5": 38124.684,
+        "60": 42329.535
       },
-      "previousClose": 38040.02,
-      "previousDate": "2026-12-24",
+      "previousClose": 37870.34,
+      "previousDate": "2026-12-28",
       "windows": {
         "20": {
-          "annualizedVolatilityPct": 43.637918,
+          "annualizedVolatilityPct": 41.061899,
           "availableReturns": 20,
-          "endDate": "2026-12-28",
+          "endDate": "2026-12-29",
           "maxDrawdownPct": -14.130812,
           "requiredReturns": 20,
-          "startDate": "2026-11-27",
+          "startDate": "2026-11-30",
           "status": "computed_from_archive"
         },
         "252": {
-          "annualizedVolatilityPct": 33.913106,
+          "annualizedVolatilityPct": 33.955644,
           "availableReturns": 252,
-          "endDate": "2026-12-28",
+          "endDate": "2026-12-29",
           "maxDrawdownPct": -27.676745,
           "requiredReturns": 252,
-          "startDate": "2025-12-10",
+          "startDate": "2025-12-11",
           "status": "computed_from_archive"
         },
         "60": {
-          "annualizedVolatilityPct": 45.874708,
+          "annualizedVolatilityPct": 46.172398,
           "availableReturns": 60,
-          "endDate": "2026-12-28",
+          "endDate": "2026-12-29",
           "maxDrawdownPct": -27.676745,
           "requiredReturns": 60,
-          "startDate": "2026-09-29",
+          "startDate": "2026-09-30",
           "status": "computed_from_archive"
         }
       }
@@ -90,16 +90,16 @@
   },
   "inputs": {
     "index-ohlc-history.json": {
-      "gitBlobSha": "41b72b887b6fac9f8fb789c17fd4963702ac7487",
-      "sha256": "5438ed7e8d9cc63f9e0f0623e4e06c86a397d41d80bc03fd8a1167bd87aac3d4"
+      "gitBlobSha": "00af69cb4ba2a324b32d4bc8c0490960bf2c9af1",
+      "sha256": "5a1b8b9659c08a0b19a1ac841993a57a1d6297426f20d781a38d656b0f41e591"
     },
     "market-center-history.json": {
-      "gitBlobSha": "2f91a39c316e98711ed104c0cec0aca069478e3c",
-      "sha256": "fb299b18f158c9ed3edca1a115d4c18ef4f277c37f961656bbcae4321c77f0bb"
+      "gitBlobSha": "a5c554669eb93c512511422c7fd0e977b936b428",
+      "sha256": "a2879d939b77c3312726c142791b64370631e7a3140da18011584488b4bc2938"
     },
     "market-history.json": {
-      "gitBlobSha": "5dd76c5e70e0c7ff0b8c3ef1df2f2e216f1a403f",
-      "sha256": "2933832d6fda15396bce296a6012a9f7e824b63f0f2c5588941c310077db5ada"
+      "gitBlobSha": "408fd3e49d2515d206be02b2b93eddaee9b39060",
+      "sha256": "fa63c6b3622c0dbb263ee6cfe8b4e3700dff50469d3c19ce5423fc5b265836d8"
     }
   },
   "method": {
@@ -168,16 +168,16 @@
       "unit": "basis_points"
     },
     "vix": {
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "baselineCount": 20,
-      "baselineEnd": "2026-12-23",
-      "baselineMean": 21.361,
-      "baselineStart": "2026-11-26",
-      "latest": 14.82,
-      "latestMinusPrior20Mean": -6.541,
-      "latestOverPrior20Mean": 0.69378774,
-      "previousDate": "2026-12-23",
-      "previousValue": 15.68,
+      "baselineEnd": "2026-12-24",
+      "baselineMean": 20.762,
+      "baselineStart": "2026-11-27",
+      "latest": 15.43,
+      "latestMinusPrior20Mean": -5.332,
+      "latestOverPrior20Mean": 0.74318466,
+      "previousDate": "2026-12-24",
+      "previousValue": 14.82,
       "status": "computed_from_archive",
       "unit": "index_points"
     }
