@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-history",
-  "generatedAt": "2026-12-28T18:50:43+00:00",
+  "generatedAt": "2026-12-29T02:16:33+00:00",
   "cutoff": "2026-12-28",
   "calendar": "source observation dates; never forward-fill; latest intraday excluded",
   "units": {
@@ -133,9 +133,9 @@
       "note": "The audit tracks the latest 240 Taiwan sessions. Cursor backfill on 2026-11-21 extended verified history to 2024-11-13. See sourceSnapshots for prior collections."
     },
     "us10yYield": {
-      "count": 1244,
+      "count": 1245,
       "first": "2022-01-03",
-      "last": "2026-12-24",
+      "last": "2026-12-28",
       "lastValue": 5.04,
       "status": "ready",
       "source": {
@@ -145,16 +145,16 @@
       "latestObservationSource": {
         "name": "US Treasury Daily Treasury Par Yield Curve CMT",
         "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
-        "date": "2026-12-24",
+        "date": "2026-12-28",
         "value": 5.04,
         "fredStatus": "pending",
-        "publishedAt": "2026-12-24T19:48:56.990Z"
+        "publishedAt": "2026-12-28T20:50:12.357Z"
       }
     },
     "us10y2ySpread": {
-      "count": 1244,
+      "count": 1245,
       "first": "2022-01-03",
-      "last": "2026-12-24",
+      "last": "2026-12-28",
       "lastValue": 0.19,
       "status": "ready",
       "source": {
@@ -185,9 +185,9 @@
       }
     },
     "fedFundsEffective": {
-      "count": 1817,
+      "count": 1820,
       "first": "2022-01-01",
-      "last": "2026-12-22",
+      "last": "2026-12-25",
       "lastValue": 4.14,
       "status": "ready",
       "source": {
@@ -58483,7 +58483,8 @@
       "us10yYield": 5.03,
       "us10y2ySpread": 0.17,
       "vix": 15.68,
-      "hyOas": 3.55
+      "hyOas": 3.55,
+      "fedFundsEffective": 4.14
     },
     {
       "date": "2026-12-24",
@@ -58505,11 +58506,13 @@
       "us10yYield": 5.04,
       "us10y2ySpread": 0.19,
       "vix": 14.82,
-      "hyOas": 3.53
+      "hyOas": 3.53,
+      "fedFundsEffective": 4.14
     },
     {
       "date": "2026-12-25",
-      "usdtwd": 32.984
+      "usdtwd": 32.984,
+      "fedFundsEffective": 4.14
     },
     {
       "date": "2026-12-28",
@@ -58527,7 +58530,9 @@
       "creditDisposalAccounts": 23,
       "creditDisposalAmountTwd": 29832820,
       "dayTradeTurnoverYiTwd": 2828.339437,
-      "dayTradeTurnoverSharePct": 51.7332
+      "dayTradeTurnoverSharePct": 51.7332,
+      "us10yYield": 5.04,
+      "us10y2ySpread": 0.19
     }
   ],
   "twseTurnoverAudit": {
