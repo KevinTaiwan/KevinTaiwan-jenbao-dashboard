@@ -1,130 +1,81 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-intraday",
-  "generatedAt": "2026-12-29T20:41:13+00:00",
-  "asOfTaipei": "2026-12-30T04:41:13+08:00",
+  "generatedAt": "2026-12-30T01:40:16+00:00",
+  "asOfTaipei": "2026-12-30T09:40:16+08:00",
   "refreshIntentMinutes": 5,
   "actualQuoteDelayVaries": true,
   "tradingSessions": "TAIEX 09:00-13:30 Asia/Taipei; S&P 500, Nasdaq Composite and SOX use the New York cash session calendar",
   "markets": {
     "taiex": {
       "market": "taiex",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "status": "provisional",
       "source": "Cnyes 5m index quote (delayed/indicative)",
       "sourceDelayMinutes": null,
       "latest": {
-        "open": 37870.34,
-        "high": 38672.27,
-        "low": 37870.34,
-        "close": 38519.19,
-        "lastCandleTime": "2026-12-29T10:10:00+08:00"
+        "open": 38774.44,
+        "high": 38774.44,
+        "low": 38373.31,
+        "close": 38562.55,
+        "lastCandleTime": "2026-12-30T09:35:00+08:00"
       },
       "candles": [
         {
-          "time": "2026-12-29T09:00:00+08:00",
-          "open": 37870.34,
-          "high": 38353.99,
-          "low": 37870.34,
-          "close": 38182.6
+          "time": "2026-12-30T09:00:00+08:00",
+          "open": 38774.44,
+          "high": 38774.44,
+          "low": 38467.52,
+          "close": 38467.52
         },
         {
-          "time": "2026-12-29T09:05:00+08:00",
-          "open": 38182.6,
-          "high": 38374.08,
-          "low": 38140.47,
-          "close": 38329.05
+          "time": "2026-12-30T09:05:00+08:00",
+          "open": 38467.52,
+          "high": 38549.26,
+          "low": 38403.86,
+          "close": 38512.03
         },
         {
-          "time": "2026-12-29T09:10:00+08:00",
-          "open": 38296.06,
-          "high": 38466.26,
-          "low": 38296.06,
-          "close": 38389.83
+          "time": "2026-12-30T09:10:00+08:00",
+          "open": 38512.03,
+          "high": 38630.04,
+          "low": 38474.82,
+          "close": 38479.84
         },
         {
-          "time": "2026-12-29T09:15:00+08:00",
-          "open": 38389.83,
-          "high": 38591.69,
-          "low": 38377.62,
-          "close": 38517.22
+          "time": "2026-12-30T09:15:00+08:00",
+          "open": 38479.84,
+          "high": 38583.78,
+          "low": 38461.62,
+          "close": 38510.08
         },
         {
-          "time": "2026-12-29T09:20:00+08:00",
-          "open": 38517.22,
-          "high": 38580.6,
-          "low": 38492.57,
-          "close": 38539.49
+          "time": "2026-12-30T09:20:00+08:00",
+          "open": 38507.7,
+          "high": 38521.07,
+          "low": 38436.01,
+          "close": 38437.61
         },
         {
-          "time": "2026-12-29T09:25:00+08:00",
-          "open": 38539.49,
-          "high": 38588.52,
-          "low": 38524.43,
-          "close": 38526.67
+          "time": "2026-12-30T09:25:00+08:00",
+          "open": 38437.61,
+          "high": 38457.5,
+          "low": 38373.31,
+          "close": 38407.44
         },
         {
-          "time": "2026-12-29T09:30:00+08:00",
-          "open": 38527.48,
-          "high": 38608.98,
-          "low": 38520.14,
-          "close": 38558.48
+          "time": "2026-12-30T09:30:00+08:00",
+          "open": 38407.71,
+          "high": 38518.47,
+          "low": 38407.71,
+          "close": 38518.47
         },
         {
-          "time": "2026-12-29T09:35:00+08:00",
-          "open": 38558.48,
-          "high": 38591.04,
-          "low": 38446.06,
-          "close": 38451.48
-        },
-        {
-          "time": "2026-12-29T09:40:00+08:00",
-          "open": 38451.48,
-          "high": 38493.32,
-          "low": 38347.25,
-          "close": 38459.32
-        },
-        {
-          "time": "2026-12-29T09:45:00+08:00",
-          "open": 38459.32,
-          "high": 38569.29,
-          "low": 38456.01,
-          "close": 38520.92
-        },
-        {
-          "time": "2026-12-29T09:50:00+08:00",
-          "open": 38527.19,
-          "high": 38666.83,
-          "low": 38522.43,
-          "close": 38650.57
-        },
-        {
-          "time": "2026-12-29T09:55:00+08:00",
-          "open": 38650.57,
-          "high": 38672.27,
-          "low": 38602.03,
-          "close": 38604.53
-        },
-        {
-          "time": "2026-12-29T10:00:00+08:00",
-          "open": 38604.53,
-          "high": 38655.86,
-          "low": 38581.56,
-          "close": 38601.89
-        },
-        {
-          "time": "2026-12-29T10:05:00+08:00",
-          "open": 38601.11,
-          "high": 38603.8,
-          "low": 38521.92,
-          "close": 38569.12
-        },
-        {
-          "time": "2026-12-29T10:10:00+08:00",
-          "open": 38571.01,
-          "high": 38585.64,
-          "low": 38457.52,
-          "close": 38519.19
+          "time": "2026-12-30T09:35:00+08:00",
+          "open": 38518.47,
+          "high": 38600.05,
+          "low": 38484.09,
+          "close": 38562.55
         }
       ],
       "turnoverYiTwd": null,
@@ -133,7 +84,7 @@
       "projectionIsEstimate": false,
       "turnoverStatus": "unavailable_not_inferred_from_shares",
       "note": "OHLC are 5-minute provisional candles, not official closing values. Volume is monetary turnover (億元), never index share count.",
-      "quoteAgeMinutes": 6.4
+      "quoteAgeMinutes": 5.3
     },
     "sp500": {
       "market": "sp500",
@@ -1760,9 +1711,7 @@
     }
   },
   "updatedMarkets": [
-    "sp500",
-    "nasdaq",
-    "sox"
+    "taiex"
   ],
   "safetyNotes": [
     "Quote prices can be delayed; GitHub schedule and GitHub Pages deployment have additional latency.",
