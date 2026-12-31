@@ -1,81 +1,144 @@
 {
   "schemaVersion": 1,
   "audience": "public-market-intraday",
-  "generatedAt": "2026-12-30T20:08:14+00:00",
-  "asOfTaipei": "2026-12-31T04:08:14+08:00",
+  "generatedAt": "2026-12-31T02:26:24+00:00",
+  "asOfTaipei": "2026-12-31T10:26:24+08:00",
   "refreshIntentMinutes": 5,
   "actualQuoteDelayVaries": true,
   "tradingSessions": "TAIEX 09:00-13:30 Asia/Taipei; S&P 500, Nasdaq Composite and SOX use the New York cash session calendar",
   "markets": {
     "taiex": {
       "market": "taiex",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "status": "provisional",
       "source": "Cnyes 5m index quote (delayed/indicative)",
       "sourceDelayMinutes": null,
       "latest": {
-        "open": 38774.44,
-        "high": 38774.44,
-        "low": 38373.31,
-        "close": 38562.55,
-        "lastCandleTime": "2026-12-30T09:35:00+08:00"
+        "open": 39075.91,
+        "high": 39075.91,
+        "low": 38490.02,
+        "close": 38787.12,
+        "lastCandleTime": "2026-12-31T10:20:00+08:00"
       },
       "candles": [
         {
-          "time": "2026-12-30T09:00:00+08:00",
-          "open": 38774.44,
-          "high": 38774.44,
-          "low": 38467.52,
-          "close": 38467.52
+          "time": "2026-12-31T09:00:00+08:00",
+          "open": 39075.91,
+          "high": 39075.91,
+          "low": 38490.02,
+          "close": 38560.84
         },
         {
-          "time": "2026-12-30T09:05:00+08:00",
-          "open": 38467.52,
-          "high": 38549.26,
-          "low": 38403.86,
-          "close": 38512.03
+          "time": "2026-12-31T09:05:00+08:00",
+          "open": 38560.84,
+          "high": 38655.0,
+          "low": 38494.37,
+          "close": 38584.28
         },
         {
-          "time": "2026-12-30T09:10:00+08:00",
-          "open": 38512.03,
-          "high": 38630.04,
-          "low": 38474.82,
-          "close": 38479.84
+          "time": "2026-12-31T09:10:00+08:00",
+          "open": 38584.28,
+          "high": 38717.31,
+          "low": 38584.28,
+          "close": 38655.06
         },
         {
-          "time": "2026-12-30T09:15:00+08:00",
-          "open": 38479.84,
-          "high": 38583.78,
-          "low": 38461.62,
-          "close": 38510.08
+          "time": "2026-12-31T09:15:00+08:00",
+          "open": 38699.49,
+          "high": 38760.6,
+          "low": 38667.66,
+          "close": 38747.33
         },
         {
-          "time": "2026-12-30T09:20:00+08:00",
-          "open": 38507.7,
-          "high": 38521.07,
-          "low": 38436.01,
-          "close": 38437.61
+          "time": "2026-12-31T09:20:00+08:00",
+          "open": 38747.33,
+          "high": 38870.51,
+          "low": 38719.84,
+          "close": 38719.84
         },
         {
-          "time": "2026-12-30T09:25:00+08:00",
-          "open": 38437.61,
-          "high": 38457.5,
-          "low": 38373.31,
-          "close": 38407.44
+          "time": "2026-12-31T09:25:00+08:00",
+          "open": 38719.84,
+          "high": 38850.26,
+          "low": 38711.5,
+          "close": 38787.32
         },
         {
-          "time": "2026-12-30T09:30:00+08:00",
-          "open": 38407.71,
-          "high": 38518.47,
-          "low": 38407.71,
-          "close": 38518.47
+          "time": "2026-12-31T09:30:00+08:00",
+          "open": 38787.32,
+          "high": 38811.78,
+          "low": 38728.5,
+          "close": 38761.9
         },
         {
-          "time": "2026-12-30T09:35:00+08:00",
-          "open": 38518.47,
-          "high": 38600.05,
-          "low": 38484.09,
-          "close": 38562.55
+          "time": "2026-12-31T09:35:00+08:00",
+          "open": 38761.9,
+          "high": 38763.77,
+          "low": 38630.31,
+          "close": 38709.75
+        },
+        {
+          "time": "2026-12-31T09:40:00+08:00",
+          "open": 38709.44,
+          "high": 38751.24,
+          "low": 38616.46,
+          "close": 38661.88
+        },
+        {
+          "time": "2026-12-31T09:45:00+08:00",
+          "open": 38661.88,
+          "high": 38702.17,
+          "low": 38618.76,
+          "close": 38702.17
+        },
+        {
+          "time": "2026-12-31T09:50:00+08:00",
+          "open": 38702.17,
+          "high": 38817.16,
+          "low": 38678.06,
+          "close": 38758.23
+        },
+        {
+          "time": "2026-12-31T09:55:00+08:00",
+          "open": 38754.49,
+          "high": 38810.04,
+          "low": 38753.26,
+          "close": 38810.04
+        },
+        {
+          "time": "2026-12-31T10:00:00+08:00",
+          "open": 38810.04,
+          "high": 38810.65,
+          "low": 38683.48,
+          "close": 38727.62
+        },
+        {
+          "time": "2026-12-31T10:05:00+08:00",
+          "open": 38728.8,
+          "high": 38807.19,
+          "low": 38726.5,
+          "close": 38765.42
+        },
+        {
+          "time": "2026-12-31T10:10:00+08:00",
+          "open": 38765.42,
+          "high": 38854.61,
+          "low": 38763.17,
+          "close": 38804.82
+        },
+        {
+          "time": "2026-12-31T10:15:00+08:00",
+          "open": 38804.67,
+          "high": 38863.31,
+          "low": 38776.86,
+          "close": 38776.86
+        },
+        {
+          "time": "2026-12-31T10:20:00+08:00",
+          "open": 38776.86,
+          "high": 38821.76,
+          "low": 38743.52,
+          "close": 38787.12
         }
       ],
       "turnoverYiTwd": null,
@@ -84,7 +147,7 @@
       "projectionIsEstimate": false,
       "turnoverStatus": "unavailable_not_inferred_from_shares",
       "note": "OHLC are 5-minute provisional candles, not official closing values. Volume is monetary turnover (億元), never index share count.",
-      "quoteAgeMinutes": 5.3
+      "quoteAgeMinutes": 6.4
     },
     "sp500": {
       "market": "sp500",
@@ -1564,9 +1627,7 @@
     }
   },
   "updatedMarkets": [
-    "sp500",
-    "nasdaq",
-    "sox"
+    "taiex"
   ],
   "safetyNotes": [
     "Quote prices can be delayed; GitHub schedule and GitHub Pages deployment have additional latency.",
