@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "audience": "public-index-ohlc",
-  "generatedAt": "2026-12-31T10:29:04.785213+00:00",
+  "generatedAt": "2027-01-01T00:13:00.954744+00:00",
   "cutoff": "2026-12-31",
   "retention": "permanent-no-date-limit",
   "minimumTradingSessions": 240,
@@ -104632,9 +104632,9 @@
       "label": "Nasdaq Composite Index",
       "symbol": "^IXIC",
       "unit": "index points",
-      "count": 1257,
+      "count": 1267,
       "first": "2021-11-29",
-      "last": "2026-12-16",
+      "last": "2026-12-31",
       "rows": [
         {
           "date": "2021-11-29",
@@ -114691,6 +114691,86 @@
           "low": 23045.12,
           "close": 23448.5,
           "source": "NASDAQ_COMP"
+        },
+        {
+          "date": "2026-12-17",
+          "open": 23881.1191,
+          "high": 24424.7109,
+          "low": 23860.5098,
+          "close": 24420.1797,
+          "source": "YAHOO_IXIC"
+        },
+        {
+          "date": "2026-12-18",
+          "open": 24399.7695,
+          "high": 24897.0293,
+          "low": 24312.7402,
+          "close": 24888.1797,
+          "source": "YAHOO_IXIC"
+        },
+        {
+          "date": "2026-12-21",
+          "open": 25069.0996,
+          "high": 25174.3809,
+          "low": 24881.6895,
+          "close": 25017.2793,
+          "source": "YAHOO_IXIC"
+        },
+        {
+          "date": "2026-12-22",
+          "open": 24737.4102,
+          "high": 24793.5996,
+          "low": 24559.4492,
+          "close": 24745.9805,
+          "source": "YAHOO_IXIC"
+        },
+        {
+          "date": "2026-12-23",
+          "open": 24721.8301,
+          "high": 25039.2891,
+          "low": 24659.3008,
+          "close": 25028.9609,
+          "source": "YAHOO_IXIC"
+        },
+        {
+          "date": "2026-12-24",
+          "open": 25111.0508,
+          "high": 25258.4102,
+          "low": 25108.7207,
+          "close": 25187.1504,
+          "source": "YAHOO_IXIC"
+        },
+        {
+          "date": "2026-12-28",
+          "open": 25031.8203,
+          "high": 25107.0801,
+          "low": 24879.4004,
+          "close": 25090.6309,
+          "source": "YAHOO_IXIC"
+        },
+        {
+          "date": "2026-12-29",
+          "open": 25056.5391,
+          "high": 25114.6504,
+          "low": 24882.1699,
+          "close": 24936.3301,
+          "source": "YAHOO_IXIC"
+        },
+        {
+          "date": "2026-12-30",
+          "open": 24973.0195,
+          "high": 24999.6504,
+          "low": 24565.9199,
+          "close": 24729.8203,
+          "source": "YAHOO_IXIC"
+        },
+        {
+          "date": "2026-12-31",
+          "open": 24691.8789,
+          "high": 24704.3242,
+          "low": 24283.1973,
+          "close": 24493.168,
+          "source": "YAHOO_IXIC"
         }
       ]
     },
