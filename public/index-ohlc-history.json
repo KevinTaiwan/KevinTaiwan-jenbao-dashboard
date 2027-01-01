@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "public-index-ohlc",
-  "generatedAt": "2027-01-01T00:13:00.954744+00:00",
-  "cutoff": "2026-12-31",
+  "generatedAt": "2027-01-01T16:35:53.710117+00:00",
+  "cutoff": "2027-01-01",
   "retention": "permanent-no-date-limit",
   "minimumTradingSessions": 240,
   "sourceRegistry": {
@@ -9982,9 +9982,9 @@
       "label": "S&P 500 Index",
       "symbol": "^GSPC",
       "unit": "index points",
-      "count": 11830,
+      "count": 11834,
       "first": "1978-08-02",
-      "last": "2026-12-24",
+      "last": "2026-12-31",
       "rows": [
         {
           "date": "1978-08-02",
@@ -104624,6 +104624,38 @@
           "high": 7436.5898,
           "low": 7393.8701,
           "close": 7430.9302,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-28",
+          "open": 7395.0,
+          "high": 7422.5498,
+          "low": 7379.1001,
+          "close": 7418.9702,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-29",
+          "open": 7406.8501,
+          "high": 7418.0298,
+          "low": 7376.7402,
+          "close": 7393.3999,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-30",
+          "open": 7397.3198,
+          "high": 7401.7002,
+          "low": 7300.6401,
+          "close": 7331.4399,
+          "source": "YAHOO_GSPC"
+        },
+        {
+          "date": "2026-12-31",
+          "open": 7314.3701,
+          "high": 7322.6001,
+          "low": 7217.9199,
+          "close": 7265.6099,
           "source": "YAHOO_GSPC"
         }
       ]

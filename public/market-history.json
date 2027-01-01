@@ -58614,16 +58614,16 @@
     }
   ],
   "twseTurnoverAudit": {
-    "generatedAt": "2027-01-01T08:52:10.404814+00:00",
+    "generatedAt": "2027-01-01T16:35:40.514393+00:00",
     "target": 1000,
     "counts": {
       "marketTurnoverYiTwd": 1211,
       "dayTradeTurnoverYiTwd": 1211,
       "dayTradeTurnoverSharePct": 1211
     },
-    "marketDatesDownloaded": 1050,
-    "dayTradeDatesDownloaded": 1050,
-    "dayTradeDatesReconciled": 1050,
+    "marketDatesDownloaded": 21,
+    "dayTradeDatesDownloaded": 21,
+    "dayTradeDatesReconciled": 21,
     "sourceIssues": [
       "FMTQIK 2027-01-01",
       "TWTB4U2 2027-01-01"
