@@ -207,26 +207,26 @@
       "lastValue": 5500.596606
     },
     "dayTradeTurnoverYiTwd": {
-      "count": 1210,
+      "count": 1211,
       "status": "ready",
       "source": {
         "name": "TWSE day-trading traded value, (buy+sell)/2, 億元",
         "url": "https://www.twse.com.tw/rwd/zh/afterTrading/TWTB4U2"
       },
       "first": "2022-01-03",
-      "last": "2026-12-30",
-      "lastValue": 2358.50733
+      "last": "2026-12-31",
+      "lastValue": 2583.564456
     },
     "dayTradeTurnoverSharePct": {
-      "count": 1210,
+      "count": 1211,
       "status": "ready",
       "source": {
         "name": "TWSE day-trading成交金額占大盤成交金額, %",
         "url": "https://www.twse.com.tw/rwd/zh/afterTrading/TWTB4U2"
       },
       "first": "2022-01-03",
-      "last": "2026-12-30",
-      "lastValue": 49.6508
+      "last": "2026-12-31",
+      "lastValue": 46.9688
     },
     "foreignCumulativeYi": {
       "count": 1028,
@@ -58608,20 +58608,22 @@
       "creditDisposalAmountTwd": 2099300,
       "us10yYield": 5.21,
       "us10y2ySpread": 0.23,
-      "vix": 17.69
+      "vix": 17.69,
+      "dayTradeTurnoverYiTwd": 2583.564456,
+      "dayTradeTurnoverSharePct": 46.9688
     }
   ],
   "twseTurnoverAudit": {
-    "generatedAt": "2026-12-31T18:34:30.201258+00:00",
+    "generatedAt": "2027-01-01T08:52:10.404814+00:00",
     "target": 1000,
     "counts": {
       "marketTurnoverYiTwd": 1211,
-      "dayTradeTurnoverYiTwd": 1210,
-      "dayTradeTurnoverSharePct": 1210
+      "dayTradeTurnoverYiTwd": 1211,
+      "dayTradeTurnoverSharePct": 1211
     },
-    "marketDatesDownloaded": 21,
-    "dayTradeDatesDownloaded": 21,
-    "dayTradeDatesReconciled": 21,
+    "marketDatesDownloaded": 1050,
+    "dayTradeDatesDownloaded": 1050,
+    "dayTradeDatesReconciled": 1050,
     "sourceIssues": [
       "FMTQIK 2027-01-01",
       "TWTB4U2 2027-01-01"
